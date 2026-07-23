@@ -23,6 +23,9 @@ h1, h2, h3 {
 .title {
 	text-transform: uppercase;
 	letter-spacing: 1px;
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
 }
 
 footer {
@@ -36,12 +39,6 @@ footer {
 
 footer a {
 	color: #b3b3b3;
-}
-
-.title {
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
 }
 
 .intro {
@@ -143,6 +140,8 @@ footer a {
 /* Раскрытая карточка всегда подсвечена */
 .concert.expanded, .festival-block.expanded {
 	background-color: #f7f7f7;
+	margin-top: 6px;
+	margin-bottom: 4px;
 }
 
 /* Подсветку и лёгкое увеличение по ховеру включаем только на устройствах
@@ -156,11 +155,6 @@ footer a {
 	.concert:not(.expanded):hover, .festival-block:not(.expanded):hover {
 		transform: scale(1.015);
 	}
-}
-
-.concert.expanded, .festival-block.expanded {
-	margin-top: 6px;
-	margin-bottom: 4px;
 }
 
 .concert-row, .festival-concert-row {
@@ -358,6 +352,15 @@ a.city-link {
     .today-line {
         margin: 0;
     }
+
+    /* Wrapper во всю ширину экрана, без скруглений и внешних отступов.
+       Фон страницы остаётся серым (из body) — между белыми карточками
+       месяцев видны серые промежутки. */
+    .wrapper {
+        width: 100vw;
+        border-radius: 0;
+        margin: 0;
+    }
 }
 
 /* Подпись месяца в плоском списке (MONTH_HEADINGS). Тихий стиль, как
@@ -391,14 +394,6 @@ a.city-link {
 .month-group {
     background-color: #fff;
     padding: 6px 12px 12px 12px;
-}
-
-.subscribe {
-    background-color: #fff;
-    padding: 12px;
-}
-
-.month-group {
     margin-bottom: 4px;
 }
 
@@ -408,13 +403,15 @@ a.city-link {
 
 /* ===== /MONTH CARDS ===== */
 
-/* Newsletter subscription */
+/* Newsletter subscription.
+   Белый фон карточки (MONTH CARDS) + flex-раскладка. По бокам padding 12px
+   как у месяцев-карточек, сверху/снизу — 40px воздуха. */
 .subscribe {
+    background-color: #fff;
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding: 40px 12px;
 }
 
 .subscribe-copy h2 {
