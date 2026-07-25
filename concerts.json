@@ -717,7 +717,11 @@
           "2026-08-18"
         ],
         "featured": true,
-        "support": [],
+        "support": [
+          "Lambrini Girls",
+          "President",
+          "Cabaret Voltaire"
+        ],
         "lastInPortugal": 2022,
         "added": "2026-06-22"
       },
@@ -728,21 +732,25 @@
         ],
         "support": [
           "The Hives",
-          "Less Than Jake"
+          "Ugly Kid Joe",
+          "Less Than Jake",
+          "Fishbone",
+          "Grade 2"
         ],
         "lastInPortugal": null,
         "added": "2026-06-22"
       },
       {
-        "artist": "Kasabian",
+        "artist": "Kasabian, Kaiser Chiefs",
         "dates": [
           "2026-08-20"
         ],
         "featured": true,
         "support": [
-          "Kula Shaker"
+          "Kula Shaker",
+          "The Lathums"
         ],
-        "lastInPortugal": 2014,
+        "lastInPortugal": null,
         "added": "2026-06-22"
       },
       {
@@ -751,7 +759,9 @@
           "2026-08-21"
         ],
         "support": [
-          "WAR"
+          "Kaleo",
+          "WAR",
+          "Triggerfinger"
         ],
         "lastInPortugal": 2023,
         "added": "2026-06-22"
@@ -761,7 +771,10 @@
         "dates": [
           "2026-08-22"
         ],
-        "support": [],
+        "support": [
+          "Skindred",
+          "Marky Ramone"
+        ],
         "lastInPortugal": null,
         "added": "2026-06-22"
       }
