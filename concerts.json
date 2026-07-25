@@ -596,7 +596,7 @@
     "venue": "hipodromo-cascais"
   },
   {
-    "artist": "Ye",
+    "artist": "Kanye West",
     "dates": [
       "2026-08-07"
     ],
@@ -659,13 +659,12 @@
         "added": "2026-06-24"
       },
       {
-        "artist": "M.I.A., Bloc Party",
+        "artist": "M.I.A., Bloc Party, Benjamin Clementine",
         "dates": [
           "2026-08-14"
         ],
         "featured": true,
         "support": [
-          "Benjamin Clementine",
           "Carolina Durante",
           "Joy Orbison",
           "Vendredi sur Mer",
@@ -963,5 +962,20 @@
     "lastInPortugal": 2025,
     "added": "2026-06-24",
     "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Bryan Adams",
+    "dates": [
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-20",
+      "2026-11-21"
+    ],
+    "price": "€45...480",
+    "link": "https://blueticket.meo.pt/pt/tour/114/bryan-adams-roll-with-the-punches",
+    "festival": null,
+    "city": "Porto & Lisbon",
+    "lastInPortugal": 2025,
+    "added": "2026-07-25"
   }
 ]
