@@ -577,3 +577,16 @@ a.city-link {
         background: #333;
     }
 }
+
+/* «More» в раскрытой карточке: ссылка на страницу концерта */
+#concerts .more-link {
+    color: #b3b3b3;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+    #concerts .more-link:hover {
+        color: #000;
+    }
+}

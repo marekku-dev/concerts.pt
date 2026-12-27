@@ -87,6 +87,7 @@ module.exports = function buildPages() {
             const nums = ((fest ? x.pricing : '') || '').match(/€\s*\d+/g);
             const e = {
                 fest, dates, country, link: x.link, concerts: x.concerts,
+                key: fest ? x.name : x.artist,
                 name: f ? f.title : fest ? x.name : x.artist,
                 city: x.city || v.city || '', venue: v.name || '', map: x.mapLink || v.mapLink || '',
                 price: fest ? (nums ? `€${Math.min(...nums.map((n) => +n.replace(/\D/g, '')))}+` : '') : x.price || '',
@@ -388,6 +389,11 @@ module.exports = function buildPages() {
     between('<ul class="prerender-list">', '</ul>', `<ul class="prerender-list">\n${pt.filter((e) => e.last >= today).map((e) => `\t\t<li class="prerender-item">${e.slug ? `<a href="${url('pt', e.slug.pt)}">${esc(e.name)}</a>` : esc(e.name)}, ${esc(placeName(e.city, 'pt'))} (${fmt(e.dates, 'pt')})</li>`).join('\n')}\n\t</ul>`);
     fs.writeFileSync(path.join(ROOT, 'pt', 'index.html'), home);
     urls.push('/pt/');
+
+    // Адреса страниц для ссылок «More» на главной: «имя|первая дата» → адрес
+    const map = {};
+    pt.filter((e) => e.slug).forEach((e) => { map[`${e.key}|${e.dates[0]}`] = { en: url('en', e.slug.en), pt: url('pt', e.slug.pt) }; });
+    fs.writeFileSync(path.join(ROOT, 'pages.json'), JSON.stringify(map));
 
     return urls;
 };

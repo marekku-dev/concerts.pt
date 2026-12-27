@@ -107,6 +107,9 @@ function eventNode({ name, startDate, endDate, city, venueName, url, price, sold
 
 function buildJsonLd(data, venues) {
     const events = [];
+    // Прошедшие концерты в разметку не попадают
+    const today = new Date().toISOString().slice(0, 10);
+    data = data.filter((x) => (x.type === 'festival' ? x.concerts.flatMap((c) => c.dates) : x.dates).some((d) => d >= today));
 
     for (const item of data) {
         if (item.type === 'festival') {

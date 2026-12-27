@@ -4,13 +4,17 @@ const LOCALE = IS_PT ? 'pt-PT' : 'en-US';
 const MONTHS_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const CITY_PT = { Lisbon: 'Lisboa', Sevilla: 'Sevilha', Valencia: 'Valência', 'A Coruña': 'Corunha', Mallorca: 'Maiorca' };
 const UI = IS_PT
-    ? { since: 'desde', inPt: 'em PT', show: 'Ver concertos passados', hide: 'Esconder passados', soldOut: 'Esgotado',
+    ? { more: 'Mais', since: 'desde', inPt: 'em PT', show: 'Ver concertos passados', hide: 'Esconder passados', soldOut: 'Esgotado',
         badEmail: 'Introduza um email válido.', sending: 'A subscrever…', done: 'Está feito. Até ao início do mês.', fail: 'Algo correu mal. Tente novamente.' }
-    : { since: 'since', inPt: 'in PT', show: 'Show past concerts', hide: 'Hide past concerts', soldOut: 'Sold out',
+    : { more: 'More', since: 'since', inPt: 'in PT', show: 'Show past concerts', hide: 'Hide past concerts', soldOut: 'Sold out',
         badEmail: 'Please enter a valid email address.', sending: 'Subscribing…', done: "You're in. See you at the start of the month.", fail: 'Something went wrong. Please try again.' };
 // Дата концерта — местный день, а не полночь по UTC: иначе в Америке
 // все даты показывались бы на день раньше.
 const parseDay = (iso) => new Date(`${iso}T00:00:00`);
+// Ссылка на страницу концерта, видна в раскрытой карточке
+const moreHTML = (item) => (item.page
+    ? `<p class="detail"><a href="${item.page}" class="more-link" aria-label="${UI.more}: ${item.name || item.artist}">${UI.more}</a></p>`
+    : '');
 const cityLabel = (city) => (IS_PT
     ? city.split(/( & |, )/).map(p => (p === ' & ' ? ' e ' : CITY_PT[p] || p)).join('')
     : city);
@@ -367,6 +371,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                         <div class="concert-name">
                             <h3>${item.name}</h3>
                             ${festCityHTML}
+                            ${moreHTML(item)}
                         </div>
                         <div class="concert-meta">
                             <p>${festivalDates}</p>
@@ -397,6 +402,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                         <div class="concert-name">
                             <h3>${item.artist}${lastInPtLabel}${inPtLabel}</h3>
                             ${concertCityHTML}
+                            ${moreHTML(item)}
                         </div>
                         <div class="concert-meta">
                             <p>${formattedDates}</p>
@@ -471,6 +477,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
             div.addEventListener('click', (e) => {
                 if (e.target.closest('.ticket-link')) return;
                 if (e.target.closest('.map-link')) return;
+                if (e.target.closest('.more-link')) return;
                 toggle(index);
             });
 
@@ -494,8 +501,16 @@ if (document.getElementById('concerts')) Promise.all([
     fetch('/concerts.json').then(r => r.json()),
     fetch('/concerts-es.json').then(r => r.json()),
     fetch('/venues.json').then(r => r.json()).catch(() => ({})),
+    // Собирается при деплое; локально без сборки файла нет, и ссылок «More» тоже
+    fetch('/pages.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
 ])
-    .then(([ptData, esData, venues]) => {
+    .then(([ptData, esData, venues, pages]) => {
+        ptData.forEach(item => {
+            const first = (item.type === 'festival' ? item.concerts.flatMap(c => c.dates) : item.dates).slice().sort()[0];
+            const page = pages[`${item.name || item.artist}|${first}`];
+            if (page) item.page = page[IS_PT ? 'pt' : 'en'];
+        });
+
         // Разворачиваем venue-ссылки в city/mapLink для обоих списков.
         resolveVenues(ptData, venues);
         resolveVenues(esData, venues);
