@@ -579,6 +579,10 @@ a.city-link {
 }
 
 /* «More» в раскрытой карточке: ссылка на страницу концерта */
+#concerts .more {
+    text-align: center;
+}
+
 #concerts .more-link {
     color: #b3b3b3;
     text-decoration: underline dotted;

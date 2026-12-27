@@ -1,24 +1,24 @@
 {
   "artists": {
     "Muse": {
-      "en": "They won a school battle of the bands as Rocket Baby Dolls, in goth make-up, by smashing up the stage. Then they changed the name to Muse.",
-      "pt": "Ganharam um concurso de bandas da escola como Rocket Baby Dolls, com maquilhagem gótica e a destruir o palco. Só depois mudaram o nome para Muse."
+      "en": "As teenagers they entered a local battle of the bands as Rocket Baby Dolls, dressed as goths, smashed their equipment and won. Then they changed the name to Muse.",
+      "pt": "Ainda adolescentes, entraram num concurso local de bandas como Rocket Baby Dolls, vestidos de góticos, partiram o equipamento e ganharam. Só depois mudaram o nome para Muse."
     },
     "Royal Blood": {
       "en": "There is no guitarist. That wall of riffs is one man, a bass and a pile of pedals, plus a drummer.",
       "pt": "Não há guitarrista. Aquela parede de riffs é um homem, um baixo e muitos pedais, mais um baterista."
     },
     "Mastodon": {
-      "en": "Look closely at Game of Thrones: members of the band appear as wildlings in season five.",
-      "pt": "Veja com atenção A Guerra dos Tronos: membros da banda aparecem como selvagens na quinta temporada."
+      "en": "Look closely at Game of Thrones: members of the band play wildlings in season five and come back as the undead in season seven.",
+      "pt": "Veja com atenção A Guerra dos Tronos: membros da banda são selvagens na quinta temporada e regressam como mortos-vivos na sétima."
     },
     "Damien Rice": {
-      "en": "You may know him from a film: The Blower's Daughter opens and closes Closer, with Natalie Portman and Jude Law.",
-      "pt": "Talvez o conheça do cinema: The Blower's Daughter abre e fecha Closer – Perto Demais, com Natalie Portman e Jude Law."
+      "en": "You may know him from the cinema: The Blower's Daughter is the song from Closer, the film with Natalie Portman and Jude Law.",
+      "pt": "Talvez o conheça do cinema: The Blower's Daughter é a canção de Closer – Perto Demais, com Natalie Portman e Jude Law."
     },
     "Simple Minds": {
-      "en": "Don't You (Forget About Me), the song from The Breakfast Club, wasn't theirs. They turned it down at first, and it became their biggest hit.",
-      "pt": "Don't You (Forget About Me), a canção de The Breakfast Club, não era deles. Começaram por recusá-la e tornou-se o seu maior êxito."
+      "en": "Don't You (Forget About Me), the song from The Breakfast Club, wasn't theirs. They turned it down at first, then it went to number one in the US.",
+      "pt": "Don't You (Forget About Me), a canção de The Breakfast Club, não era deles. Começaram por recusá-la e acabou em primeiro lugar nos EUA."
     },
     "Thirty Seconds to Mars": {
       "en": "The singer is Jared Leto, who won an Oscar for Dallas Buyers Club. The drummer is his older brother Shannon.",
@@ -37,17 +37,18 @@
       "pt": "Tudo começou com um papel afixado numa escola de Dublin por um baterista de 14 anos, Larry Mullen Jr."
     },
     "Patti Smith": {
-      "en": "Because the Night was an unfinished Bruce Springsteen song. She wrote the words while waiting for a phone call.",
-      "pt": "Because the Night era uma canção inacabada de Bruce Springsteen. Ela escreveu a letra enquanto esperava por um telefonema."
+      "en": "Because the Night was a Bruce Springsteen song he couldn't finish: he had the title and some mumbled words. She wrote the rest.",
+      "pt": "Because the Night era uma canção que Bruce Springsteen não conseguia acabar: tinha o título e umas palavras murmuradas. Ela escreveu o resto."
     },
     "Simply Red": {
-      "en": "Mick Hucknall wrote Holding Back the Years as a teenager, back when he was more into punk than soul.",
-      "pt": "Mick Hucknall escreveu Holding Back the Years ainda adolescente, quando andava mais virado para o punk do que para a soul."
+      "en": "Mick Hucknall wrote Holding Back the Years at 17, long before Simply Red existed.",
+      "pt": "Mick Hucknall escreveu Holding Back the Years aos 17 anos, muito antes de existirem os Simply Red."
     },
     "Karol G": {
       "en": "Mañana Será Bonito made her the first woman to top the US album chart with a record entirely in Spanish.",
       "pt": "Com Mañana Será Bonito foi a primeira mulher a chegar ao topo da tabela de álbuns dos EUA com um disco todo em espanhol.",
-      "lastEn": "July 2024, MEO Arena", "lastPt": "Julho de 2024, MEO Arena"
+      "lastEn": "July 2024, MEO Arena",
+      "lastPt": "Julho de 2024, MEO Arena"
     },
     "Toto": {
       "en": "You know them even if you don't: members of Toto played on Michael Jackson's Thriller, and Steve Porcaro co-wrote Human Nature.",
@@ -56,7 +57,8 @@
     "Jennifer Lopez": {
       "en": "Before the hits she was a dancer. She's in Janet Jackson's That's the Way Love Goes video.",
       "pt": "Antes dos êxitos era bailarina. Aparece no vídeo de That's the Way Love Goes, de Janet Jackson.",
-      "lastEn": "October 2012, Pavilhão Atlântico", "lastPt": "Outubro de 2012, Pavilhão Atlântico"
+      "lastEn": "October 2012, Pavilhão Atlântico",
+      "lastPt": "Outubro de 2012, Pavilhão Atlântico"
     },
     "James Blunt": {
       "en": "Before You're Beautiful he was a British Army officer. He served in Kosovo and stood guard at the Queen Mother's coffin.",
@@ -67,18 +69,20 @@
       "pt": "Antes de Ordinary foi cofundador da Hype House, a mansão do TikTok que teve uma série na Netflix."
     },
     "Don Omar": {
-      "en": "Danza Kuduro has Portuguese roots: it's a new version of Vem Dançar Kuduro by Lucenzo, who sings on both. Don Omar also acts in Fast & Furious.",
-      "pt": "Danza Kuduro tem raízes portuguesas: é uma nova versão de Vem Dançar Kuduro, de Lucenzo, que canta nas duas. Don Omar é também ator em Velocidade Furiosa."
+      "en": "Danza Kuduro has Portuguese roots: it's a new version of Vem Dançar Kuduro by the Portuguese-French singer Lucenzo, and he still sings a verse in Portuguese.",
+      "pt": "Danza Kuduro tem raízes portuguesas: é uma nova versão de Vem Dançar Kuduro, do luso-francês Lucenzo, que continua a cantar um verso em português."
     },
     "Bruno Mars": {
       "en": "As a small child in Hawaii he was already on stage as an Elvis impersonator. You can see him in the 1992 film Honeymoon in Vegas.",
       "pt": "Em criança, no Havai, já subia ao palco a imitar Elvis. Pode vê-lo no filme Lua de Mel em Las Vegas, de 1992.",
-      "lastEn": "Nine years ago", "lastPt": "Há nove anos"
+      "lastEn": "Nine years ago",
+      "lastPt": "Há nove anos"
     },
     "Nick Cave": {
       "en": "No Bad Seeds this time. It's Cave at the piano, and the man on bass is Colin Greenwood of Radiohead.",
       "pt": "Desta vez sem os Bad Seeds. Cave ao piano e, no baixo, Colin Greenwood, dos Radiohead.",
-      "lastEn": "October 2024, MEO Arena, with the Bad Seeds", "lastPt": "Outubro de 2024, MEO Arena, com os Bad Seeds"
+      "lastEn": "October 2024, MEO Arena, with the Bad Seeds",
+      "lastPt": "Outubro de 2024, MEO Arena, com os Bad Seeds"
     },
     "The Flaming Lips": {
       "en": "In 2021 they played whole concerts with the audience, and themselves, inside inflatable bubbles.",
@@ -89,8 +93,8 @@
       "pt": "Nasceu em Beirute, cresceu em Paris e Londres e foi um dos apresentadores da Eurovisão 2022, em Turim."
     },
     "Till Lindemann": {
-      "en": "The voice of Rammstein was once a competitive swimmer in East Germany.",
-      "pt": "A voz dos Rammstein foi, em jovem, nadador de competição na Alemanha de Leste."
+      "en": "The voice of Rammstein was once a competitive swimmer in East Germany, shortlisted for the 1980 Moscow Olympics.",
+      "pt": "A voz dos Rammstein foi nadador de competição na Alemanha de Leste e chegou a ser pré-selecionado para os Jogos Olímpicos de Moscovo, em 1980."
     },
     "Dream Theater": {
       "en": "Drummer Mike Portnoy is back: he co-founded the band, left in 2010 and returned in 2023.",
@@ -99,13 +103,56 @@
     "Tindersticks": {
       "en": "You may have heard them at the cinema: they have scored film after film for the French director Claire Denis.",
       "pt": "Talvez já os tenha ouvido no cinema: assinam a banda sonora de vários filmes da realizadora francesa Claire Denis."
+    },
+    "Bullet For My Valentine, Pendulum": {
+      "en": "Bullet For My Valentine spent their first years as a nu metal band called Jeff Killed John.",
+      "pt": "Os Bullet For My Valentine passaram os primeiros anos como uma banda de nu metal chamada Jeff Killed John."
+    },
+    "Motionless In White": {
+      "en": "Wrestling fans know them already: they played Rhea Ripley's entrance song live at WrestleMania in 2024.",
+      "pt": "Os fãs de wrestling já os conhecem: tocaram ao vivo a música de entrada de Rhea Ripley na WrestleMania de 2024."
+    },
+    "The Teskey Brothers": {
+      "en": "Two brothers from Melbourne who started out playing in the street and made their first album in their home studio.",
+      "pt": "Dois irmãos de Melbourne que começaram a tocar na rua e gravaram o primeiro álbum no estúdio de casa."
+    },
+    "Epica": {
+      "en": "They once recorded a whole EP of songs from the anime Attack on Titan.",
+      "pt": "Gravaram um EP inteiro com canções do anime Attack on Titan."
+    },
+    "Meshuggah": {
+      "en": "The name means crazy in Yiddish. The singer found it in a dictionary of American slang.",
+      "pt": "O nome significa «louco» em iídiche. O vocalista encontrou-o num dicionário de calão americano."
+    },
+    "Within Temptation": {
+      "en": "For a Belgian radio station they turned pop hits into symphonic metal, including songs by Bruno Mars and David Guetta.",
+      "pt": "Para uma rádio belga transformaram êxitos pop em metal sinfónico, incluindo canções de Bruno Mars e David Guetta."
+    },
+    "Heilung": {
+      "en": "Their instruments include a human forearm bone and a rattle filled with human ashes. You can also hear them in the game Hellblade II.",
+      "pt": "Entre os instrumentos há um osso de antebraço humano e uma maraca com cinzas humanas. Também se ouvem no jogo Hellblade II."
     }
   },
   "festivals": {
-    "PRIMAVERA PORTO": { "title": "Primavera Sound Porto", "slug": "primavera-sound-porto" },
-    "NOS ALIVE": { "title": "NOS Alive", "slug": "nos-alive" },
-    "Ageas Cooljazz": { "title": "Ageas Cooljazz", "slug": "ageas-cooljazz" },
-    "MEO MARÉS": { "title": "MEO Marés", "slug": "meo-mares" },
-    "VODAFONE": { "title": "Vodafone Paredes de Coura", "slug": "vodafone-paredes-de-coura" }
+    "PRIMAVERA PORTO": {
+      "title": "Primavera Sound Porto",
+      "slug": "primavera-sound-porto"
+    },
+    "NOS ALIVE": {
+      "title": "NOS Alive",
+      "slug": "nos-alive"
+    },
+    "Ageas Cooljazz": {
+      "title": "Ageas Cooljazz",
+      "slug": "ageas-cooljazz"
+    },
+    "MEO MARÉS": {
+      "title": "MEO Marés",
+      "slug": "meo-mares"
+    },
+    "VODAFONE": {
+      "title": "Vodafone Paredes de Coura",
+      "slug": "vodafone-paredes-de-coura"
+    }
   }
 }
