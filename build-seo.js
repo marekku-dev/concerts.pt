@@ -71,7 +71,7 @@ function fmtDate(iso) {
 
 // --- JSON-LD ---------------------------------------------------------------
 
-function eventNode({ name, startDate, endDate, city, venueName, url, price }) {
+function eventNode({ name, startDate, endDate, city, venueName, url, price, soldOut }) {
     const locationName = venueName || city || 'Portugal';
     const node = {
         '@type': 'MusicEvent',
@@ -95,7 +95,9 @@ function eventNode({ name, startDate, endDate, city, venueName, url, price }) {
             '@type': 'Offer',
             url,
             priceCurrency: 'EUR',
-            availability: 'https://schema.org/InStock',
+            availability: soldOut
+                ? 'https://schema.org/SoldOut'
+                : 'https://schema.org/InStock',
         };
         if (price != null) node.offers.price = String(price);
     }
@@ -136,6 +138,7 @@ function buildJsonLd(data, venues) {
                     venueName,
                     url: item.link,
                     price: minPrice(item.price),
+                    soldOut: item.price === 'Sold out',
                 })
             );
         }
@@ -146,12 +149,12 @@ function buildJsonLd(data, venues) {
         '@graph': [
             {
                 '@type': 'WebSite',
-                name: 'Concerts in Portugal 2026',
+                name: 'Concerts in Portugal 2027',
                 url: SITE + '/',
             },
             {
                 '@type': 'ItemList',
-                name: 'Concerts in Portugal 2026',
+                name: 'Concerts in Portugal 2027',
                 numberOfItems: events.length,
                 itemListElement: events.map((ev, i) => ({
                     '@type': 'ListItem',

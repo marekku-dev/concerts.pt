@@ -28,7 +28,9 @@ function formatDates(dates) {
         // Разные месяцы: "April 30 – May 1"
         const firstMonth = firstDate.toLocaleDateString('en-US', { month: 'short' });
         const lastMonth = lastDate.toLocaleDateString('en-US', { month: 'short' });
-        return `${firstMonth} ${firstDay} & ${lastMonth} ${lastDay}`;
+        // Больше двух дат — диапазон, чтобы не терялись средние: «Jul 30 – Aug 2»
+        const sep = dates.length > 2 ? '–' : '&';
+        return `${firstMonth} ${firstDay} ${sep} ${lastMonth} ${lastDay}`;
     }
 }
 
@@ -141,10 +143,12 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
 
         // Нормализация имени артиста для сравнения PT/ES
         const norm = (s) => (s || '').trim().toLowerCase();
-        const ptDateFor = (artist) => (ptDateMap ? ptDateMap.get(norm(artist)) : undefined);
+        // Сравниваем в пределах одного года, чтобы прошлогодняя дата не попала в лейбл
+        const ptDateFor = (artist, dates) =>
+            (ptDateMap ? ptDateMap.get(`${norm(artist)}|${dates[0].slice(0, 4)}`) : undefined);
         // Лейбл «<date> in PT» в стиле .last-in-pt — для дублей в ES-списке
-        function inPtLabelHTML(artist) {
-            const d = ptDateFor(artist);
+        function inPtLabelHTML(artist, dates) {
+            const d = ptDateFor(artist, dates);
             if (!d) return '';
             return `<span class="last-in-pt in-pt-label">${d} in PT</span>`;
         }
@@ -289,7 +293,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
 
                 let concertsHTML = '';
                 item.concerts.forEach(concert => {
-                    const formattedDate = formatShortDate(concert.dates[0]);
+                    const formattedDate = formatDates(concert.dates);
 
                     let supportHTML = '';
                     if (concert.support && concert.support.length) {
@@ -304,7 +308,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                         ? ' festival-concert-collapsible' : '';
 
                     // Лейбл «<date> in PT», если артист уже есть в PT
-                    const inPtLabel = inPtLabelHTML(concert.artist);
+                    const inPtLabel = inPtLabelHTML(concert.artist, concert.dates);
 
                     concertsHTML += `
                         <div class="festival-concert${hiddenCls}">
@@ -350,7 +354,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                 const lastInPtLabel = lastInPtLabelHTML(item.lastInPortugal);
 
                 // Лейбл «<date> in PT» для дубля в ES
-                const inPtLabel = inPtLabelHTML(item.artist);
+                const inPtLabel = inPtLabelHTML(item.artist, item.dates);
 
                 return `
                     <div class="concert-row">
@@ -468,7 +472,7 @@ Promise.all([
         const ptDateMap = new Map();
         const addPt = (artist, dates) => {
             if (!artist || !dates || !dates.length) return;
-            const key = norm(artist);
+            const key = `${norm(artist)}|${dates[0].slice(0, 4)}`;
             // Если артист встречается несколько раз — оставляем самую раннюю дату
             if (!ptDateMap.has(key)) ptDateMap.set(key, formatDates([dates[0]]));
         };
@@ -476,6 +480,8 @@ Promise.all([
             if (item.type === 'festival') {
                 item.concerts.forEach(c => {
                     addPt(c.artist, c.dates);
+                    // «Faith No More, The xx» — индексируем и каждого по отдельности
+                    c.artist.split(', ').forEach(name => addPt(name, c.dates));
                     // Артисты из support тоже играют в PT — индексируем их по
                     // дате хедлайнера их дня, чтобы подсветка «in PT» работала
                     // и для них (напр. Nick Cave в support фестиваля).
@@ -483,6 +489,7 @@ Promise.all([
                 });
             } else {
                 addPt(item.artist, item.dates);
+                item.artist.split(', ').forEach(name => addPt(name, item.dates));
             }
         });
 

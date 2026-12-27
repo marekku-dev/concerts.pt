@@ -990,5 +990,689 @@
     "city": "Porto & Lisbon",
     "lastInPortugal": 2025,
     "added": "2026-07-25"
+  },
+  {
+    "artist": "Muse",
+    "dates": [
+      "2027-01-10"
+    ],
+    "price": "€65...155",
+    "link": "https://blueticket.meo.pt/pt/event/16648/muse-the-wow-signal-europa-tour",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Bullet For My Valentine, Pendulum",
+    "dates": [
+      "2027-01-21"
+    ],
+    "price": "",
+    "link": "https://www.ticketline.pt/evento/bullet-for-my-valentine-pendulum-108190",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Royal Blood",
+    "dates": [
+      "2027-03-11"
+    ],
+    "price": "€39...49",
+    "link": "https://royalblood.bol.pt/Comprar/Bilhetes/186874-royal_blood_eu_2027-coliseu_de_lisboa/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "coliseu-lisboa"
+  },
+  {
+    "artist": "Mastodon",
+    "dates": [
+      "2027-03-20"
+    ],
+    "price": "€50",
+    "link": "https://www.ticketline.pt/evento/mastodon-the-poisonous-weapons-tour-2027-110200",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Damien Rice",
+    "dates": [
+      "2027-03-26"
+    ],
+    "price": "Sold out",
+    "link": "https://everythingisnew.pt/damien-rice-2027/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "coliseu-lisboa"
+  },
+  {
+    "artist": "Simple Minds",
+    "dates": [
+      "2027-04-05",
+      "2027-04-06"
+    ],
+    "price": "€28...140",
+    "link": "https://www.ticketline.pt/evento/simple-minds-live-2027-107241",
+    "festival": null,
+    "city": "Porto & Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27"
+  },
+  {
+    "artist": "Thirty Seconds to Mars",
+    "dates": [
+      "2027-04-06"
+    ],
+    "price": "€45...65",
+    "link": "https://www.ticketline.pt/evento/thirty-seconds-to-mars-102523",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Megadeth",
+    "dates": [
+      "2027-04-13"
+    ],
+    "price": "",
+    "link": "https://www.ticketline.pt/evento/megadeth-breakout-hibernation-of-the-natio-106887",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Sabaton",
+    "dates": [
+      "2027-04-15"
+    ],
+    "price": "€45...575",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/179858-sabaton_the_legendary_tour_2027-meo_arena/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "U2",
+    "dates": [
+      "2027-05-27",
+      "2027-05-28"
+    ],
+    "price": "Sold out",
+    "link": "https://blueticket.meo.pt/pt/tour/144/todos-os-concertos-u2-the-greatest-show-on-earth",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "estadio-da-luz"
+  },
+  {
+    "type": "festival",
+    "name": "PRIMAVERA PORTO",
+    "pricing": "1 day – €80, 4 days – €190",
+    "link": "https://www.primaverasound.com/en/porto",
+    "city": "Porto",
+    "concerts": [
+      {
+        "artist": "Fontaines D.C.",
+        "dates": [
+          "2027-06-10"
+        ],
+        "support": [
+          "Lola Young",
+          "Tinashe",
+          "Dinosaur Jr.",
+          "Julien Baker"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Hayley Williams",
+        "dates": [
+          "2027-06-11"
+        ],
+        "support": [
+          "beabadoobee",
+          "Kim Petras",
+          "ANOHNI",
+          "Converge",
+          "DIIV"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "FKA twigs, The Chemical Brothers",
+        "dates": [
+          "2027-06-12"
+        ],
+        "support": [
+          "Metronomy",
+          "CHVRCHES",
+          "Wilco",
+          "Christine and the Queens"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Primavera Bits: Josh Baker, Cloonee",
+        "dates": [
+          "2027-06-13"
+        ],
+        "support": [
+          "Carlita",
+          "Trikk"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      }
+    ],
+    "added": "2026-12-27",
+    "venue": "parque-da-cidade-porto"
+  },
+  {
+    "artist": "Patti Smith",
+    "dates": [
+      "2027-06-15"
+    ],
+    "price": "Sold out",
+    "link": "https://everythingisnew.pt/patti-smith/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "coliseu-lisboa"
+  },
+  {
+    "artist": "Simply Red",
+    "dates": [
+      "2027-06-16"
+    ],
+    "price": "€49...252",
+    "link": "https://simplyred.bol.pt/Comprar/Bilhetes/185296-simply_red_summer_funk_27_lisboa-sodade/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Karol G",
+    "dates": [
+      "2027-06-18"
+    ],
+    "price": "€65...1030",
+    "link": "https://blueticket.meo.pt/pt/event/16100/karol-g-viajando-por-el-mundo-tropitour",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "estadio-da-luz"
+  },
+  {
+    "artist": "Toto",
+    "dates": [
+      "2027-06-28"
+    ],
+    "price": "€50...65",
+    "link": "https://blueticket.meo.pt/pt/event/16806/toto-todd-rundgren-festival-jardins-do-marques-2027",
+    "festival": null,
+    "city": "Oeiras",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "jardins-do-marques"
+  },
+  {
+    "artist": "Jennifer Lopez",
+    "dates": [
+      "2027-06-30"
+    ],
+    "price": "€95...230",
+    "link": "https://www.ticketline.pt/evento/jennifer-lopez-space-angel-summer-tour-107253",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "estadio-alvalade"
+  },
+  {
+    "artist": "James Blunt",
+    "dates": [
+      "2027-07-01"
+    ],
+    "price": "€35...55",
+    "link": "https://www.ticketline.pt/evento/james-blunt-109132",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Motionless In White",
+    "dates": [
+      "2027-07-04"
+    ],
+    "price": "€55...65",
+    "link": "https://www.ticketline.pt/evento/motionless-in-white-plus-guests-107874",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "type": "festival",
+    "name": "NOS ALIVE",
+    "pricing": "1 day – €89, 2 days – €178, 3 days – €210",
+    "link": "https://nosalive.com/",
+    "city": "Lisbon",
+    "concerts": [
+      {
+        "artist": "The Strokes",
+        "dates": [
+          "2027-07-08"
+        ],
+        "support": [
+          "Jungle",
+          "The Neighbourhood",
+          "Beirut",
+          "Paris Paloma",
+          "Tom Misch",
+          "Noga Erez",
+          "Trinix"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Faith No More, The xx, Placebo",
+        "dates": [
+          "2027-07-09"
+        ],
+        "support": [
+          "Leon Bridges",
+          "Gang of Youths",
+          "5 Seconds of Summer",
+          "Violet Grohl",
+          "Spoon",
+          "Balu Brigada"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Tame Impala",
+        "dates": [
+          "2027-07-10"
+        ],
+        "support": [
+          "sombr",
+          "Myles Smith",
+          "Kehlani",
+          "James Blake",
+          "Seu Jorge",
+          "Sofia Isella",
+          "Pond",
+          "Branko"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      }
+    ],
+    "added": "2026-12-27",
+    "venue": "passeio-maritimo-alges"
+  },
+  {
+    "type": "festival",
+    "name": "Ageas Cooljazz",
+    "pricing": "1 day – €35...70",
+    "link": "https://www.ageascooljazz.pt/index.html",
+    "city": "Cascais",
+    "concerts": [
+      {
+        "artist": "Jack Johnson",
+        "dates": [
+          "2027-07-15"
+        ],
+        "support": [
+          "Donavon Frankenreiter"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "John Legend",
+        "dates": [
+          "2027-07-17"
+        ],
+        "support": [],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "alt-J",
+        "dates": [
+          "2027-07-24"
+        ],
+        "support": [],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Gregory Porter",
+        "dates": [
+          "2027-07-27"
+        ],
+        "support": [],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Feist",
+        "dates": [
+          "2027-07-28"
+        ],
+        "support": [],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      }
+    ],
+    "added": "2026-12-27",
+    "venue": "hipodromo-cascais"
+  },
+  {
+    "type": "festival",
+    "name": "MEO MARÉS",
+    "pricing": "1 day – €60, 3 days – €120",
+    "link": "https://mares.meo.pt/bilhetes/",
+    "city": "Matosinhos",
+    "concerts": [
+      {
+        "artist": "Rod Stewart",
+        "dates": [
+          "2027-07-16"
+        ],
+        "support": [
+          "Sara Correia"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Meghan Trainor, Ne-Yo",
+        "dates": [
+          "2027-07-17"
+        ],
+        "support": [],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Buraka Som Sistema",
+        "dates": [
+          "2027-07-18"
+        ],
+        "support": [
+          "Dino D'Santiago",
+          "João Gomes"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      }
+    ],
+    "added": "2026-12-27",
+    "venue": "praia-do-aterro"
+  },
+  {
+    "artist": "Alex Warren",
+    "dates": [
+      "2027-07-18"
+    ],
+    "price": "",
+    "link": "https://memoriesoftomorrow.pt/",
+    "festival": null,
+    "city": "Figueira da Foz",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "praia-do-relogio"
+  },
+  {
+    "artist": "Don Omar",
+    "dates": [
+      "2027-07-22"
+    ],
+    "price": "€55...949",
+    "link": "https://sodade.bol.pt/Comprar/Bilhetes/183475-don_omar_lisboa-meo_arena/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Bruno Mars",
+    "dates": [
+      "2027-08-14",
+      "2027-08-15"
+    ],
+    "price": "Sold out",
+    "link": "https://blueticket.meo.pt/pt/event/16950/bruno-mars-the-romantic-tour",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "estadio-restelo"
+  },
+  {
+    "type": "festival",
+    "name": "VODAFONE",
+    "pricing": "4 days – €140",
+    "link": "https://www.vodafoneparedesdecoura.com/",
+    "city": "Paredes de Coura",
+    "concerts": [
+      {
+        "artist": "Pavement, Foals, Hot Chip, Yung Lean",
+        "dates": [
+          "2027-08-18",
+          "2027-08-19",
+          "2027-08-20",
+          "2027-08-21"
+        ],
+        "support": [
+          "Courtney Barnett",
+          "Angine de Poitrine",
+          "Fat Dog",
+          "Protomartyr",
+          "Gilla Band",
+          "Mão Morta",
+          "This Is Lorelei",
+          "The Womack Sisters"
+        ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      }
+    ],
+    "added": "2026-12-27",
+    "venue": "paredes-de-coura"
+  },
+  {
+    "artist": "Nick Cave",
+    "dates": [
+      "2027-09-08",
+      "2027-09-09",
+      "2027-09-10"
+    ],
+    "price": "Sold out",
+    "link": "https://www.nickcave.com/live/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "coliseu-lisboa"
+  },
+  {
+    "artist": "The Flaming Lips",
+    "dates": [
+      "2027-09-21"
+    ],
+    "price": "€40...45",
+    "link": "https://www.timeout.pt/lisboa/pt/musica/the-flaming-lips",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "lav-lisboa-ao-vivo"
+  },
+  {
+    "artist": "The Teskey Brothers",
+    "dates": [
+      "2027-10-10"
+    ],
+    "price": "€26...75",
+    "link": "https://www.ticketline.pt/evento/the-teskey-brothers-107247",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Epica",
+    "dates": [
+      "2027-10-11"
+    ],
+    "price": "€50",
+    "link": "https://www.ticketline.pt/evento/epica-the-symphonic-synergy-tour-107851",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Meshuggah",
+    "dates": [
+      "2027-10-22"
+    ],
+    "price": "€45...50",
+    "link": "https://www.ticketline.pt/evento/meshuggah-109503",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Mika",
+    "dates": [
+      "2027-11-06"
+    ],
+    "price": "€40...145",
+    "link": "https://www.ticketline.pt/evento/mikabreveryhthing-in-cartoon-motion-everywh-109687",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Till Lindemann",
+    "dates": [
+      "2027-11-07"
+    ],
+    "price": "€65+",
+    "link": "https://www.ticketline.pt/evento/till-lindemann-world-tour-2027-109301",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Dream Theater",
+    "dates": [
+      "2027-11-20"
+    ],
+    "price": "",
+    "link": "https://www.ticketline.pt/evento/dream-theater-an-evening-with-2027-110378",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "Tindersticks",
+    "dates": [
+      "2027-11-24",
+      "2027-11-26"
+    ],
+    "price": "€20...60",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/187788-tindersticks_dog_roses_tour-coliseu_de_lisboa/",
+    "festival": null,
+    "city": "Lisbon & Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-27"
+  },
+  {
+    "artist": "Within Temptation",
+    "dates": [
+      "2027-11-26"
+    ],
+    "price": "€40...50",
+    "link": "https://www.ticketline.pt/evento/within-temptation-through-fire-ashes-tour-110261",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "meo-arena"
+  },
+  {
+    "artist": "Heilung",
+    "dates": [
+      "2027-11-30"
+    ],
+    "price": "€66",
+    "link": "https://www.ticketline.pt/evento/heilung-eld-geit-fardha-tour-2027-with-lili-110173",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "campo-pequeno"
   }
 ]

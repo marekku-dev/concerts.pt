@@ -63,5 +63,35 @@
     "name": "Centro Histórico de Guimarães",
     "city": "Guimarães",
     "mapLink": "https://www.google.com/maps/place/Palace+Duques+de+Bragan%C3%A7a/@41.4486911,-8.3017718,14.86z/data=!4m14!1m7!3m6!1s0xd24efec66173c23:0xfce99770ca56ac39!2sGuimar%C3%A3es+Castle!8m2!3d41.4478935!4d-8.2903191!16zL20vMDY4Zjh3!3m5!1s0xd24e598bfae9dab:0x5cc6b66a8b587c6c!8m2!3d41.4465409!4d-8.2911855!16zL20vMDI3c3Zk?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D"
+  },
+  "coliseu-lisboa": {
+    "name": "Coliseu dos Recreios",
+    "city": "Lisbon",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+dos+Recreios+Lisboa"
+  },
+  "estadio-alvalade": {
+    "name": "Estádio José Alvalade",
+    "city": "Lisbon",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Estádio+José+Alvalade+Lisboa"
+  },
+  "jardins-do-marques": {
+    "name": "Jardins do Marquês",
+    "city": "Oeiras",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Jardins+do+Palácio+Marquês+de+Pombal+Oeiras"
+  },
+  "praia-do-relogio": {
+    "name": "Praia do Relógio",
+    "city": "Figueira da Foz",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Relógio+Figueira+da+Foz"
+  },
+  "praia-do-aterro": {
+    "name": "Praia do Aterro",
+    "city": "Matosinhos",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Aterro+Leça+da+Palmeira+Matosinhos"
+  },
+  "parque-da-cidade-porto": {
+    "name": "Parque da Cidade",
+    "city": "Porto",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+da+Cidade+Porto"
   }
 }
