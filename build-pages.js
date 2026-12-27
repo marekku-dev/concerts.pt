@@ -203,7 +203,7 @@ module.exports = function buildPages() {
 	<link rel="icon" type="image/png" href="/favicon.png">
 	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 	<script src="/script.js" defer></script>
-	<script defer src="https://cloud.umami.is/script.js" data-website-id="2e16e041-9f87-41be-8bb5-e38e2a0b4e90"></script>
+	<script defer src="/analytics.js"></script>
 </head>
 
 <body>
