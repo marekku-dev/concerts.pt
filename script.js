@@ -1,15 +1,47 @@
+// Язык страницы: /pt/ — португальский, остальное — английский.
+const IS_PT = document.documentElement.lang.startsWith('pt');
+const LOCALE = IS_PT ? 'pt-PT' : 'en-US';
+const MONTHS_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const CITY_PT = { Lisbon: 'Lisboa', Sevilla: 'Sevilha', Valencia: 'Valência', 'A Coruña': 'Corunha', Mallorca: 'Maiorca' };
+const UI = IS_PT
+    ? { since: 'desde', inPt: 'em PT', show: 'Ver concertos passados', hide: 'Esconder passados', soldOut: 'Esgotado',
+        badEmail: 'Introduza um email válido.', sending: 'A subscrever…', done: 'Está feito. Até ao início do mês.', fail: 'Algo correu mal. Tente novamente.' }
+    : { since: 'since', inPt: 'in PT', show: 'Show past concerts', hide: 'Hide past concerts', soldOut: 'Sold out',
+        badEmail: 'Please enter a valid email address.', sending: 'Subscribing…', done: "You're in. See you at the start of the month.", fail: 'Something went wrong. Please try again.' };
+// Дата концерта — местный день, а не полночь по UTC: иначе в Америке
+// все даты показывались бы на день раньше.
+const parseDay = (iso) => new Date(`${iso}T00:00:00`);
+const cityLabel = (city) => (IS_PT
+    ? city.split(/( & |, )/).map(p => (p === ' & ' ? ' e ' : CITY_PT[p] || p)).join('')
+    : city);
+const priceLabel = (price) => (price === 'Sold out' ? UI.soldOut : price);
+
+// Португальский порядок: «6 mar», «26 e 27 mar», «30 jul – 2 ago»
+function formatDatesPt(dates) {
+    const a = parseDay(dates[0]);
+    const b = parseDay(dates[dates.length - 1]);
+    const ma = MONTHS_PT[a.getMonth()];
+    const mb = MONTHS_PT[b.getMonth()];
+    if (dates.length === 1) return `${a.getDate()} ${ma}`;
+    const two = dates.length === 2;
+    if (ma === mb) return `${a.getDate()}${two ? ' e ' : '–'}${b.getDate()} ${ma}`;
+    return `${a.getDate()} ${ma}${two ? ' e ' : ' – '}${b.getDate()} ${mb}`;
+}
+
 // Функция для форматирования дат
 function formatDates(dates) {
+    if (IS_PT) return formatDatesPt(dates);
+
     if (dates.length === 1) {
         // Одна дата: "March 6"
-        return new Date(dates[0]).toLocaleDateString('en-US', {
+        return parseDay(dates[0]).toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric'
         });
     }
 
-    const firstDate = new Date(dates[0]);
-    const lastDate = new Date(dates[dates.length - 1]);
+    const firstDate = parseDay(dates[0]);
+    const lastDate = parseDay(dates[dates.length - 1]);
 
     const firstDay = firstDate.getDate();
     const lastDay = lastDate.getDate();
@@ -40,12 +72,12 @@ function lastInPtLabelHTML(year) {
     if (!year) return '';
     const currentYear = new Date().getFullYear();
     if (currentYear - year <= 10) return '';
-    return `<span class="last-in-pt">since ${year}</span>`;
+    return `<span class="last-in-pt">${UI.since} ${year}</span>`;
 }
 
 // Функция для коротких дат в фестивалях
 function formatShortDate(date) {
-    return new Date(date).toLocaleDateString('en-US', {
+    return parseDay(date).toLocaleDateString('en-US', {
         day: 'numeric',
         month: 'short'
     });
@@ -77,9 +109,10 @@ function resolveVenues(data, venues = {}) {
 // Если mapLink не задан — просто текст, без иконки и без перехода.
 function cityHTML(city, mapLink, extraCls = '') {
     if (!city) return '';
+    city = cityLabel(city);
     const cls = `concert-city${extraCls ? ' ' + extraCls : ''}`;
     if (mapLink) {
-        return `<a href="${mapLink}" target="_blank" rel="noopener" class="${cls} city-link map-link">${city}<img src="compass.svg" alt="Map" class="map-icon"></a>`;
+        return `<a href="${mapLink}" target="_blank" rel="noopener" class="${cls} city-link map-link">${city}<img src="/compass.svg" alt="Map" class="map-icon"></a>`;
     }
     return `<p class="${cls}">${city}</p>`;
 }
@@ -93,13 +126,16 @@ function festivalDateRange(festival) {
         .sort();
     if (!allDates.length) return '';
 
-    const first = new Date(allDates[0]);
-    const last = new Date(allDates[allDates.length - 1]);
+    const first = parseDay(allDates[0]);
+    const last = parseDay(allDates[allDates.length - 1]);
 
     // Один день
     if (allDates[0] === allDates[allDates.length - 1]) {
         return formatDates([allDates[0]]);
     }
+
+    // Больше двух дат всегда даёт диапазон, а не «e»
+    if (IS_PT) return formatDatesPt([allDates[0], '', allDates[allDates.length - 1]]);
 
     const firstDay = first.getDate();
     const lastDay = last.getDate();
@@ -150,15 +186,15 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
         function inPtLabelHTML(artist, dates) {
             const d = ptDateFor(artist, dates);
             if (!d) return '';
-            return `<span class="last-in-pt in-pt-label">${d} in PT</span>`;
+            return `<span class="last-in-pt in-pt-label">${d} ${UI.inPt}</span>`;
         }
 
         function getLastDate(item) {
             if (item.type === 'festival') {
                 const allDates = item.concerts.flatMap(c => c.dates);
-                return new Date(allDates[allDates.length - 1]);
+                return parseDay(allDates[allDates.length - 1]);
             }
-            return new Date(item.dates[item.dates.length - 1]);
+            return parseDay(item.dates[item.dates.length - 1]);
         }
 
         // Месячные подписи в списке. Два независимых режима:
@@ -179,16 +215,16 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
         function getStartDate(item) {
             if (item.type === 'festival') {
                 const allDates = item.concerts.flatMap(c => c.dates).slice().sort();
-                return new Date(allDates[0]);
+                return parseDay(allDates[0]);
             }
-            return new Date(item.dates[0]);
+            return parseDay(item.dates[0]);
         }
 
         // Ключ месяца «2026-3» (год+месяц) — чтобы March 2026 и March 2027
         // не схлопывались в один заголовок.
         const monthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
         const monthLabel = (d) =>
-            d.toLocaleDateString('en-US', { month: 'long' });
+            d.toLocaleDateString(LOCALE, { month: 'long' });
 
         // Простой заголовок месяца в плоском списке (без карточки-обёртки).
         function insertMonthHeading(date) {
@@ -220,7 +256,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
         let showPast = false;
         let toggleBtn = null;
         function syncPastLabel() {
-            if (toggleBtn) toggleBtn.textContent = showPast ? 'Hide past concerts' : 'Show past concerts';
+            if (toggleBtn) toggleBtn.textContent = showPast ? UI.hide : UI.show;
         }
         if (hasPast) {
             toggleBtn = document.createElement('button');
@@ -337,7 +373,7 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                             <div class="detail">
                                 <a href="${item.link}" target="_blank" class="price-wrapper ticket-link">
                                     <span class="price">${festivalPrice}</span>
-                                    <img src="ticket.svg" alt="Ticket" class="ticket-icon">
+                                    <img src="/ticket.svg" alt="Ticket" class="ticket-icon">
                                 </a>
                             </div>
                         </div>
@@ -366,8 +402,8 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
                             <p>${formattedDates}</p>
                             <div class="detail">
                                 <a href="${item.link}" target="_blank" class="price-wrapper ticket-link">
-                                    <span class="price">${item.price}</span>
-                                    <img src="ticket.svg" alt="Ticket" class="ticket-icon">
+                                    <span class="price">${priceLabel(item.price)}</span>
+                                    <img src="/ticket.svg" alt="Ticket" class="ticket-icon">
                                 </a>
                             </div>
                         </div>
@@ -453,10 +489,11 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
 // лейбл «<date> in PT» для артистов, уже играющих в Португалии.
 // Данные ES лежат в concerts-es.json.
 // ============================================================
-Promise.all([
-    fetch('concerts.json').then(r => r.json()),
-    fetch('concerts-es.json').then(r => r.json()),
-    fetch('venues.json').then(r => r.json()).catch(() => ({})),
+// На страницах городов и артистов списка нет, там нужна только подписка.
+if (document.getElementById('concerts')) Promise.all([
+    fetch('/concerts.json').then(r => r.json()),
+    fetch('/concerts-es.json').then(r => r.json()),
+    fetch('/venues.json').then(r => r.json()).catch(() => ({})),
 ])
     .then(([ptData, esData, venues]) => {
         // Разворачиваем venue-ссылки в city/mapLink для обоих списков.
@@ -706,13 +743,13 @@ function initSubscribeForm() {
 
         const email = input.value.trim();
         if (!email || !input.checkValidity()) {
-            setMessage('Please enter a valid email address.', 'error');
+            setMessage(UI.badEmail, 'error');
             input.focus();
             return;
         }
 
         button.disabled = true;
-        setMessage('Subscribing…', null);
+        setMessage(UI.sending, null);
 
         try {
             if (SUBSCRIBE_ENDPOINT) {
@@ -728,10 +765,10 @@ function initSubscribeForm() {
             }
 
             form.reset();
-            setMessage("You're in. See you at the start of the month.", 'success');
+            setMessage(UI.done, 'success');
             button.disabled = false;
         } catch (err) {
-            setMessage('Something went wrong. Please try again.', 'error');
+            setMessage(UI.fail, 'error');
             button.disabled = false;
         }
     });

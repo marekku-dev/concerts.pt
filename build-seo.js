@@ -23,6 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const buildPages = require('./build-pages');
 
 const ROOT = __dirname;
 const SITE = 'https://concerts.pt';
@@ -220,7 +221,7 @@ function buildPrerender(data, venues) {
 
 // --- sitemap ---------------------------------------------------------------
 
-function buildSitemap() {
+function buildSitemap(pages) {
     const today = new Date().toISOString().slice(0, 10);
     return (
         `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -231,6 +232,7 @@ function buildSitemap() {
         `    <changefreq>weekly</changefreq>\n` +
         `    <priority>1.0</priority>\n` +
         `  </url>\n` +
+        pages.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>\n`).join('') +
         `</urlset>\n`
     );
 }
@@ -292,11 +294,14 @@ function main() {
 
     fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 
-    // 3) sitemap.xml
-    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap());
+    // 3) Страницы городов, месяцев, артистов, Испании и португальская версия
+    const pages = buildPages();
+
+    // 4) sitemap.xml
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(pages));
 
     const eventCount = data.length;
-    console.log(`[build-seo] OK — ${eventCount} events, JSON-LD + prerender + sitemap written.`);
+    console.log(`[build-seo] OK — ${eventCount} events, JSON-LD + prerender + sitemap + ${pages.length} pages written.`);
 }
 
 main();

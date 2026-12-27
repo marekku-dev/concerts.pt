@@ -1,0 +1,101 @@
+/* Страницы городов, месяцев, артистов и Испании (build-pages.js). Поверх main.css. */
+.page-intro {
+	padding-bottom: 32px;
+}
+
+.crumbs {
+	color: #b3b3b3;
+	margin-bottom: 12px;
+}
+
+.crumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.title {
+	gap: 10px;
+}
+
+.page-row {
+	padding: 8px 6px;
+}
+
+.page-row h3 a,
+.page-row .ticket-link {
+	text-decoration: none;
+}
+
+.page-date {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.page-row .ticket-link {
+	flex-shrink: 0;
+}
+
+.page-facts dl,
+.page-fact p {
+	padding: 6px;
+}
+
+.fact-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 4px 0;
+}
+
+.fact-row dt {
+	color: #b3b3b3;
+	flex-shrink: 0;
+}
+
+.fact-row dd {
+	text-align: right;
+}
+
+.fact-row a {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+.page-button {
+	display: block;
+	margin: 10px 6px 0;
+	padding: 9px 16px;
+	background: #000;
+	color: #fff;
+	border-radius: 8px;
+	text-align: center;
+	text-decoration: none;
+}
+
+.page-links p {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 14px;
+	padding: 8px 6px;
+}
+
+.page-links a,
+.crumbs a {
+	text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+	.crumbs a:hover {
+		color: #000;
+	}
+
+	.page-row h3 a:hover {
+		text-decoration: underline dotted;
+		text-underline-offset: 3px;
+	}
+
+	.page-button:hover {
+		background: #333;
+	}
+}
