@@ -42,24 +42,12 @@ function esc(s) {
         .replace(/"/g, '&quot;');
 }
 
-// Извлечь минимальную цену (в EUR) из строк вида «€26...39», «€20...35»,
-// «1 day – €75, 4 days – €180». Возвращает число или null.
-function minPrice(str) {
-    if (!str) return null;
-    const nums = (str.match(/€\s*\d+/g) || []).map((t) => Number(t.replace(/\D/g, '')));
-    return nums.length ? Math.min(...nums) : null;
-}
-
 // Развернуть venue-slug в city/mapLink из справочника (как resolveVenues
 // в script.js, но без мутации исходных данных сверх нужного).
 function resolveCity(item, venues) {
     if (item.city) return item.city;
     const v = item.venue && venues[item.venue];
     return v ? v.city : null;
-}
-function resolveVenueName(item, venues) {
-    const v = item.venue && venues[item.venue];
-    return v ? v.name : null;
 }
 
 // Форматирование даты для отображения, в стиле script.js («Mar 6»).
@@ -72,81 +60,9 @@ function fmtDate(iso) {
 
 // --- JSON-LD ---------------------------------------------------------------
 
-function eventNode({ name, startDate, endDate, city, venueName, url, price, soldOut }) {
-    const locationName = venueName || city || 'Portugal';
-    const node = {
-        '@type': 'MusicEvent',
-        name,
-        startDate,
-        eventStatus: 'https://schema.org/EventScheduled',
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        location: {
-            '@type': 'Place',
-            name: locationName,
-            address: {
-                '@type': 'PostalAddress',
-                addressLocality: city || undefined,
-                addressCountry: 'PT',
-            },
-        },
-    };
-    if (endDate && endDate !== startDate) node.endDate = endDate;
-    if (url) {
-        node.offers = {
-            '@type': 'Offer',
-            url,
-            priceCurrency: 'EUR',
-            availability: soldOut
-                ? 'https://schema.org/SoldOut'
-                : 'https://schema.org/InStock',
-        };
-        if (price != null) node.offers.price = String(price);
-    }
-    return node;
-}
-
-function buildJsonLd(data, venues) {
-    const events = [];
-    // Прошедшие концерты в разметку не попадают
-    const today = new Date().toISOString().slice(0, 10);
-    data = data.filter((x) => (x.type === 'festival' ? x.concerts.flatMap((c) => c.dates) : x.dates).some((d) => d >= today));
-
-    for (const item of data) {
-        if (item.type === 'festival') {
-            const city = resolveCity(item, venues);
-            const venueName = resolveVenueName(item, venues);
-            const allDates = item.concerts.flatMap((c) => c.dates).slice().sort();
-            const price = minPrice(item.pricing);
-            // Сам фестиваль как событие
-            events.push(
-                eventNode({
-                    name: item.name,
-                    startDate: allDates[0],
-                    endDate: allDates[allDates.length - 1],
-                    city,
-                    venueName,
-                    url: item.link,
-                    price,
-                })
-            );
-        } else {
-            const city = resolveCity(item, venues);
-            const venueName = resolveVenueName(item, venues);
-            const dates = item.dates.slice().sort();
-            events.push(
-                eventNode({
-                    name: item.artist,
-                    startDate: dates[0],
-                    endDate: dates[dates.length - 1],
-                    city,
-                    venueName,
-                    url: item.link,
-                    price: minPrice(item.price),
-                    soldOut: item.price === 'Sold out',
-                })
-            );
-        }
-    }
+function buildJsonLd() {
+    // Те же события, что и на отдельных страницах; прошедшие не попадают
+    const events = buildPages({ ldOnly: true });
 
     const graph = {
         '@context': 'https://schema.org',
@@ -285,7 +201,7 @@ function main() {
     let html = read('index.html');
 
     // 1) JSON-LD в <head>
-    html = injectAfter(html, '<!-- SEO:JSONLD -->', buildJsonLd(data, venues));
+    html = injectAfter(html, '<!-- SEO:JSONLD -->', buildJsonLd());
 
     // 2) Статический HTML-fallback в #concerts
     html = injectBetween(

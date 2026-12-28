@@ -71,7 +71,8 @@ function fmt(dates, l, long) {
 }
 const full = (dates, l) => fmt(dates, l, true) + (l === 'pt' ? ` de ${YEAR}` : `, ${YEAR}`);
 
-module.exports = function buildPages() {
+// С { ldOnly: true } ничего не пишет, а возвращает разметку событий для главной.
+module.exports = function buildPages({ ldOnly = false } = {}) {
     const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
     const venues = json('venues.json');
     const facts = json('facts.json');
@@ -116,6 +117,34 @@ module.exports = function buildPages() {
         .map((s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] })))
         .sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0));
 
+    const url = (l, slug) => `/${l === 'pt' ? 'pt/' : ''}${slug ? slug + '/' : ''}`;
+
+    // --- JSON-LD ---------------------------------------------------------------
+    function ld(e, l) {
+        return e.stops.map((s) => {
+            const min = (e.price.match(/\d+/) || [])[0];
+            const place = [e.venue, cityName(s.city, l)].filter(Boolean).join(', ');
+            const when = full(s.dates, l);
+            const lineup = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
+            const description = (e.fest
+                ? (l === 'pt' ? `${e.name}, ${when}, ${place}. Cartaz: ${lineup}.` : `${e.name}, ${when}, ${place}. Line-up: ${lineup}.`)
+                : (l === 'pt' ? `${e.name} ao vivo: ${place}, ${when}.` : `${e.name} live at ${place}, ${when}.`)) + (e.fact ? ` ${e.fact[l]}` : '');
+            const node = {
+                '@type': e.fest ? 'Festival' : 'MusicEvent', name: e.name,
+                description, image: [`${SITE}/opengraph.png`], ...(e.slug ? { url: SITE + url(l, e.slug[l]) } : {}),
+                startDate: s.dates[0], endDate: s.dates[s.dates.length - 1],
+                eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+                location: { '@type': 'Place', name: e.venue || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
+                performer: (e.fest ? e.concerts.flatMap((c) => c.artist.replace(/^.*?: /, '').split(', ')) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
+                offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
+            };
+            if (min) Object.assign(node.offers, { price: min, priceCurrency: 'EUR' });
+            return node;
+        });
+    }
+
+    if (ldOnly) return pt.filter((e) => e.last >= today).flatMap((e) => ld(e, 'en'));
+
     // --- очистка прошлой сборки ----------------------------------------------
     for (const d of fs.readdirSync(ROOT, { withFileTypes: true })) {
         if (d.isDirectory() && (/-20\d\d$/.test(d.name) || ['lisbon', 'porto', 'spain', 'pt'].includes(d.name))) {
@@ -124,7 +153,6 @@ module.exports = function buildPages() {
     }
 
     const urls = [];
-    const url = (l, slug) => `/${l === 'pt' ? 'pt/' : ''}${slug ? slug + '/' : ''}`;
     const areaMonthSlug = (a, l, m) => `${a.slug[l]}/${slugify(MONTHS[l][m])}-${YEAR}`;
 
     // --- куски разметки --------------------------------------------------------
@@ -154,23 +182,6 @@ module.exports = function buildPages() {
 			<a href="${url(l, l === 'pt' ? 'espanha' : 'spain')}">${T[l].spain}</a>
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
-
-    // --- JSON-LD ---------------------------------------------------------------
-    function ld(e, l) {
-        return e.stops.map((s) => {
-            const min = (e.price.match(/\d+/) || [])[0];
-            const node = {
-                '@type': e.fest ? 'Festival' : 'MusicEvent', name: e.name,
-                startDate: s.dates[0], endDate: s.dates[s.dates.length - 1],
-                eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-                location: { '@type': 'Place', name: e.venue || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
-                performer: (e.fest ? e.concerts.flatMap((c) => c.artist.replace(/^.*?: /, '').split(', ')) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
-                offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
-            };
-            if (min) Object.assign(node.offers, { price: min, priceCurrency: 'EUR' });
-            return node;
-        });
-    }
 
     // --- запись страницы ---------------------------------------------------------
     function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, events, index = true }) {
