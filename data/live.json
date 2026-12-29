@@ -528,5 +528,34 @@
       { "date": "2024-06-23", "place": "MEO Arena", "city": "Lisbon", "tour": "GUTS World Tour" },
       { "date": "2025-07-10", "place": "NOS Alive", "city": "Oeiras", "tour": "GUTS World Tour: Spilled", "festival": true }
     ]
+  },
+  "The Warning": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2024-04-05", "place": "Lisboa ao Vivo", "city": "Lisbon", "tour": "Europe Tour 2024" },
+      { "date": "2026-07-10", "place": "NOS Alive", "city": "Oeiras", "tour": "World Tour 2026", "festival": true }
+    ]
+  },
+  "Tash Sultana": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2019-07-12", "place": "NOS Alive", "city": "Oeiras", "tour": "Flow State", "festival": true },
+      { "date": "2022-03-15", "place": "Coliseu dos Recreios", "city": "Lisbon" },
+      { "date": "2023-07-08", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+    ]
+  },
+  "Gracie Abrams": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2025-02-11", "place": "MEO Arena", "city": "Lisbon", "tour": "The Secret of Us" }
+    ]
+  },
+  "aespa": {
+    "checked": "2026-12-29",
+    "portugal": []
+  },
+  "Fall Out Boy": {
+    "checked": "2026-12-29",
+    "portugal": []
   }
 }

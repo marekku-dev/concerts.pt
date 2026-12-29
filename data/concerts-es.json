@@ -201,7 +201,12 @@
     "city": "Barcelona",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "palau-sant-jordi"
+    "venue": "palau-sant-jordi",
+    "info": {
+      "support": [
+        "Die Spitz"
+      ]
+    }
   },
   {
     "artist": "Hilary Duff",

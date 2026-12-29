@@ -7,10 +7,10 @@ import { esc } from './util.mjs';
 const monthYear = (iso, l) => { const { y, m } = parts(iso); return l === 'pt' ? `${MONTHS.pt[m]} de ${y}` : `${MONTHS.en[m]} ${y}`; };
 const fact = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
 
-function history(who, l, many) {
+function history(who, l, many, abroad) {
     const visits = who.portugal;
     const title = many ? `<h3>${esc(who.name)}</h3>\n\t\t` : '';
-    if (!visits.length) return `${title}<p>${T[l].firstTime}</p>`;
+    if (!visits.length) return `${title}<p>${abroad ? T[l].never : T[l].firstTime}</p>`;
     const city = (v) => (v.festival || v.place.includes(v.city) ? '' : `, ${cityName(v.city, l)}`);
     const show = (v) => `${esc(v.place + city(v))}<br>${monthYear(v.date, l)}`;
     const tour = (v) => (v.tour ? `<br><span>${esc(v.tour)}</span>` : '');
@@ -28,7 +28,7 @@ function history(who, l, many) {
 
 export const beforeCard = (e, l) => {
     const known = (e.live || []).filter((w) => w.portugal);
-    return known.length ? card(T[l].before, known.map((w) => history(w, l, known.length > 1)).join('\n\t\t'), 'page-before') : '';
+    return known.length ? card(T[l].before, known.map((w) => history(w, l, known.length > 1, e.country === 'ES')).join('\n\t\t'), 'page-before') : '';
 };
 
 // Сетлист свёрнут: не все хотят знать заранее, что будет
