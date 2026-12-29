@@ -1,84 +1,4 @@
-/* Шрифт главного заголовка страницы. Лицензия OFL, лежит рядом со шрифтом */
-@font-face {
-	font-family: "Funnel Display";
-	src: url("/fonts/funnel-display.woff2") format("woff2");
-	font-weight: 600;
-	font-display: swap;
-	unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
-}
-
-@font-face {
-	font-family: "Funnel Display";
-	src: url("/fonts/funnel-display-ext.woff2") format("woff2");
-	font-weight: 600;
-	font-display: swap;
-	unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-	font-size: 16px;
-	line-height: 20px;
-}
-
-body {
-	font-family: Arial, Helvetica, sans-serif;
-	background-color: #f5f5f5;
-}
-
-a {
-	color: #000;
-}
-
-
-h1, h2, h3 {
-	font-weight: 400;
-}
-
-h1 {
-	font: 600 29px/1.05 "Funnel Display", Arial, Helvetica, sans-serif;
-	letter-spacing: -0.02em;
-	text-wrap: balance;
-}
-
-h1 + .intro {
-	margin-top: 12px;
-}
-
-footer {
-	padding-bottom: 30px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 12px;
-	color: #b3b3b3;
-    background-color: #fff;
-    margin-top: -4px;
-}
-
-footer a {
-	color: #b3b3b3;
-}
-
-/* Ссылки на страницы городов, Испании и другой язык */
-.page-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 6px 14px;
-	padding: 0 12px;
-}
-
-.intro {
-	color: #b3b3b3;
-	margin: 5px 0;
-	text-align: left;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
-}
+/* Списки концертов: месяцы, карточки, «worth the trip» */
 
 .festival-header h3 {
 	text-transform: uppercase;
@@ -94,26 +14,6 @@ footer a {
 .festival-block.expanded .festival-header h3,
 .festival-block.expanded .festival-header .concert-meta p {
 	color: #000;
-}
-
-.update {
-	width: 100%;
-	text-align: right;
-	color: #b3b3b3;
-}
-
-.wrapper {
-	position: relative;
-	width: 360px;
-	margin: 0 auto 20px;
-	/* MONTH CARDS активны: wrapper прозрачный, белый фон «нарезан» на
-	   карточки; padding 0 по бокам — карточки во всю ширину 360px;
-	   gap 4px — серые промежутки между всеми карточками. */
-	/* Сверху 30px серого поля: на отдельных страницах в нём ссылки назад */
-	padding: 30px 0 10px;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
 }
 
 #concerts {
@@ -141,11 +41,6 @@ footer a {
 
 .concert h3 a, .festival-header h3 a {
 	color: inherit;
-}
-
-.intro-card {
-    padding: 12px 12px 64px;
-    background-color: #fff;
 }
 
 .price-wrapper {
@@ -348,18 +243,6 @@ a.city-link {
     opacity: 1;
 }
 
-
-@media (max-width: 768px) {
-    /* Wrapper во всю ширину экрана, без скруглений и внешних отступов.
-       Фон страницы остаётся серым (из body) — между белыми карточками
-       месяцев видны серые промежутки. */
-    .wrapper {
-        width: 100vw;
-        border-radius: 0;
-        margin: 0;
-    }
-}
-
 /* Подпись месяца в плоском списке (MONTH_HEADINGS). Тихий стиль, как
    у прочих подписей сайта (uppercase, серый, разрядка), отбита воздухом
    сверху, чтобы месяцы дышали и список не выглядел сплошным. Выровнена
@@ -395,167 +278,6 @@ a.city-link {
 
 /* ===== /MONTH CARDS ===== */
 
-/* Newsletter subscription.
-   Белый фон карточки (MONTH CARDS) + flex-раскладка. По бокам padding 12px
-   как у месяцев-карточек, сверху/снизу — 40px воздуха. */
-.subscribe {
-    background-color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 40px 12px;
-}
-
-.subscribe-copy h2 {
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-}
-
-.subscribe-copy p {
-    color: #b3b3b3;
-    text-align: left;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
-}
-
-.subscribe-copy p:not(:last-child) {
-    margin-bottom: 5px;
-}
-
-.subscribe-form {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.subscribe-input {
-    flex: 1;
-    min-width: 0;
-    background: #f7f7f7;
-    border: solid 1px transparent;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-family: inherit;
-    font-size: 16px;
-    line-height: 20px;
-    color: #000;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.subscribe-input::placeholder {
-    color: #b3b3b3;
-}
-
-.subscribe-input:focus {
-    outline: none;
-    background: #fff;
-    border-color: #000;
-}
-
-.subscribe-button {
-    flex-shrink: 0;
-    background: #000;
-    border: solid 1px #000;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 16px;
-    line-height: 20px;
-    color: #fff;
-    padding: 8px 16px;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-@media (hover: hover) {
-    .subscribe-button:hover:not(:disabled) {
-        background-color: #333;
-        border-color: #333;
-    }
-}
-
-.subscribe-button:disabled {
-    cursor: default;
-    background: none;
-    color: #b3b3b3;
-    border-color: #b3b3b3;
-}
-
-.subscribe-message {
-    flex-basis: 100%;
-    color: #b3b3b3;
-    padding-top: 5px;
-}
-
-.subscribe-message:empty {
-    display: none;
-}
-
-.subscribe-message.success {
-    color: #000;
-}
-
-.subscribe-message.error {
-    color: #000;
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
-}
-
-.subscribe-copy a {
-    color: inherit;
-}
-
-/* Согласие на cookies (analytics.js). Две одинаковые кнопки. */
-.cookie-banner {
-    position: fixed;
-    left: 50%;
-    bottom: 12px;
-    transform: translateX(-50%);
-    width: min(360px, calc(100vw - 24px));
-    z-index: 20;
-    background: #fff;
-    padding: 12px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
-}
-
-.cookie-banner a {
-    color: #767676;
-}
-
-.cookie-actions {
-    display: flex;
-    gap: 5px;
-    margin-top: 12px;
-}
-
-.cookie-actions button {
-    flex: 1;
-    background: #000;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 16px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.cookie-settings {
-    background: none;
-    border: none;
-    color: #b3b3b3;
-    font-family: inherit;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-@media (hover: hover) {
-    .cookie-actions button:hover {
-        background: #333;
-    }
-}
-
 /* «More» в раскрытой карточке: ссылка на страницу концерта */
 #concerts .more {
     text-align: center;
@@ -589,6 +311,43 @@ a.city-link {
 
 @media (hover: hover) {
     #concerts .more-link:hover {
+        color: #000;
+    }
+}
+
+/* «Worth the trip»: серая строка в конце месяца, по нажатию раскрывается */
+.trips {
+    padding: 8px 6px 0;
+    color: #b3b3b3;
+}
+
+.trips summary {
+    list-style: none;
+    cursor: pointer;
+    text-wrap: pretty;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.trips summary::-webkit-details-marker {
+    display: none;
+}
+
+.trips-label {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.trips[open] .trips-names {
+    display: none;
+}
+
+.trips .page-row {
+    padding: 8px 0;
+    color: #000;
+}
+
+@media (hover: hover) {
+    .trips summary:hover {
         color: #000;
     }
 }

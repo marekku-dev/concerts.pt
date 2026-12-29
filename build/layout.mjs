@@ -8,20 +8,22 @@ import { esc, url } from './util.mjs';
 // Адреса для sitemap, пополняются при записи страниц
 export const urls = [];
 
-export const nav = (l, alt) => `<nav class="page-nav">
-			<a href="${url(l)}">Portugal</a>
-			<a href="${url(l, AREAS.lisbon.slug[l])}">${AREAS.lisbon.name[l]}</a>
+const nav = (l, alt, home) => `<nav class="page-nav">
+			${home ? '' : `<a href="${url(l)}">Portugal</a>
+			`}<a href="${url(l, AREAS.lisbon.slug[l])}">${AREAS.lisbon.name[l]}</a>
 			<a href="${url(l, AREAS.porto.slug[l])}">Porto</a>
 			<a href="${url(l, l === 'pt' ? 'espanha' : 'spain')}">${T[l].spain}</a>
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
-export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, index = true, image, picture }) {
+export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, graph: extra = [], index = true, image, picture }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
+    const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
     const trail = [{ name: T[l].home, href: url(l) }, ...crumbs];
     const graph = { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'BreadcrumbList', itemListElement: [...trail, { name: h1, href: self }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.href })) },
+        ...(home ? [] : [{ '@type': 'BreadcrumbList', itemListElement: [...trail, { name: h1, href: self }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.href })) }]),
+        ...extra,
         ...events.filter((e) => e.last >= today).flatMap((e) => jsonLd(e, l)),
     ] };
     const html = `<!DOCTYPE HTML>
@@ -30,8 +32,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="/css/main.css">
-	<link rel="stylesheet" href="/css/pages.css">
+	<link rel="stylesheet" href="/css/site.css">
 	<title>${esc(title)}</title>
 	<meta name="description" content="${esc(desc)}">${index ? '' : '\n\t<meta name="robots" content="noindex, follow">'}
 	<link rel="canonical" href="${SITE}${self}">
@@ -58,12 +59,12 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 
 <div class="wrapper">
 
-	<nav class="page-back">
+	${home ? '' : `<nav class="page-back">
 		<a href="${url(l)}"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h11"/></svg>${T[l].allConcerts}</a>${crumbs.map((c) => `
 		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
 	</nav>
-
-	<div class="intro-card ${facts ? 'page-top' : 'page-intro'}">
+`}
+	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}">
 		<h1>${esc(h1)}</h1>${intro ? `
 		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
 		<div class="page-facts">
@@ -87,7 +88,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	</section>
 
 	<footer>
-		${nav(l, alt)}
+		${nav(l, alt, home)}
 		<p>${T[l].support} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a></p>
 	</footer>
 

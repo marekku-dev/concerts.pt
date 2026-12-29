@@ -18,7 +18,7 @@ export function row(e, l) {
     const price = priceText(e.price, l);
     const city = esc(placeName(e.city, l));
     const lineup = e.fest ? `<p class="support">${e.concerts.map((c) => esc(c.artist)).join(', ')}</p>` : '';
-    return `<div class="page-row${e.last < today ? ' past' : ''}">
+    return `<div class="page-row${e.last < today ? ' past' : ''}" data-last="${e.last}">
 			<div class="concert-row"><h3>${name}</h3><p class="page-date">${(e.fest ? formatDates : exactDates)(e.dates, l)}</p></div>
 			<div class="concert-row"><p class="concert-city">${city}</p>${price ? `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${esc(price)}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>` : `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${l === 'pt' ? 'Bilhetes' : 'Tickets'}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>`}</div>
 			${lineup}
@@ -35,24 +35,34 @@ export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.m
 
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
-    type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.name) : undefined, artist: esc(e.name), nameLink: true,
+    type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
+    artist: esc(e.name), nameLink: true,
     dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
     price: e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]),
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates, mapLink: s.guide && esc(s.guide.mapLink) })) : undefined,
 });
 
-// Концерты карточками по месяцам, как на главной: по клику раскрываются
-// (src/js/cards.js), первый предстоящий раскрыт сразу.
-export function monthCards(list, l) {
+// «Worth the trip»: свёрнутая строка в конце месяца, артисты только из Испании
+const tripsRow = (list, l) => `<details class="trips">
+		<summary><span class="trips-label">${T[l].trip}</span><span class="trips-names">: ${list.map((e) => esc(e.name)).join(', ')}</span></summary>
+		${list.map((e) => row(e, l)).join('\n\t\t')}
+	</details>`;
+
+// Концерты карточками по месяцам: по клику раскрываются, первый предстоящий
+// раскрыт сразу. data-last нужен, чтобы прошедшие исчезали сами (src/js/cards.js).
+export function monthCards(list, l, trips = []) {
     const items = groupTours(list.map((e) => listItem(e, l)));
     const last = (item) => allDates(item).pop();
     const first = items.find((item) => last(item) >= today);
-    const groups = new Map();
-    items.forEach((item) => { const m = parts(allDates(item)[0]).m; groups.set(m, [...(groups.get(m) || []), item]); });
-    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}">${cardHTML(item, l)}</div>`;
+    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}" data-last="${last(item)}">${cardHTML(item, l)}</div>`;
+    const month = (iso) => parts(iso).m;
+    const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map((e) => month(e.dates[0]))])].sort((a, b) => a - b);
     return `<div id="concerts">
-	${[...groups].map(([m, g]) => card(MONTHS[l][m], g.map(block).join('\n\t\t'))).join('\n\n\t')}
+	${months.map((m) => {
+        const away = trips.filter((e) => month(e.dates[0]) === m);
+        return card(MONTHS[l][m], [...items.filter((x) => month(allDates(x)[0]) === m).map(block), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
+    }).join('\n\n\t')}
 	</div>`;
 }
 

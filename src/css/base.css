@@ -1,0 +1,113 @@
+/* Основа: шрифт, сетка страницы, шапка и подвал */
+
+/* Шрифт главного заголовка страницы. Лицензия OFL, лежит рядом со шрифтом */
+@font-face {
+	font-family: "Funnel Display";
+	src: url("/fonts/funnel-display.woff2") format("woff2");
+	font-weight: 600;
+	font-display: swap;
+	unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+	font-family: "Funnel Display";
+	src: url("/fonts/funnel-display-ext.woff2") format("woff2");
+	font-weight: 600;
+	font-display: swap;
+	unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+	font-size: 16px;
+	line-height: 20px;
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	background-color: #f5f5f5;
+}
+
+a {
+	color: #000;
+}
+
+
+h1, h2, h3 {
+	font-weight: 400;
+}
+
+h1 {
+	font: 600 29px/1.05 "Funnel Display", Arial, Helvetica, sans-serif;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+h1 + .intro {
+	margin-top: 12px;
+}
+
+footer {
+	padding-bottom: 30px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	color: #b3b3b3;
+    background-color: #fff;
+    margin-top: -4px;
+}
+
+footer a {
+	color: #b3b3b3;
+}
+
+/* Ссылки на страницы городов, Испании и другой язык */
+.page-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 14px;
+	padding: 0 12px;
+}
+
+.intro {
+	color: #b3b3b3;
+	margin: 5px 0;
+	text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.wrapper {
+	position: relative;
+	width: 360px;
+	margin: 0 auto 20px;
+	/* MONTH CARDS активны: wrapper прозрачный, белый фон «нарезан» на
+	   карточки; padding 0 по бокам — карточки во всю ширину 360px;
+	   gap 4px — серые промежутки между всеми карточками. */
+	/* Сверху 30px серого поля: на отдельных страницах в нём ссылки назад */
+	padding: 30px 0 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.intro-card {
+    padding: 12px 12px 64px;
+    background-color: #fff;
+}
+
+@media (max-width: 768px) {
+    /* Wrapper во всю ширину экрана, без скруглений и внешних отступов.
+       Фон страницы остаётся серым (из body) — между белыми карточками
+       месяцев видны серые промежутки. */
+    .wrapper {
+        width: 100vw;
+        border-radius: 0;
+        margin: 0;
+    }
+}

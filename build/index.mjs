@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DIST, ROOT, SITE, today, write } from './config.mjs';
 import { urls } from './layout.mjs';
-import { homePages } from './home.mjs';
+import { homePage } from './home.mjs';
 import { venuePages } from './pages/venues.mjs';
 import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
@@ -24,19 +24,19 @@ function copy(from, to) {
     for (const f of fs.readdirSync(src)) if (f !== '.DS_Store') copy(path.join(from, f), path.join(to, f));
 }
 copy('src/static', '.');
-copy('src/css', 'css');
+// Стили склеиваем в один файл, порядок важен
+write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
 copy('src/js', 'js');
 copy('src/shared', 'shared');
-for (const f of ['concerts.json', 'venues.json']) copy(`data/${f}`, `data/${f}`);
 
 for (const l of ['en', 'pt']) {
+    homePage(l);
     venuePages(l);
     cityPages(l);
     spainPage(l);
     artistPages(l);
     archivePage(l);
 }
-homePages();
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -46,7 +46,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>\n`).join('')}</urlset>
+${urls.filter((u) => u !== '/').map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>\n`).join('')}</urlset>
 `);
 
-console.log(`[build] Готово: dist/, страниц — ${urls.length + 1}`);
+console.log(`[build] Готово: dist/, страниц — ${urls.length}`);

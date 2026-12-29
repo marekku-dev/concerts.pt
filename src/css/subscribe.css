@@ -1,0 +1,113 @@
+/* Подписка на письмо */
+
+/* Newsletter subscription.
+   Белый фон карточки (MONTH CARDS) + flex-раскладка. По бокам padding 12px
+   как у месяцев-карточек, сверху/снизу — 40px воздуха. */
+.subscribe {
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 40px 12px;
+}
+
+.subscribe-copy h2 {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.subscribe-copy p {
+    color: #b3b3b3;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.subscribe-copy p:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+.subscribe-form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.subscribe-input {
+    flex: 1;
+    min-width: 0;
+    background: #f7f7f7;
+    border: solid 1px transparent;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: #000;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.subscribe-input::placeholder {
+    color: #b3b3b3;
+}
+
+.subscribe-input:focus {
+    outline: none;
+    background: #fff;
+    border-color: #000;
+}
+
+.subscribe-button {
+    flex-shrink: 0;
+    background: #000;
+    border: solid 1px #000;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: #fff;
+    padding: 8px 16px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .subscribe-button:hover:not(:disabled) {
+        background-color: #333;
+        border-color: #333;
+    }
+}
+
+.subscribe-button:disabled {
+    cursor: default;
+    background: none;
+    color: #b3b3b3;
+    border-color: #b3b3b3;
+}
+
+.subscribe-message {
+    flex-basis: 100%;
+    color: #b3b3b3;
+    padding-top: 5px;
+}
+
+.subscribe-message:empty {
+    display: none;
+}
+
+.subscribe-message.success {
+    color: #000;
+}
+
+.subscribe-message.error {
+    color: #000;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.subscribe-copy a {
+    color: inherit;
+}
