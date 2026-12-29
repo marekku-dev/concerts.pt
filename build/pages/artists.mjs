@@ -19,6 +19,10 @@ export function artistPages(l) {
         const area = areaOf(e.city);
         const inn = e.city === 'Porto' ? 'no' : e.city === 'Figueira da Foz' ? 'na' : 'em';
         const where = multi ? (en ? 'Portugal' : 'Portugal') : place;
+        // Пригород ищут по большому городу: в названии страницы «Lisbon (Oeiras)»
+        const suburb = !multi && area && cityName(e.city, l) !== area.name[l];
+        const found = suburb ? `${area.name[l]} (${place})` : where;
+        const innFound = suburb && area.name.en === 'Porto' ? 'no' : inn;
         const when = fullDates(e.dates, l);
         const price = priceText(e.price, l);
         const sold = e.price === 'Sold out';
@@ -49,10 +53,10 @@ export function artistPages(l) {
         const venuePt = e.venue ? ` (${e.venue})` : '';
         page(l, e.slug, {
             title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
-                : (en ? `${e.name} in ${where} ${YEAR}: ` : `${e.name} ${multi ? 'em' : inn} ${where} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
+                : (en ? `${e.name} in ${found} ${YEAR}: ` : `${e.name} ${multi ? 'em' : innFound} ${found} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
             desc: e.fest ? (en ? `${e.name}, ${when}, ${place}. Line-up so far: ${artists}. Prices and tickets.` : `${e.name}, ${when}, ${place}. Cartaz até agora: ${artists}. Preços e bilhetes.`)
-                : (en ? `${e.name} live in ${place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
-                    : `${e.name} ${multi ? 'em' : inn} ${place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
+                : (en ? `${e.name} live in ${suburb ? found : place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
+                    : `${e.name} ${multi ? 'em' : innFound} ${suburb ? found : place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
