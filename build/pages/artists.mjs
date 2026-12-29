@@ -4,6 +4,8 @@ import { YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { pt } from '../events.mjs';
 import { card, festPricing, row, thereCard, timeline } from '../blocks.mjs';
+import { calendar } from '../calendar.mjs';
+import { beforeCard, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
 import { areaOf, esc, fullDates, url } from '../util.mjs';
@@ -25,7 +27,7 @@ export function artistPages(l) {
         const rows = [
             ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
-            e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
+            !(e.live || []).length && e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
         ].filter(Boolean).join('\n\t\t\t');
         const evening = timeline(e, l);
         const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
@@ -60,10 +62,10 @@ export function artistPages(l) {
 		<dl>
 			${rows}
 		</dl>
-		${[evening, button, note].filter(Boolean).join('\n\t\t')}
+		${[evening, button, note, past ? '' : calendar(e, l)].filter(Boolean).join('\n\t\t')}
 	</section>
 
-	${[lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
+	${[lineup, beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
             events: [e], index: true,
         });
     }

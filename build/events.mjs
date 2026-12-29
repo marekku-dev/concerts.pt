@@ -5,6 +5,7 @@ import { fullDates, slugify, url } from './util.mjs';
 
 export const venues = readJSON('venues.json');
 const facts = readJSON('facts.json');
+const live = readJSON('live.json');
 
 function normalize(data, country) {
     return data.map((x) => {
@@ -29,6 +30,8 @@ function normalize(data, country) {
             if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
             else if (!fest && facts.artists[x.artist]) {
                 e.fact = facts.artists[x.artist];
+                // История приездов и сетлист; «Группа А, Группа Б» — у каждой свои
+                e.live = x.artist.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
                 const where = (l) => (e.cities.length > 1 ? 'portugal' : slugify(cityName(e.city, l)));
                 e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
             }
@@ -51,7 +54,7 @@ export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).sli
     .sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0)).slice(0, n).map((e) => e.name).join(', ');
 
 // Местное время Португалии со сдвигом, для разметки: 2027-01-10T19:30+00:00
-const stamp = (iso, time) => {
+export const stamp = (iso, time) => {
     const off = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Lisbon', timeZoneName: 'longOffset' })
         .formatToParts(new Date(`${iso}T12:00:00Z`)).find((p) => p.type === 'timeZoneName').value.replace('GMT', '');
     return `${iso}T${time}${off || '+00:00'}`;

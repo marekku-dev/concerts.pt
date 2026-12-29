@@ -140,6 +140,138 @@
 	text-wrap: balance;
 }
 
+/* Ссылки «добавить в календарь» под кнопкой */
+.page-calendar {
+	margin-top: 10px;
+	color: #b3b3b3;
+	text-align: center;
+}
+
+.page-calendar a,
+.setlist-from a,
+.page-setlist summary {
+	color: #b3b3b3;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+/* Прошлые приезды: шкала лет, чёрная точка — этот концерт */
+.visits {
+	position: relative;
+	height: 8px;
+	margin-top: 10px;
+}
+
+.visits::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: #e5e5e5;
+}
+
+.visits i {
+	position: absolute;
+	top: 0;
+	left: calc(var(--at) * (100% - 8px));
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #b3b3b3;
+}
+
+.visits i:last-child {
+	background: #000;
+}
+
+.visits-years {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 6px;
+	color: #b3b3b3;
+}
+
+.visits-years b {
+	color: #000;
+	font-weight: 400;
+}
+
+.page-before dl {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.page-before dd span {
+	color: #b3b3b3;
+}
+
+.page-before h3 {
+	margin-top: 6px;
+}
+
+.page-before dl + h3 {
+	margin-top: 28px;
+}
+
+/* Сетлист, свёрнут по умолчанию */
+.setlist-from {
+	padding: 6px 0 0;
+	text-align: center;
+}
+
+.page-setlist summary {
+	margin-top: 10px;
+	text-align: center;
+	list-style: none;
+	cursor: pointer;
+}
+
+.page-setlist summary::-webkit-details-marker {
+	display: none;
+}
+
+.page-setlist details[open] .closed,
+.page-setlist details:not([open]) .opened {
+	display: none;
+}
+
+.page-setlist ol {
+	margin: 14px 0 0;
+	padding: 0;
+	columns: 2;
+	column-gap: 12px;
+	list-style-position: inside;
+}
+
+.page-setlist li {
+	break-inside: avoid;
+	padding: 2px 0 2px 28px;
+	text-indent: -28px;
+	list-style: none;
+	counter-increment: list-item;
+}
+
+.page-setlist li::before {
+	content: counter(list-item);
+	display: inline-block;
+	width: 28px;
+	color: #b3b3b3;
+	text-indent: 0;
+}
+
+.page-setlist details p {
+	margin-top: 14px;
+	color: #b3b3b3;
+}
+
+.page-setlist details p + ol {
+	margin-top: 2px;
+}
+
 .page-links p {
 	display: flex;
 	flex-wrap: wrap;
@@ -168,6 +300,9 @@
 		color: #000;
 	}
 
+	.page-calendar a:hover,
+	.setlist-from a:hover,
+	.page-setlist summary:hover,
 	.page-more a:hover {
 		color: #000;
 	}
