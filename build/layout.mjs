@@ -28,6 +28,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="/css/main.css">
 	<link rel="stylesheet" href="/css/pages.css">
 	<title>${esc(title)}</title>
