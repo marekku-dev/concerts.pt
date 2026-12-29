@@ -13,7 +13,8 @@ import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
 
-fs.rmSync(DIST, { recursive: true, force: true });
+// Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
+fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 
 // Файлы, которые идут в dist как есть
 function copy(from, to) {
