@@ -18,7 +18,7 @@
 }
 
 .page-row {
-	padding: 8px 6px;
+	padding: 8px 0;
 }
 
 .page-row h3 a,
@@ -37,7 +37,7 @@
 
 .page-facts dl,
 .page-fact p {
-	padding: 6px;
+	padding: 6px 0;
 }
 
 .fact-row {
@@ -63,7 +63,7 @@
 
 .page-button {
 	display: block;
-	margin: 10px 6px 0;
+	margin: 10px 0 0;
 	padding: 9px 16px;
 	background: #000;
 	color: #fff;
@@ -84,7 +84,7 @@
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 6px 14px;
-	padding: 8px 6px;
+	padding: 8px 0;
 }
 
 .page-more {
