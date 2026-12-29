@@ -16,7 +16,11 @@ import { artistPages } from './pages/artists.mjs';
 fs.rmSync(DIST, { recursive: true, force: true });
 
 // Файлы, которые идут в dist как есть
-const copy = (from, to) => fs.cpSync(path.join(ROOT, from), path.join(DIST, to), { recursive: true });
+function copy(from, to) {
+    const src = path.join(ROOT, from);
+    if (!fs.statSync(src).isDirectory()) { write(to, fs.readFileSync(src)); return; }
+    for (const f of fs.readdirSync(src)) if (f !== '.DS_Store') copy(path.join(from, f), path.join(to, f));
+}
 copy('src/static', '.');
 copy('src/css', 'css');
 copy('src/js', 'js');
