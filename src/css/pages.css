@@ -52,8 +52,14 @@
 	flex-shrink: 0;
 }
 
+/* Страница концерта: заголовок, дата, время и билеты в одной карточке */
+.page-top {
+	padding-bottom: 12px;
+	margin-bottom: 4px;
+}
+
 .page-facts {
-	padding-top: 12px;
+	margin-top: 48px;
 }
 
 .page-facts dl {

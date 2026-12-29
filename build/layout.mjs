@@ -15,7 +15,7 @@ export const nav = (l, alt) => `<nav class="page-nav">
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
-export function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, events, index = true }) {
+export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, index = true }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const trail = [{ name: T[l].home, href: url(l) }, ...crumbs];
@@ -58,12 +58,15 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, even
 		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
 	</nav>
 
-	<div class="intro-card page-intro">
+	<div class="intro-card ${facts ? 'page-top' : 'page-intro'}">
 		<div class="title">
 			<h1>${esc(h1)}</h1>
 			<p>${YEAR}</p>
 		</div>${intro ? `
-		<p class="intro">${esc(intro)}</p>` : ''}
+		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
+		<div class="page-facts">
+		${facts}
+		</div>` : ''}
 	</div>
 
 	${body}

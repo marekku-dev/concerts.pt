@@ -57,14 +57,11 @@ export function artistPages(l) {
             crumbs: area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
             intro: past ? T[l].past : '',
-            body: `<section class="month-group page-facts">
-		<dl>
+            facts: `<dl>
 			${rows}
 		</dl>
-		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}
-	</section>
-
-	${[lineup, beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
+		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
+            body: [lineup, beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true,
         });
     }
