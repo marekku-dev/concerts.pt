@@ -7,6 +7,7 @@ import { card, festPricing, row, spainCard, thereCard, timeline } from '../block
 import { calendar } from '../calendar.mjs';
 import { beforeCard, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
+import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
 import { areaOf, clock, esc, fullDates, url } from '../util.mjs';
 
@@ -70,7 +71,7 @@ export function artistPages(l) {
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
             body: [lineup, past ? '' : spainCard(inSpain(e), l), beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
-            events: [e], index: true,
+            events: [e], index: true, image: ogImage(e, l),
         });
     }
 }

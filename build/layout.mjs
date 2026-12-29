@@ -15,7 +15,7 @@ export const nav = (l, alt) => `<nav class="page-nav">
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
-export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, index = true }) {
+export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, index = true, image = `${SITE}/opengraph.png` }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const trail = [{ name: T[l].home, href: url(l) }, ...crumbs];
@@ -42,7 +42,9 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	<meta property="og:title" content="${esc(title)}">
 	<meta property="og:description" content="${esc(desc)}">
 	<meta property="og:url" content="${SITE}${self}">
-	<meta property="og:image" content="${SITE}/opengraph.png">
+	<meta property="og:image" content="${image}">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/png" href="/favicon.png">
 	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
