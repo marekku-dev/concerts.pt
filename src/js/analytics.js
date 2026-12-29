@@ -1,3 +1,13 @@
+// Cloudflare Web Analytics: считает просмотры без cookies, поэтому работает сразу,
+// не дожидаясь ответа в баннере. Только на самом сайте, локальные просмотры не считаем.
+if (/^(www\.)?concerts\.pt$/.test(location.hostname)) {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.dataset.cfBeacon = '{"token": "4c4f789b4e464484a57571581cbc80df"}';
+    document.head.appendChild(s);
+}
+
 // Google Analytics 4. До согласия ничего не загружается и cookies не ставятся.
 // Выбор хранится в localStorage; поменять его можно ссылкой «Cookies» внизу.
 (() => {
