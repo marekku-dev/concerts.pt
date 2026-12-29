@@ -28,18 +28,16 @@ function cityHTML(city, mapLink, extraCls = '') {
     return `<p class="${cls}">${city}</p>`;
 }
 
-// Города тура в раскрытой карточке: город и дата слева, цена справа
-function stopsHTML(stops) {
-    const rows = stops.map(s => `
+// Города тура в раскрытой карточке: город, дата и «more» слева, цена справа
+function stopsHTML(stops, artist) {
+    return stops.map(s => `
                     <div class="concert-row tour-stop detail">
-                        <div class="tour-stop-place">${cityHTML(s.city, s.mapLink)}<span>${formatDates(s.dates, LANG)}</span></div>
+                        <div class="tour-stop-place">${cityHTML(s.city, s.mapLink)}<span>${formatDates(s.dates, LANG)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${UI.more}: ${artist} ${inCity(s.city, LANG)}">${UI.more}</a>` : ''}</div>
                         <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
                             <span class="price">${priceText(s.price, LANG)}</span>
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
                         </a>
                     </div>`).join('');
-    const links = stops.filter(s => s.page).map(s => `<a href="${s.page}" class="more-link">${UI.more} ${inCity(s.city, LANG)}</a>`).join('');
-    return rows + (links ? `<p class="detail more">${links}</p>` : '');
 }
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
@@ -119,7 +117,7 @@ export function cardHTML(item) {
                 <h3>${item.artist}${lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
-            ${stopsHTML(item.stops)}
+            ${stopsHTML(item.stops, item.artist)}
         `;
         }
 

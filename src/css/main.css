@@ -568,8 +568,8 @@ a.city-link {
     text-underline-offset: 3px;
 }
 
-#concerts .more-link + .more-link {
-    margin-left: 14px;
+.tour-stop-place .more-link {
+    margin-left: 8px;
 }
 
 /* Тур по нескольким городам: строка на каждый город в раскрытой карточке */
