@@ -93,5 +93,20 @@
     "name": "Parque da Cidade",
     "city": "Porto",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+da+Cidade+Porto"
+  },
+  "super-bock-arena": {
+    "name": "Super Bock Arena",
+    "city": "Porto",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Super+Bock+Arena+Pavilh%C3%A3o+Rosa+Mota+Porto"
+  },
+  "coliseu-porto": {
+    "name": "Coliseu Porto Ageas",
+    "city": "Porto",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Porto+Ageas"
+  },
+  "casa-da-musica": {
+    "name": "Casa da Música",
+    "city": "Porto",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto"
   }
 }

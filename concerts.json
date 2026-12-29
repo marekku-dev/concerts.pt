@@ -1057,6 +1057,20 @@
     "venue": "coliseu-lisboa"
   },
   {
+    "artist": "Benjamin Clementine",
+    "dates": [
+      "2027-04-02",
+      "2027-04-04"
+    ],
+    "price": "€25...65",
+    "link": "https://blueticket.meo.pt/en/event/16928/benjamin-clementine-back-to-basics",
+    "festival": null,
+    "city": "Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "coliseu-porto"
+  },
+  {
     "artist": "Simple Minds",
     "dates": [
       "2027-04-05",
@@ -1083,6 +1097,20 @@
     "venue": "meo-arena"
   },
   {
+    "artist": "Benjamin Clementine",
+    "dates": [
+      "2027-04-06",
+      "2027-04-07"
+    ],
+    "price": "€20...70",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/189442-benjamin_clementine_back_to_basics-coliseu_de_lisboa/",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "coliseu-lisboa"
+  },
+  {
     "artist": "Megadeth",
     "dates": [
       "2027-04-13"
@@ -1096,6 +1124,32 @@
     "venue": "campo-pequeno"
   },
   {
+    "artist": "Kula Shaker",
+    "dates": [
+      "2027-04-13"
+    ],
+    "price": "€32",
+    "link": "https://www.masqueticket.com/en/entradas/kula-shaker-reinkarnate-lisboa-2027",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "lav-lisboa-ao-vivo"
+  },
+  {
+    "artist": "Kula Shaker",
+    "dates": [
+      "2027-04-14"
+    ],
+    "price": "€32",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/188615-kula_shaker_reinkarnate_celebrating_30_years_of_k_porto-casa_da_musica/",
+    "festival": null,
+    "city": "Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "casa-da-musica"
+  },
+  {
     "artist": "Sabaton",
     "dates": [
       "2027-04-15"
@@ -1107,6 +1161,32 @@
     "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "meo-arena"
+  },
+  {
+    "artist": "The Calling",
+    "dates": [
+      "2027-04-23"
+    ],
+    "price": "€30...55",
+    "link": "https://www.ticketline.pt/evento/the-calling-108103",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": 2004,
+    "added": "2026-12-29",
+    "venue": "campo-pequeno"
+  },
+  {
+    "artist": "The Calling",
+    "dates": [
+      "2027-04-24"
+    ],
+    "price": "€30...55",
+    "link": "https://tickett.com/pt-PT/event/2079",
+    "festival": null,
+    "city": "Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "super-bock-arena"
   },
   {
     "artist": "U2",
