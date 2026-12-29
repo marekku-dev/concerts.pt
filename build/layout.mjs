@@ -30,6 +30,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" href="/css/main.css">
 	<link rel="stylesheet" href="/css/pages.css">
+	<script src="/font-test/switch.js"></script>
 	<title>${esc(title)}</title>
 	<meta name="description" content="${esc(desc)}">${index ? '' : '\n\t<meta name="robots" content="noindex, follow">'}
 	<link rel="canonical" href="${SITE}${self}">
