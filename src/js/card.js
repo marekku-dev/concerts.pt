@@ -44,7 +44,7 @@ function stopsHTML(stops) {
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
 // их появление/скрытие анимируется через CSS по классу .expanded
-export function cardHTML(item, inPtLabelHTML = () => '') {
+export function cardHTML(item) {
     if (item.type === 'festival') {
         // Если у фестиваля есть отмеченные (featured) артисты,
         // в свёрнутом виде показываем только их, остальных скрываем
@@ -66,13 +66,11 @@ export function cardHTML(item, inPtLabelHTML = () => '') {
             const hiddenCls = (hasFeatured && !concert.featured)
                 ? ' festival-concert-collapsible' : '';
 
-            // Лейбл «<date> in PT», если артист уже есть в PT
-            const inPtLabel = inPtLabelHTML(concert.artist, concert.dates);
 
             concertsHTML += `
                 <div class="festival-concert${hiddenCls}">
                     <div class="festival-concert-row">
-                        <span class="artist">${concert.artist}${lastInPtLabel}${inPtLabel}</span>
+                        <span class="artist">${concert.artist}${lastInPtLabel}</span>
                         <span class="date">${formattedDate}</span>
                     </div>
                     ${supportHTML}
@@ -114,13 +112,11 @@ export function cardHTML(item, inPtLabelHTML = () => '') {
 
         const lastInPtLabel = lastInPtLabelHTML(item.lastInPortugal);
 
-        // Лейбл «<date> in PT» для дубля в ES
-        const inPtLabel = inPtLabelHTML(item.artist, item.dates);
 
         if (item.stops) {
             return `
             <div class="concert-row">
-                <h3>${item.artist}${lastInPtLabel}${inPtLabel}</h3>
+                <h3>${item.artist}${lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
             ${stopsHTML(item.stops)}
@@ -130,7 +126,7 @@ export function cardHTML(item, inPtLabelHTML = () => '') {
         return `
             <div class="concert-row">
                 <div class="concert-name">
-                    <h3>${item.artist}${lastInPtLabel}${inPtLabel}</h3>
+                    <h3>${item.artist}${lastInPtLabel}</h3>
                     ${concertCityHTML}
                 </div>
                 <div class="concert-meta">

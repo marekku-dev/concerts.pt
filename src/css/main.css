@@ -345,46 +345,7 @@ a.city-link {
 }
 
 
-.toggle-past {
-    align-self: flex-start;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #b3b3b3;
-    font-family: inherit;
-    font-size: 16px;
-    line-height: 20px;
-    padding: 4px 0;
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
-}
-
-@media (hover: hover) {
-    .toggle-past:hover {
-        color: #000;
-    }
-}
-
-.today-divider {
-    margin: 10px 0;
-}
-
-/* Разделительная линия «прошедшие / предстоящие».
-   На десктопе чуть шире контейнера (вылезает за края на 40px),
-   на мобиле — вровень с контейнером.
-   ===== MONTH CARDS (фича на паузе): в режиме месяцев-карточек линия
-   во всю ширину карточек (margin: 0), без вылета. ===== /MONTH CARDS ===== */
-.today-line {
-    height: 1px;
-    background-color: #000;
-    margin: 0 -40px;
-}
-
 @media (max-width: 768px) {
-    .today-line {
-        margin: 0;
-    }
-
     /* Wrapper во всю ширину экрана, без скруглений и внешних отступов.
        Фон страницы остаётся серым (из body) — между белыми карточками
        месяцев видны серые промежутки. */
@@ -541,9 +502,6 @@ a.city-link {
 .subscribe-copy a {
     color: inherit;
 }
-
-/* Стили переключателя PT/ES вынесены в spain-feature.css
-   (подключается в index.html после main.css). */
 
 /* Согласие на cookies (analytics.js). Две одинаковые кнопки. */
 .cookie-banner {

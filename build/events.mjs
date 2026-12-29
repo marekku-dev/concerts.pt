@@ -7,7 +7,7 @@ export const venues = readJSON('venues.json');
 const facts = readJSON('facts.json');
 const live = readJSON('live.json');
 
-function normalize(data, country) {
+function normalize(data, country, year = YEAR) {
     return data.map((x) => {
         const fest = x.type === 'festival';
         const v = (x.venue && venues[x.venue]) || {};
@@ -26,7 +26,7 @@ function normalize(data, country) {
         // «Porto & Lisbon» с двумя датами: по одной дате на город
         e.stops = e.cities.length > 1 && e.cities.length === dates.length
             ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]] })) : [{ city: e.city, dates, guide: v }];
-        if (country === 'PT') {
+        if (country === 'PT' && year === YEAR) {
             if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
             else if (!fest && facts.artists[x.artist]) {
                 e.fact = facts.artists[x.artist];
@@ -37,11 +37,12 @@ function normalize(data, country) {
             }
         }
         return e;
-    }).filter((e) => e.dates[0].startsWith(YEAR));
+    }).filter((e) => e.dates[0].startsWith(year));
 }
 
 export const pt = normalize(readJSON('concerts.json'), 'PT');
 export const es = normalize(readJSON('concerts-es.json'), 'ES');
+export const lastYear = { pt: normalize(readJSON('archive/2026.json'), 'PT', '2026'), es: normalize(readJSON('archive/2026-es.json'), 'ES', '2026') };
 
 // Одна остановка тура как отдельное событие: со своим городом и датой
 const atStop = (e, s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] });
@@ -63,6 +64,13 @@ export function inSpain(e) {
         return x.fest ? [{ ...item, festival: x.name, city: x.city, dates: [...new Set(plays.flatMap((c) => c.dates))].sort() }]
             : x.stops.map((s) => ({ ...item, city: s.city, dates: s.dates }));
     }).filter((x) => x.dates[x.dates.length - 1] >= today).sort(byDate);
+}
+
+// «Worth the trip»: артисты, которые в этом году играют в Испании, а в Португалии нет
+export function onlyInSpain() {
+    const here = new Set(pt.flatMap((e) => (e.fest ? e.concerts.flatMap((c) => [...names(c.artist), ...(c.support || [])]) : names(e.key))).map((n) => n.toLowerCase()));
+    return es.filter((e) => !e.fest && e.last >= today && !names(e.key).some((n) => here.has(n.toLowerCase())))
+        .map((e) => ({ artist: e.name, dates: e.dates, city: e.city, price: e.price, link: e.link }));
 }
 
 // Три громких имени для описания страницы: сначала те, у кого есть своя страница

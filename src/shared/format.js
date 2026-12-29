@@ -49,3 +49,10 @@ export function formatDates(dates, l, { long = false, range = false } = {}) {
     if (a.m === b.m) return `${mon(a.m)} ${a.d}${and || '–'}${b.d}`;
     return `${mon(a.m)} ${a.d}${and || ' – '}${mon(b.m)} ${b.d}`;
 }
+
+// То же, но дни с перерывами пишем все («May 13, 15, 17»): по ним планируют поездку
+export function exactDates(dates, l) {
+    const gaps = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 864e5);
+    if (dates.length < 3 || !gaps || parts(dates[0]).m !== parts(dates[dates.length - 1]).m) return formatDates(dates, l);
+    return formatDates([dates[0]], l).replace(/\d+/, dates.map((d) => parts(d).d).join(', '));
+}

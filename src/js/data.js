@@ -1,5 +1,4 @@
 // Данные для главной: загрузка, площадки, туры
-import { formatDates } from '../shared/format.js';
 import { LANG } from './ui.js';
 
 // Дата концерта — местный день, а не полночь по UTC: иначе в Америке
@@ -21,27 +20,16 @@ function resolveVenues(data, venues) {
     return data;
 }
 
-let venues = {};
 export async function loadConcerts() {
-    const [pt, es, places, pages] = await Promise.all([
-        load('concerts.json'), load('concerts-es.json'),
+    const [concerts, trips, venues, pages] = await Promise.all([
+        load('concerts.json'), load('trips.json').catch(() => []),
         load('venues.json').catch(() => ({})), load('pages.json').catch(() => ({})),
     ]);
-    venues = places;
-    pt.forEach(item => {
+    concerts.forEach(item => {
         const page = pages[`${item.name || item.artist}|${allDates(item)[0]}`];
         if (page) item.page = page[LANG];
     });
-    return { pt: resolveVenues(pt, venues), es: resolveVenues(es, venues) };
-}
-
-// Прошлый год загружается, только когда нажали «Show past concerts»
-let archive;
-export function loadArchive() {
-    archive = archive || Promise.all([load('archive/2026.json'), load('archive/2026-es.json')])
-        .then(([pt, es]) => ({ pt: resolveVenues(pt, venues), es: resolveVenues(es, venues) }))
-        .catch(err => { archive = null; throw err; });
-    return archive;
+    return { concerts: resolveVenues(concerts, venues), trips };
 }
 
 // Один тур, несколько городов: в данных это отдельные записи (у каждой своя
@@ -63,19 +51,3 @@ export function groupTours(data) {
     });
     return out;
 }
-
-// Когда артист играет в Португалии: для подписи «Jan 10 in PT» в испанском списке.
-// Ключ — имя и год, чтобы прошлогодняя дата не попала в подпись.
-const key = (artist, dates) => `${artist.trim().toLowerCase()}|${dates[0].slice(0, 4)}`;
-const inPortugal = new Map();
-export function rememberPortugal(data) {
-    const add = (names, dates) => names.forEach(n => {
-        // Несколько дат — оставляем самую раннюю
-        if (!inPortugal.has(key(n, dates))) inPortugal.set(key(n, dates), formatDates([dates[0]], LANG));
-    });
-    // «Faith No More, The xx» — запоминаем и целиком, и каждого по отдельности
-    data.forEach(item => (item.type === 'festival' ? item.concerts : [item]).forEach(c => {
-        add([c.artist, ...c.artist.split(', '), ...(item.type === 'festival' ? c.support || [] : [])], c.dates);
-    }));
-}
-export const portugalDate = (artist, dates) => inPortugal.get(key(artist, dates));

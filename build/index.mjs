@@ -12,6 +12,7 @@ import { venuePages } from './pages/venues.mjs';
 import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
+import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
 fs.rmSync(DIST, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
@@ -26,13 +27,14 @@ copy('src/static', '.');
 copy('src/css', 'css');
 copy('src/js', 'js');
 copy('src/shared', 'shared');
-for (const f of ['concerts.json', 'concerts-es.json', 'venues.json', 'archive']) copy(`data/${f}`, `data/${f}`);
+for (const f of ['concerts.json', 'venues.json']) copy(`data/${f}`, `data/${f}`);
 
 for (const l of ['en', 'pt']) {
     venuePages(l);
     cityPages(l);
     spainPage(l);
     artistPages(l);
+    archivePage(l);
 }
 homePages();
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, SITE, YEAR, today, write } from './config.mjs';
 import { T } from './strings.mjs';
-import { jsonLd, pt } from './events.mjs';
+import { jsonLd, onlyInSpain, pt } from './events.mjs';
 import { nav, urls } from './layout.mjs';
 import { formatDates, placeName } from '../src/shared/format.js';
 import { esc, url } from './util.mjs';
@@ -69,6 +69,8 @@ export function homePages() {
     write('index.html', fill(template, 'en'));
     write('pt/index.html', fill(translate(template), 'pt'));
     urls.push('/pt/');
+
+    write('data/trips.json', JSON.stringify(onlyInSpain()));
 
     // Адреса страниц для ссылок «more»: «имя|первая дата» → адрес
     write('data/pages.json', JSON.stringify(Object.fromEntries(pt.filter((e) => e.slug)

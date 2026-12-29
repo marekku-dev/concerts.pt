@@ -31,4 +31,6 @@
 
 - **Концерт:** `data/concerts.json` или `data/concerts-es.json`. Формат полей — в `docs/check.md`.
 - **Своя страница у концерта** появляется, когда артист есть в `data/facts.json`.
-- **Новый год:** `YEAR` в `build/config.mjs`, тексты в `src/index.html`, прошедшие записи — в `data/archive/`, имена файлов архива — в `src/js/data.js`.
+- **Новый год:** `YEAR` в `build/config.mjs`, тексты в `src/index.html`, прошедшие записи — в `data/archive/`, имена файлов архива — в `build/events.mjs`.
+- **Архив прошедших концертов:** `/archive/` и `/pt/arquivo/`. Ссылок на него на сайте нет, от поисковиков закрыт.
+- **«Worth the trip»** на главной собирается сама: артисты из `concerts-es.json`, которых нет в `concerts.json`. Фестивали туда не входят.

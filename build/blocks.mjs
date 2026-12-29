@@ -1,7 +1,7 @@
 // Повторяющиеся куски страниц
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
-import { MONTHS, formatDates, parts, placeName, priceText } from '../src/shared/format.js';
+import { MONTHS, exactDates, formatDates, parts, placeName, priceText } from '../src/shared/format.js';
 import { clock, esc, url } from './util.mjs';
 
 // Белая карточка с серым заголовком
@@ -24,13 +24,6 @@ export function row(e, l) {
 }
 
 // Даты того же артиста в Испании, по строке на город.
-// Дни с перерывами пишем все («May 13, 15, 17»): по ним планируют поездку.
-const exactDates = (dates, l) => {
-    const gaps = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 864e5);
-    if (dates.length < 3 || !gaps || parts(dates[0]).m !== parts(dates[dates.length - 1]).m) return formatDates(dates, l);
-    const days = dates.map((d) => parts(d).d).join(', ');
-    return formatDates([dates[0]], l).replace(/\d+/, days);
-};
 const calm = (name) => name.replace(/\p{L}+/gu, (w) => w[0] + w.slice(1).toLowerCase());
 export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => {
     const place = esc([x.who, x.festival && calm(x.festival), placeName(x.city, l)].filter(Boolean).join(', '));
