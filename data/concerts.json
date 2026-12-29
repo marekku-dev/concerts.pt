@@ -467,7 +467,12 @@
     "city": "Oeiras",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "jardins-do-marques"
+    "venue": "jardins-do-marques",
+    "info": {
+      "support": [
+        "Todd Rundgren"
+      ]
+    }
   },
   {
     "artist": "Jennifer Lopez",
@@ -493,7 +498,14 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "start": "21:00",
+      "age": 6,
+      "expected": {
+        "end": "23:00"
+      }
+    }
   },
   {
     "artist": "Motionless In White",
@@ -506,7 +518,11 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "start": "17:00",
+      "age": 6
+    }
   },
   {
     "type": "festival",
@@ -711,7 +727,16 @@
     "city": "Figueira da Foz",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "praia-do-relogio"
+    "venue": "praia-do-relogio",
+    "info": {
+      "doors": "18:00",
+      "start": "19:30",
+      "support": [],
+      "expected": {
+        "set": "21:00",
+        "end": "23:00"
+      }
+    }
   },
   {
     "artist": "Don Omar",
@@ -724,7 +749,12 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "doors": "19:30",
+      "start": "21:00",
+      "age": 6
+    }
   },
   {
     "artist": "Bruno Mars",

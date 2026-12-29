@@ -326,5 +326,138 @@
       { "date": "2022-04-29", "place": "Campo Pequeno", "city": "Lisbon", "tour": "Top of the World Tour" },
       { "date": "2024-11-16", "place": "MEO Arena", "city": "Lisbon", "tour": "40th Anniversary Tour" }
     ]
+  },
+  "U2": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "1982-08-03", "place": "Vilar de Mouros", "city": "Caminha", "tour": "October Tour", "festival": true },
+      { "date": "1993-05-15", "place": "Estádio José Alvalade", "city": "Lisbon", "tour": "Zoo TV Tour" },
+      { "date": "1997-09-11", "place": "Estádio José Alvalade", "city": "Lisbon", "tour": "PopMart Tour" },
+      { "date": "2005-08-14", "place": "Estádio José Alvalade", "city": "Lisbon", "tour": "Vertigo Tour" },
+      { "date": "2010-10-02", "place": "Estádio Cidade de Coimbra", "city": "Coimbra", "tour": "U2 360° Tour" },
+      { "date": "2010-10-03", "place": "Estádio Cidade de Coimbra", "city": "Coimbra", "tour": "U2 360° Tour" },
+      { "date": "2018-09-16", "place": "Altice Arena", "city": "Lisbon", "tour": "Experience + Innocence Tour" },
+      { "date": "2018-09-17", "place": "Altice Arena", "city": "Lisbon", "tour": "Experience + Innocence Tour" }
+    ]
+  },
+  "Patti Smith": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2001-12-01", "place": "Pavilhão Carlos Lopes", "city": "Lisbon" },
+      { "date": "2007-10-28", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Twelve Tour" },
+      { "date": "2015-06-04", "place": "NOS Primavera Sound", "city": "Porto", "festival": true },
+      { "date": "2015-06-05", "place": "NOS Primavera Sound", "city": "Porto", "tour": "Horses anniversary", "festival": true },
+      { "date": "2015-09-21", "place": "Coliseu dos Recreios", "city": "Lisbon" },
+      { "date": "2019-08-17", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true },
+      { "date": "2024-03-23", "place": "Centro Cultural de Belém", "city": "Lisbon", "tour": "with Soundwalk Collective" },
+      { "date": "2024-03-24", "place": "Theatro Circo", "city": "Braga", "tour": "with Soundwalk Collective" },
+      { "date": "2024-07-07", "place": "Jardins do Marquês", "city": "Oeiras", "festival": true }
+    ]
+  },
+  "Simply Red": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "1988-11-10", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais" },
+      { "date": "2000-03-25", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "The Spirit of Life Tour" },
+      { "date": "2003-07-11", "place": "Festival Dunas de São Jacinto", "city": "Aveiro", "tour": "Home Tour", "festival": true },
+      { "date": "2006-09-05", "place": "Pavilhão Rosa Mota", "city": "Porto" },
+      { "date": "2006-09-06", "place": "Pavilhão Atlântico", "city": "Lisbon" },
+      { "date": "2008-08-01", "place": "Herdade dos Salgados", "city": "Albufeira" }
+    ]
+  },
+  "Toto": {
+    "checked": "2026-12-29",
+    "portugal": []
+  },
+  "Alex Warren": {
+    "checked": "2026-12-29",
+    "portugal": []
+  },
+  "James Blunt": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2006-06-16", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Back to Bedlam World Tour" },
+      { "date": "2006-06-18", "place": "Algarve Summer Festival", "city": "Almancil", "tour": "Back to Bedlam World Tour", "festival": true },
+      { "date": "2008-07-04", "place": "Campo Pequeno", "city": "Lisbon", "tour": "All the Lost Souls World Tour" },
+      { "date": "2011-07-30", "place": "Expofacic", "city": "Cantanhede", "tour": "Some Kind of Trouble World Tour", "festival": true },
+      { "date": "2011-10-16", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Some Kind of Trouble World Tour" },
+      { "date": "2014-11-16", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Moon Landing World Tour" }
+    ]
+  },
+  "Motionless In White": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2026-03-07", "place": "Sala Tejo", "city": "Lisbon", "tour": "The Afraid of the Dark Tour" }
+    ]
+  },
+  "The Flaming Lips": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2000-08-13", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true },
+      { "date": "2001-08-05", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "festival": true },
+      { "date": "2010-08-05", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "festival": true },
+      { "date": "2012-06-08", "place": "NOS Primavera Sound", "city": "Porto", "festival": true },
+      { "date": "2025-06-19", "place": "MEO Kalorama", "city": "Lisbon", "tour": "Yoshimi Battles the Pink Robots", "festival": true }
+    ]
+  },
+  "Epica": {
+    "checked": "2026-12-29",
+    "total": 17,
+    "since": 2004,
+    "portugal": [
+      { "date": "2017-11-22", "place": "Hard Club", "city": "Porto", "tour": "The Ultimate Principle Tour" },
+      { "date": "2022-07-02", "place": "VOA Heavy Rock Festival", "city": "Oeiras", "tour": "Omega Tour", "festival": true },
+      { "date": "2023-02-14", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "The Epic Apocalypse Tour" },
+      { "date": "2024-08-03", "place": "Vagos Metal Fest", "city": "Vagos", "festival": true },
+      { "date": "2026-02-01", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Arcane Dimensions Tour" }
+    ]
+  },
+  "Meshuggah": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2010-08-06", "place": "Vagos Open Air", "city": "Vagos", "tour": "2010 European Summer Tour", "festival": true },
+      { "date": "2012-11-27", "place": "Hard Club", "city": "Porto", "tour": "The Ophidian Trek" },
+      { "date": "2012-11-28", "place": "Paradise Garage", "city": "Lisbon", "tour": "The Ophidian Trek" },
+      { "date": "2023-06-29", "place": "Evil Live", "city": "Lisbon", "tour": "Immutable Tour", "festival": true }
+    ]
+  },
+  "Till Lindemann": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2025-06-28", "place": "Evil Live", "city": "Lisbon", "festival": true },
+      { "date": "2025-11-17", "place": "MEO Arena", "city": "Lisbon", "tour": "Meine Welt Tour" }
+    ]
+  },
+  "Tindersticks": {
+    "checked": "2026-12-29",
+    "total": 46,
+    "since": 1995,
+    "portugal": [
+      { "date": "2022-05-13", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "30th Anniversary Tour" },
+      { "date": "2022-05-14", "place": "Coliseu do Porto", "city": "Porto", "tour": "30th Anniversary Tour" },
+      { "date": "2023-01-07", "place": "Theatro Circo", "city": "Braga", "tour": "30th Anniversary Tour" },
+      { "date": "2024-11-11", "place": "Casa da Música", "city": "Porto", "tour": "Soft Tissue Tour" },
+      { "date": "2024-11-12", "place": "Aula Magna", "city": "Lisbon", "tour": "Soft Tissue Tour" },
+      { "date": "2025-07-26", "place": "Ageas Cooljazz", "city": "Cascais", "festival": true }
+    ]
+  },
+  "Within Temptation": {
+    "checked": "2026-12-29",
+    "total": 16,
+    "since": 2003,
+    "portugal": [
+      { "date": "2019-07-20", "place": "Faro Motorcycle Meeting", "city": "Faro", "tour": "Resist Tour", "festival": true },
+      { "date": "2022-07-31", "place": "Estádio Nacional do Jamor", "city": "Oeiras" },
+      { "date": "2023-08-25", "place": "Vilar de Mouros", "city": "Caminha", "festival": true },
+      { "date": "2024-11-25", "place": "Sala Tejo", "city": "Lisbon", "tour": "Bleed Out Tour" },
+      { "date": "2024-11-26", "place": "Sala Tejo", "city": "Lisbon", "tour": "Bleed Out Tour" },
+      { "date": "2026-08-07", "place": "Vagos Metal Fest", "city": "Vagos", "festival": true }
+    ]
+  },
+  "Heilung": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2018-08-23", "place": "Extramuralhas", "city": "Leiria", "festival": true }
+    ]
   }
 }

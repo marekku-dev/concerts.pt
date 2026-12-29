@@ -8,7 +8,7 @@ import { calendar } from '../calendar.mjs';
 import { beforeCard, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
-import { areaOf, esc, fullDates, url } from '../util.mjs';
+import { areaOf, clock, esc, fullDates, url } from '../util.mjs';
 
 export function artistPages(l) {
     const en = l === 'en';
@@ -33,6 +33,8 @@ export function artistPages(l) {
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
             // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
             e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
+            // Известно только начало: графику нужны хотя бы две отметки
+            e.info.start && !timeline(e, l) ? cell(T[l].start, clock(e.info.start, l)) : '',
             !(e.live || []).length && e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
         ].filter(Boolean).join('\n\t\t\t');
         const evening = timeline(e, l);

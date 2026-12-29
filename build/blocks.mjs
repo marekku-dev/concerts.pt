@@ -50,7 +50,7 @@ export function timeline(e, l) {
     const min = (t) => { const [h, m] = t.split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
     const marks = [];
     if (doors) marks.push({ name: T[l].doors, at: doors });
-    marks.push({ name: support ? support.join(', ') : T[l].start, at: start, main: !support });
+    marks.push({ name: support ? support.join(', ') || T[l].opener : T[l].start, at: start, main: !support });
     if (support) marks.push(expected.set ? { name: e.name, at: expected.set, about: true, main: true } : { name: e.name, text: T[l].later });
     if (expected.end) marks.push({ name: T[l].end, at: expected.end, about: true });
     if (marks.length < 2) return '';
