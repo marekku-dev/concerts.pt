@@ -162,5 +162,87 @@
       { "date": "2016-07-12", "place": "Casa da Música", "city": "Porto", "tour": "My Favorite Faded Fantasy 2016" },
       { "date": "2016-07-13", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "My Favorite Faded Fantasy 2016" }
     ]
+  },
+  "Simple Minds": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "1980-10-06", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Empire and Dance Tour" },
+      { "date": "1980-10-07", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Empire and Dance Tour" },
+      { "date": "1980-10-08", "place": "Pavilhão Infante de Sagres", "city": "Porto", "tour": "Empire and Dance Tour" },
+      { "date": "1991-07-31", "place": "Estádio José Alvalade", "city": "Lisbon", "tour": "Real Life Tour" },
+      { "date": "1997-07-04", "place": "Super Bock Super Rock", "city": "Oeiras", "festival": true },
+      { "date": "2002-05-27", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "The Floating World Tour" },
+      { "date": "2003-06-29", "place": "Anfiteatro Keil do Amaral", "city": "Lisbon", "tour": "Alive and Kicking Tour" },
+      { "date": "2004-06-19", "place": "Sanjoaninas", "city": "Terceira", "tour": "2004 Summer Tour", "festival": true },
+      { "date": "2005-09-10", "place": "Freeport", "city": "Alcochete" },
+      { "date": "2006-07-29", "place": "Parque Expo-Desportivo de S. Mateus", "city": "Cantanhede", "tour": "Black & White 050505" },
+      { "date": "2012-02-14", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "5X5 Live" },
+      { "date": "2015-02-07", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Big Music Tour" },
+      { "date": "2015-02-08", "place": "Coliseu do Porto", "city": "Porto", "tour": "Big Music Tour" },
+      { "date": "2017-05-03", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Acoustic Live 2017" },
+      { "date": "2017-05-04", "place": "Coliseu do Porto", "city": "Porto", "tour": "Acoustic Live 2017" },
+      { "date": "2022-04-24", "place": "Coliseu do Porto", "city": "Porto", "tour": "40 Years of Hits Tour" },
+      { "date": "2022-04-25", "place": "Campo Pequeno", "city": "Lisbon", "tour": "40 Years of Hits Tour" },
+      { "date": "2022-08-26", "place": "Vilar de Mouros", "city": "Caminha", "tour": "40 Years of Hits Tour", "festival": true },
+      { "date": "2024-07-29", "place": "Sagres Campo Pequeno", "city": "Lisbon", "tour": "Global Tour 2024" },
+      { "date": "2024-07-30", "place": "Super Bock Arena", "city": "Porto", "tour": "Global Tour 2024" }
+    ]
+  },
+  "Thirty Seconds to Mars": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2008-02-15", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "2008 European Tour" },
+      { "date": "2008-05-03", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "2008 European Tour" },
+      { "date": "2010-12-16", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Into the Wild Tour" },
+      { "date": "2011-07-08", "place": "Optimus Alive", "city": "Oeiras", "festival": true },
+      { "date": "2013-07-20", "place": "Marés Vivas", "city": "Vila Nova de Gaia", "tour": "Love Lust Faith + Dreams Tour", "festival": true },
+      { "date": "2013-10-29", "place": "MEO Arena", "city": "Lisbon", "tour": "Love Lust Faith + Dreams Tour" },
+      { "date": "2018-04-10", "place": "Campo Pequeno", "city": "Lisbon" },
+      { "date": "2018-09-11", "place": "Altice Forum Braga", "city": "Braga", "tour": "The Monolith Tour" },
+      { "date": "2018-09-12", "place": "Altice Arena", "city": "Lisbon", "tour": "The Monolith Tour" },
+      { "date": "2024-05-29", "place": "MEO Arena", "city": "Lisbon", "tour": "Seasons Tour" },
+      { "date": "2025-07-19", "place": "Marés Vivas", "city": "Vila Nova de Gaia", "festival": true }
+    ]
+  },
+  "Megadeth": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "1995-04-15", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Youth in Europe" },
+      { "date": "1997-07-03", "place": "Imperial ao Vivo", "city": "Porto", "tour": "Cryptic Writings Tour", "festival": true },
+      { "date": "1997-10-10", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Cryptic Writings Tour" },
+      { "date": "1999-09-27", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Risk Tour" },
+      { "date": "1999-09-28", "place": "Coliseu do Porto", "city": "Porto", "tour": "Risk Tour" },
+      { "date": "2001-07-15", "place": "Vilar de Mouros", "city": "Caminha", "tour": "The World Needs a Hero Tour", "festival": true },
+      { "date": "2009-03-17", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Priest Feast" },
+      { "date": "2010-05-30", "place": "Rock in Rio Lisboa", "city": "Lisbon", "tour": "Rust in Peace 20th Anniversary Tour", "festival": true },
+      { "date": "2011-03-30", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "European Carnage Tour" },
+      { "date": "2018-07-10", "place": "Parque dos Poetas", "city": "Oeiras", "tour": "Dystopia World Tour" },
+      { "date": "2022-06-30", "place": "Estádio Nacional do Jamor", "city": "Oeiras", "tour": "Europe 2022" },
+      { "date": "2024-06-30", "place": "MEO Arena", "city": "Lisbon", "tour": "Crush the World Tour" }
+    ]
+  },
+  "Kula Shaker": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2026-04-14", "place": "Casa da Música", "city": "Porto", "tour": "Wormslayer Tour" },
+      { "date": "2026-08-20", "place": "Vilar de Mouros", "city": "Caminha", "tour": "Wormslayer Tour", "festival": true }
+    ]
+  },
+  "Sabaton": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2006-02-10", "place": "Hard Club", "city": "Porto", "tour": "Primo Victoria European Tour" },
+      { "date": "2011-03-08", "place": "Cine-Teatro de Corroios", "city": "Corroios", "tour": "World War Tour" },
+      { "date": "2012-10-06", "place": "Hard Club", "city": "Porto", "tour": "Swedish Empire Tour" },
+      { "date": "2014-12-14", "place": "Hard Club", "city": "Porto", "tour": "Heroes European Tour" },
+      { "date": "2017-01-20", "place": "Coliseu do Porto", "city": "Porto", "tour": "The Last Tour" },
+      { "date": "2022-07-02", "place": "VOA Heavy Rock Festival", "city": "Oeiras", "tour": "The Tour to End All Tours", "festival": true }
+    ]
+  },
+  "The Calling": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2004-10-23", "place": "Paradise Garage", "city": "Lisbon" }
+    ]
   }
 }

@@ -31,6 +31,8 @@ export function artistPages(l) {
         const rows = [
             ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
+            // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
+            e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
             !(e.live || []).length && e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
         ].filter(Boolean).join('\n\t\t\t');
         const evening = timeline(e, l);

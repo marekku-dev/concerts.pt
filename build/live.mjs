@@ -18,7 +18,7 @@ function history(who, l, many) {
     // Последний приезд был на фестиваль — показываем и последний собственный концерт.
     // ownUnknown: по данным не понять, какие концерты были собственными.
     const own = !who.ownUnknown && last.festival && visits.filter((v) => !v.festival).pop();
-    return `${title}<p>${T[l].shows(visits.length, parts(visits[0].date).y)}</p>
+    return `${title}<p>${T[l].shows(visits.length, parts(visits[0].date).y, parts(last.date).y)}</p>
 		<dl>
 			${own ? fact(T[l].lastTime, show(last) + tour(last)) + '\n\t\t\t' + fact(T[l].lastOwn, show(own) + tour(own))
         : fact(T[l].lastTime, show(last)) + (last.tour ? '\n\t\t\t' + fact(T[l].tour, esc(last.tour)) : '')}
