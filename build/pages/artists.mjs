@@ -1,36 +1,39 @@
 // Концерты и фестивали: /muse-lisbon-2027/, /nos-alive-2027/
-// Страница есть, если артист или фестиваль записан в facts.json
+// Португалия: страница есть, если артист или фестиваль записан в facts.json.
+// Испания: у тех, кто в Португалию не едет, если известна площадка (events.mjs).
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
-import { inSpain, pt } from '../events.mjs';
+import { es, inSpain, pt } from '../events.mjs';
 import { card, festPricing, row, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
 import { beforeCard, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
-import { areaOf, clock, esc, fullDates, url } from '../util.mjs';
+import { areaOf, clock, esc, fullDates, fullExactDates, url } from '../util.mjs';
 
 export function artistPages(l) {
     const en = l === 'en';
-    for (const e of pt.filter((x) => x.slug)) {
+    for (const e of [...pt, ...es].filter((x) => x.slug)) {
+        const abroad = e.country === 'ES';
+        const land = abroad ? T[l].spain : 'Portugal';
         const past = e.last < today;
         const place = placeName(e.city, l);
         const multi = e.stops.length > 1;
         const area = areaOf(e.city);
         const inn = e.city === 'Porto' ? 'no' : e.city === 'Figueira da Foz' ? 'na' : 'em';
-        const where = multi ? (en ? 'Portugal' : 'Portugal') : place;
+        const where = multi ? land : place;
         // Пригород ищут по большому городу: в названии страницы «Lisbon (Oeiras)»
         const suburb = !multi && area && cityName(e.city, l) !== area.name[l];
         const found = suburb ? `${area.name[l]} (${place})` : where;
         const innFound = suburb && area.name.en === 'Porto' ? 'no' : inn;
-        const when = fullDates(e.dates, l);
+        const when = (e.fest ? fullDates : fullExactDates)(e.dates, l);
         const price = priceText(e.price, l);
         const sold = e.price === 'Sold out';
         const cell = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
         const whereHtml = (city) => { const t = esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')); return e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${t}</a>` : t; };
         const rows = [
-            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
+            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br><a href="${esc(s.guide.mapLink)}" target="_blank" rel="noopener">${esc(s.guide.name)}</a>` : '') + (s.start ? `<br>${clock(s.start, l)}` : '')))
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
             // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
             e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
@@ -51,7 +54,8 @@ export function artistPages(l) {
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
         const t0 = Date.parse(e.dates[0]);
-        const near = pt.filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0)).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+        const near = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0))
+            .filter((x, i, all) => !abroad || all.findIndex((y) => y.key === x.key) === i).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
         const also = card(T[l].also, near.map((x) => row(x, l)).join('\n\t\t'));
         const artists = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
         const venueEn = e.venue ? ` at ${e.venue}` : '';
@@ -63,14 +67,14 @@ export function artistPages(l) {
                 : (en ? `${e.name} live in ${suburb ? found : place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
                     : `${e.name} ${multi ? 'em' : innFound} ${suburb ? found : place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
-            crumbs: area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
+            crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
             intro: past ? T[l].past : '',
             facts: `<dl>
 			${rows}
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, past ? '' : spainCard(inSpain(e), l), beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
+            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }

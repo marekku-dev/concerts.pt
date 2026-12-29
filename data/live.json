@@ -459,5 +459,74 @@
     "portugal": [
       { "date": "2018-08-23", "place": "Extramuralhas", "city": "Leiria", "festival": true }
     ]
+  },
+  "Scorpions": {
+    "checked": "2026-12-29",
+    "total": 29,
+    "since": 1993,
+    "portugal": [
+      { "date": "2014-03-10", "place": "MEO Arena", "city": "Lisbon", "tour": "Rock 'n' Roll Forever" },
+      { "date": "2016-06-28", "place": "MEO Arena", "city": "Lisbon", "tour": "50th Anniversary World Tour" },
+      { "date": "2017-07-15", "place": "Festival Marés Vivas", "city": "Vila Nova de Gaia", "tour": "Crazy World Tour", "festival": true },
+      { "date": "2018-07-11", "place": "Parque dos Poetas", "city": "Oeiras", "tour": "Crazy World Tour" },
+      { "date": "2019-06-26", "place": "Altice Arena", "city": "Lisbon", "tour": "Crazy World Tour" },
+      { "date": "2022-07-18", "place": "Altice Arena", "city": "Lisbon", "tour": "Rock Believer" },
+      { "date": "2023-07-16", "place": "Altice Forum Braga", "city": "Braga", "tour": "Rock Believer" },
+      { "date": "2024-06-15", "place": "Rock in Rio Lisboa", "city": "Lisbon", "tour": "Love at First Sting 40th Anniversary", "festival": true },
+      { "date": "2025-07-18", "place": "Festival Marés Vivas", "city": "Vila Nova de Gaia", "tour": "60th Anniversary", "festival": true },
+      { "date": "2026-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "60th Anniversary" }
+    ]
+  },
+  "Harry Styles": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2022-07-31", "place": "Altice Arena", "city": "Lisbon", "tour": "Love on Tour" },
+      { "date": "2023-07-18", "place": "Passeio Marítimo de Algés", "city": "Oeiras", "tour": "Love on Tour" }
+    ]
+  },
+  "Queens of the Stone Age": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2001-08-16", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true },
+      { "date": "2002-11-24", "place": "Teatro Sá da Bandeira", "city": "Porto", "tour": "Songs for the Deaf" },
+      { "date": "2002-11-25", "place": "Paradise Garage", "city": "Lisbon", "tour": "Songs for the Deaf" },
+      { "date": "2003-08-20", "place": "Paredes de Coura", "city": "Paredes de Coura", "tour": "Songs for the Deaf", "festival": true },
+      { "date": "2005-08-17", "place": "Paredes de Coura", "city": "Paredes de Coura", "tour": "Lullabies to Paralyze", "festival": true },
+      { "date": "2013-07-20", "place": "Super Bock Super Rock", "city": "Sesimbra", "tour": "...Like Clockwork", "festival": true },
+      { "date": "2014-05-30", "place": "Rock in Rio Lisboa", "city": "Lisbon", "tour": "...Like Clockwork", "festival": true },
+      { "date": "2018-07-13", "place": "NOS Alive", "city": "Oeiras", "tour": "Villains", "festival": true },
+      { "date": "2023-07-08", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+    ]
+  },
+  "Oasis": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2000-05-17", "place": "Praça Sony", "city": "Lisbon", "tour": "Standing on the Shoulder of Giants" },
+      { "date": "2000-08-06", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "tour": "Standing on the Shoulder of Giants", "festival": true },
+      { "date": "2005-08-05", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "tour": "Don't Believe the Truth", "festival": true },
+      { "date": "2009-02-15", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dig Out Your Soul" }
+    ]
+  },
+  "Manowar": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "1992-11-30", "place": "Dramático de Cascais", "city": "Cascais", "tour": "Triumph of Steel World Tour" },
+      { "date": "1994-03-18", "place": "Dramático de Cascais", "city": "Cascais", "tour": "The Secrets of Steel Tour" },
+      { "date": "1997-04-22", "place": "Dramático de Cascais", "city": "Cascais", "tour": "Louder Than Hell" },
+      { "date": "1997-11-27", "place": "Paradise Garage", "city": "Lisbon" },
+      { "date": "1998-11-18", "place": "Hard Club", "city": "Porto", "tour": "Hell on Stage '98" },
+      { "date": "1998-11-19", "place": "Paradise Garage", "city": "Lisbon", "tour": "Hell on Stage '98" },
+      { "date": "1999-07-02", "place": "Praça Sony", "city": "Lisbon", "festival": true },
+      { "date": "2011-04-02", "place": "Campo Pequeno", "city": "Lisbon", "tour": "Battle Hymns 2011 Tour" },
+      { "date": "2022-07-21", "place": "Laurus Nobilis", "city": "Vila Nova de Famalicão", "tour": "Crushing the Enemies of Metal", "festival": true }
+    ]
+  },
+  "Olivia Rodrigo": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2024-06-22", "place": "MEO Arena", "city": "Lisbon", "tour": "GUTS World Tour" },
+      { "date": "2024-06-23", "place": "MEO Arena", "city": "Lisbon", "tour": "GUTS World Tour" },
+      { "date": "2025-07-10", "place": "NOS Alive", "city": "Oeiras", "tour": "GUTS World Tour: Spilled", "festival": true }
+    ]
   }
 }

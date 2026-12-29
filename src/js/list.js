@@ -23,7 +23,7 @@ const tripsHTML = (trips) => `
     <details class="trips">
         <summary><span class="trips-label">${UI.trip}</span><span class="trips-names">: ${trips.map(t => t.artist).join(', ')}</span></summary>
         ${trips.map(t => `<div class="page-row">
-            <div class="concert-row"><h3>${t.artist}</h3><p>${exactDates(t.dates, LANG)}</p></div>
+            <div class="concert-row"><h3>${t.page ? `<a href="${t.page[LANG]}">${t.artist}</a>` : t.artist}</h3><p>${exactDates(t.dates, LANG)}</p></div>
             <div class="concert-row"><p class="concert-city">${placeName(t.city, LANG)}</p><a href="${t.link}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${priceText(t.price, LANG) || UI.tickets}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a></div>
         </div>`).join('')}
     </details>`;

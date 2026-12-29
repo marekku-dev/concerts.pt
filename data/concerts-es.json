@@ -43,12 +43,16 @@
     "dates": [
       "2027-01-31"
     ],
-    "price": "",
+    "price": "€62.50+",
     "link": "https://www.ticketmaster.es/event/aespa-live-tour--synk--complaexity--in-barcelona-entradas/1901386458",
     "festival": null,
     "city": "Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "palau-sant-jordi",
+    "info": {
+      "start": "20:00"
+    }
   },
   {
     "artist": "The Warning",
@@ -56,12 +60,22 @@
       "2027-03-09",
       "2027-03-10"
     ],
-    "price": "",
+    "price": "€51+",
     "link": "https://www.ticketmaster.es/event/the-warning-everythings-falling-world-tour-entradas/664115608",
     "festival": null,
     "city": "Madrid & Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venues": [
+      "palacio-vistalegre",
+      "sant-jordi-club"
+    ],
+    "info": {
+      "starts": [
+        "20:30",
+        "20:30"
+      ]
+    }
   },
   {
     "artist": "Manowar",
@@ -70,24 +84,41 @@
       "2027-03-20",
       "2027-03-23"
     ],
-    "price": "",
+    "price": "€66+",
     "link": "https://www.ticketmaster.es/artist/manowar-entradas/2007",
     "festival": null,
     "city": "Madrid, Barcelona & Valencia",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venues": [
+      "palacio-vistalegre",
+      "olimpic-badalona",
+      "roig-arena"
+    ],
+    "info": {
+      "starts": [
+        "20:00",
+        "21:00",
+        "20:30"
+      ]
+    }
   },
   {
     "artist": "Tash Sultana",
     "dates": [
       "2027-03-31"
     ],
-    "price": "",
+    "price": "€40+",
     "link": "https://www.tashsultana.com/tour",
     "festival": null,
     "city": "Madrid",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid",
+    "info": {
+      "doors": "19:00",
+      "start": "21:00"
+    }
   },
   {
     "artist": "Simple Minds",
@@ -130,14 +161,31 @@
   {
     "artist": "Scorpions",
     "dates": [
-      "2027-04-29"
+      "2027-04-29",
+      "2027-05-02",
+      "2027-05-05",
+      "2027-05-08"
     ],
     "price": "",
     "link": "https://www.the-scorpions.com/tour/",
     "festival": null,
-    "city": "Barcelona",
+    "city": "Barcelona, A Coruña, Bilbao & Madrid",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venues": [
+      "palau-sant-jordi",
+      "coliseum-coruna",
+      "bizkaia-arena",
+      "movistar-arena-madrid"
+    ],
+    "info": {
+      "starts": [
+        "21:00",
+        "21:00",
+        "21:00",
+        "21:00"
+      ]
+    }
   },
   {
     "artist": "Olivia Rodrigo",
@@ -147,38 +195,32 @@
       "2027-05-05",
       "2027-05-06"
     ],
-    "price": "",
+    "price": "€73.50+",
     "link": "https://www.ticketmaster.es/artist/olivia-rodrigo-entradas/1123053",
     "festival": null,
     "city": "Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
-  },
-  {
-    "artist": "Scorpions",
-    "dates": [
-      "2027-05-02",
-      "2027-05-05",
-      "2027-05-08"
-    ],
-    "price": "",
-    "link": "https://www.the-scorpions.com/tour/",
-    "festival": null,
-    "city": "A Coruña, Bilbao & Madrid",
-    "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "palau-sant-jordi"
   },
   {
     "artist": "Hilary Duff",
     "dates": [
       "2027-05-07"
     ],
-    "price": "",
+    "price": "€62.50+",
     "link": "https://www.ticketmaster.es/event/hilary-duff-the-lucky-me-tour-entradas/1960579669",
     "festival": null,
     "city": "Madrid",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid",
+    "info": {
+      "start": "21:00",
+      "support": [
+        "Rebecca Black"
+      ]
+    }
   },
   {
     "artist": "U2",
@@ -212,12 +254,20 @@
     "dates": [
       "2027-05-23"
     ],
-    "price": "",
+    "price": "€56.50+",
     "link": "https://www.ticketmaster.es/event/fall-out-boy-twilight-of-the-punks-entradas/412819502",
     "festival": null,
     "city": "Madrid",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid",
+    "info": {
+      "start": "20:30",
+      "support": [
+        "Neck Deep",
+        "A Day to Remember"
+      ]
+    }
   },
   {
     "artist": "Gracie Abrams",
@@ -225,12 +275,16 @@
       "2027-05-27",
       "2027-05-28"
     ],
-    "price": "",
+    "price": "€73+",
     "link": "https://www.ticketmaster.es/artist/gracie-abrams-entradas/1035222",
     "festival": null,
     "city": "Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "palau-sant-jordi",
+    "info": {
+      "start": "21:00"
+    }
   },
   {
     "type": "festival",
@@ -375,6 +429,32 @@
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Es+Bosq+Calvià+Mallorca"
   },
   {
+    "artist": "Queens of the Stone Age",
+    "dates": [
+      "2027-06-16",
+      "2027-06-20",
+      "2027-06-21"
+    ],
+    "price": "",
+    "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
+    "festival": null,
+    "city": "Bilbao, Sevilla & Valencia",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venues": [
+      "bilbao-arena",
+      "plaza-de-espana-sevilla",
+      "roig-arena"
+    ],
+    "info": {
+      "starts": [
+        "21:00",
+        null,
+        "20:30"
+      ]
+    }
+  },
+  {
     "type": "festival",
     "name": "O SON DO CAMIÑO",
     "pricing": "3 days – €79",
@@ -457,19 +537,6 @@
     ],
     "added": "2026-12-27",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Sónar+Barcelona+Fira+Montjuïc"
-  },
-  {
-    "artist": "Queens of the Stone Age",
-    "dates": [
-      "2027-06-20",
-      "2027-06-21"
-    ],
-    "price": "",
-    "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
-    "festival": null,
-    "city": "Sevilla & Valencia",
-    "lastInPortugal": null,
-    "added": "2026-12-27"
   },
   {
     "artist": "Karol G",
@@ -807,7 +874,8 @@
     "festival": null,
     "city": "Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "poble-espanyol"
   },
   {
     "artist": "Oasis",
@@ -820,7 +888,8 @@
     "festival": null,
     "city": "Barcelona",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "estadi-olimpic"
   },
   {
     "artist": "Harry Styles",
@@ -829,12 +898,19 @@
       "2027-07-31",
       "2027-08-02"
     ],
-    "price": "",
+    "price": "€75.20+",
     "link": "https://www.ticketmaster.es/artist/harry-styles-entradas/984352",
     "festival": null,
     "city": "Madrid",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venue": "metropolitano",
+    "info": {
+      "start": "20:45",
+      "support": [
+        "Feist"
+      ]
+    }
   },
   {
     "artist": "Bruno Mars",

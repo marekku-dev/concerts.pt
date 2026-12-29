@@ -17,7 +17,7 @@ export function row(e, l) {
     const city = esc(placeName(e.city, l));
     const lineup = e.fest ? `<p class="support">${e.concerts.map((c) => esc(c.artist)).join(', ')}</p>` : '';
     return `<div class="page-row${e.last < today ? ' past' : ''}">
-			<div class="concert-row"><h3>${name}</h3><p class="page-date">${formatDates(e.dates, l)}</p></div>
+			<div class="concert-row"><h3>${name}</h3><p class="page-date">${(e.fest ? formatDates : exactDates)(e.dates, l)}</p></div>
 			<div class="concert-row"><p class="concert-city">${city}</p>${price ? `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${esc(price)}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>` : `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${l === 'pt' ? 'Bilhetes' : 'Tickets'}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>`}</div>
 			${lineup}
 		</div>`;

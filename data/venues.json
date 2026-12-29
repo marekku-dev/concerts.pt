@@ -169,5 +169,90 @@
     "name": "Cais Comercial de Cambres",
     "city": "Lamego",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Cais+Comercial+de+Cambres+Lamego"
+  },
+  "palau-sant-jordi": {
+    "name": "Palau Sant Jordi",
+    "city": "Barcelona",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Palau+Sant+Jordi%2C+Barcelona",
+    "getThere": {
+      "en": "Metro to Espanya on lines 1 and 3, then about 25 minutes uphill on foot. Outdoor escalators cover part of the climb.",
+      "pt": "Metro até Espanya, nas linhas 1 e 3, e depois cerca de 25 minutos a pé, a subir. Há escadas rolantes ao ar livre em parte do caminho."
+    }
+  },
+  "estadi-olimpic": {
+    "name": "Estadi Olímpic Lluís Companys",
+    "city": "Barcelona",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Estadi+Ol%C3%ADmpic+Llu%C3%ADs+Companys%2C+Barcelona",
+    "getThere": {
+      "en": "Metro to Espanya on lines 1 and 3, then about 25 minutes uphill on foot. Outdoor escalators cover part of the climb.",
+      "pt": "Metro até Espanya, nas linhas 1 e 3, e depois cerca de 25 minutos a pé, a subir. Há escadas rolantes ao ar livre em parte do caminho."
+    }
+  },
+  "poble-espanyol": {
+    "name": "Poble Espanyol",
+    "city": "Barcelona",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Poble+Espanyol%2C+Barcelona",
+    "getThere": {
+      "en": "Metro to Espanya on lines 1 and 3, then about 15 minutes uphill on foot.",
+      "pt": "Metro até Espanya, nas linhas 1 e 3, e depois cerca de 15 minutos a pé, a subir."
+    }
+  },
+  "sant-jordi-club": {
+    "name": "Sant Jordi Club",
+    "city": "Barcelona",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Sant+Jordi+Club%2C+Barcelona"
+  },
+  "olimpic-badalona": {
+    "name": "Olímpic Arena, Badalona",
+    "city": "Barcelona",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Palau+Municipal+d%E2%80%99Esports+de+Badalona"
+  },
+  "movistar-arena-madrid": {
+    "name": "Movistar Arena",
+    "city": "Madrid",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Movistar+Arena%2C+Madrid",
+    "getThere": {
+      "en": "Metro to Goya on lines 2 and 4, or O’Donnell on line 6. Both are a few minutes on foot.",
+      "pt": "Metro até Goya, nas linhas 2 e 4, ou O’Donnell, na linha 6. Ambas ficam a poucos minutos a pé."
+    }
+  },
+  "metropolitano": {
+    "name": "Riyadh Air Metropolitano",
+    "city": "Madrid",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Estadio+Riyadh+Air+Metropolitano%2C+Madrid",
+    "getThere": {
+      "en": "Metro to Estadio Metropolitano on line 7. The station is right by the stadium.",
+      "pt": "Metro até Estadio Metropolitano, na linha 7. A estação fica mesmo ao lado do estádio."
+    }
+  },
+  "palacio-vistalegre": {
+    "name": "Palacio Vistalegre",
+    "city": "Madrid",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Palacio+Vistalegre%2C+Madrid"
+  },
+  "roig-arena": {
+    "name": "Roig Arena",
+    "city": "Valencia",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Roig+Arena%2C+Valencia"
+  },
+  "coliseum-coruna": {
+    "name": "Coliseum",
+    "city": "A Coruña",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseum+da+Coru%C3%B1a"
+  },
+  "bizkaia-arena": {
+    "name": "Bizkaia Arena",
+    "city": "Bilbao",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Bizkaia+Arena+BEC%2C+Barakaldo"
+  },
+  "bilbao-arena": {
+    "name": "Bilbao Arena",
+    "city": "Bilbao",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Bilbao+Arena+Miribilla"
+  },
+  "plaza-de-espana-sevilla": {
+    "name": "Plaza de España",
+    "city": "Sevilla",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Plaza+de+Espa%C3%B1a%2C+Sevilla"
   }
 }

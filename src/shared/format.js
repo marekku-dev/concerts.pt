@@ -50,9 +50,14 @@ export function formatDates(dates, l, { long = false, range = false } = {}) {
     return `${mon(a.m)} ${a.d}${and || ' – '}${mon(b.m)} ${b.d}`;
 }
 
-// То же, но дни с перерывами пишем все («May 13, 15, 17»): по ним планируют поездку
-export function exactDates(dates, l) {
+// То же, но дни с перерывами пишем все («May 13, 15, 17», «Jul 30, 31, Aug 2»):
+// по ним планируют поездку. С long последний день через «и»: «May 1, 2, 5 & 6».
+export function exactDates(dates, l, { long = false } = {}) {
     const gaps = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 864e5);
-    if (dates.length < 3 || !gaps || parts(dates[0]).m !== parts(dates[dates.length - 1]).m) return formatDates(dates, l);
-    return formatDates([dates[0]], l).replace(/\d+/, dates.map((d) => parts(d).d).join(', '));
+    if (dates.length < 3 || !gaps) return formatDates(dates, l, { long });
+    const months = [...new Set(dates.map((d) => d.slice(0, 7)))].map((ym) => {
+        const days = dates.filter((d) => d.startsWith(ym)).map((d) => parts(d).d).join(', ');
+        return formatDates([`${ym}-01`], l, { long }).replace(/\d+/, days);
+    }).join(', ');
+    return long ? months.replace(/, (?!.*, )/, l === 'pt' ? ' e ' : ' & ') : months;
 }

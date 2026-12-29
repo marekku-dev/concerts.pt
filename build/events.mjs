@@ -7,6 +7,16 @@ export const venues = readJSON('venues.json');
 const facts = readJSON('facts.json');
 const live = readJSON('live.json');
 
+// Своя страница концерта: адрес, факт, история приездов и сетлист
+const LAND = { PT: { en: 'portugal', pt: 'portugal' }, ES: { en: 'spain', pt: 'espanha' } };
+function addPage(e) {
+    e.fact = facts.artists[e.key];
+    // «Группа А, Группа Б»: у каждой своя история
+    e.live = e.key.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
+    const where = (l) => (e.cities.length > 1 ? LAND[e.country][l] : slugify(cityName(e.city, l)));
+    e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
+}
+
 function normalize(data, country, year = YEAR) {
     return data.map((x) => {
         const fest = x.type === 'festival';
@@ -25,16 +35,10 @@ function normalize(data, country, year = YEAR) {
         e.cities = e.city.split(/ & |, /);
         // «Porto & Lisbon» с двумя датами: по одной дате на город
         e.stops = e.cities.length > 1 && e.cities.length === dates.length
-            ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]] })) : [{ city: e.city, dates, guide: v }];
+            ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]], start: ((x.info || {}).starts || [])[i] })) : [{ city: e.city, dates, guide: v }];
         if (country === 'PT' && year === YEAR) {
             if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
-            else if (!fest && facts.artists[x.artist]) {
-                e.fact = facts.artists[x.artist];
-                // История приездов и сетлист; «Группа А, Группа Б» — у каждой свои
-                e.live = x.artist.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
-                const where = (l) => (e.cities.length > 1 ? 'portugal' : slugify(cityName(e.city, l)));
-                e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
-            }
+            else if (!fest && facts.artists[x.artist]) addPage(e);
         }
         return e;
     }).filter((e) => e.dates[0].startsWith(year));
@@ -67,19 +71,21 @@ export function inSpain(e) {
 }
 
 // «Worth the trip»: артисты, которые в этом году играют в Испании, а в Португалии нет
-export function onlyInSpain() {
+function onlyInSpain() {
     const here = new Set(pt.flatMap((e) => (e.fest ? e.concerts.flatMap((c) => [...names(c.artist), ...(c.support || [])]) : names(e.key))).map((n) => n.toLowerCase()));
-    return es.filter((e) => !e.fest && e.last >= today && !names(e.key).some((n) => here.has(n.toLowerCase())))
-        .map((e) => ({ artist: e.name, dates: e.dates, city: e.city, price: e.price, link: e.link }));
+    return es.filter((e) => !e.fest && e.last >= today && !names(e.key).some((n) => here.has(n.toLowerCase())));
 }
+export const trips = onlyInSpain();
+// Страница есть, когда известны площадки. Факт об артисте желателен, но не обязателен.
+trips.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPage);
 
 // Три громких имени для описания страницы: сначала те, у кого есть своя страница
 export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)
     .sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0)).slice(0, n).map((e) => e.name).join(', ');
 
-// Местное время Португалии со сдвигом, для разметки: 2027-01-10T19:30+00:00
-export const stamp = (iso, time) => {
-    const off = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Lisbon', timeZoneName: 'longOffset' })
+// Местное время концерта со сдвигом, для разметки: 2027-01-10T19:30+00:00
+export const stamp = (iso, time, country) => {
+    const off = new Intl.DateTimeFormat('en', { timeZone: country === 'ES' ? 'Europe/Madrid' : 'Europe/Lisbon', timeZoneName: 'longOffset' })
         .formatToParts(new Date(`${iso}T12:00:00Z`)).find((p) => p.type === 'timeZoneName').value.replace('GMT', '');
     return `${iso}T${time}${off || '+00:00'}`;
 };
@@ -87,7 +93,7 @@ export const stamp = (iso, time) => {
 // Разметка schema.org
 export function jsonLd(e, l) {
     return e.stops.map((s) => {
-        const min = (e.price.match(/\d+/) || [])[0];
+        const min = (e.price.match(/\d+(\.\d+)?/) || [])[0];
         const hall = e.venue || (s.guide && s.guide.name) || '';
         const place = [hall, cityName(s.city, l)].filter(Boolean).join(', ');
         const when = fullDates(s.dates, l);
@@ -104,7 +110,8 @@ export function jsonLd(e, l) {
             performer: (e.fest ? e.concerts.flatMap((c) => [...c.artist.replace(/^.*?: /, '').split(', '), ...(c.support || [])]) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
             offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
         };
-        if (e.info.start && s.dates.length === 1) { node.startDate = stamp(s.dates[0], e.info.start); if (e.info.doors) node.doorTime = stamp(s.dates[0], e.info.doors); }
+        const start = s.start || e.info.start;
+        if (start && s.dates.length === 1) { node.startDate = stamp(s.dates[0], start, e.country); if (e.info.doors) node.doorTime = stamp(s.dates[0], e.info.doors, e.country); }
         if (min) Object.assign(node.offers, { price: min, priceCurrency: 'EUR' });
         return node;
     });

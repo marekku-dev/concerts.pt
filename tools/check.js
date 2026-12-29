@@ -54,6 +54,10 @@ function week() {
     say('Есть время, но нет ожидаемого конца (setlist.fm)', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
     say('Нет истории приездов (live.json)', pt.filter((x) => facts.artists[x.artist] && x.artist.split(', ').some((n) => !live[n])));
     say('Нет цены', pt.filter((x) => !x.price));
+    const here = new Set(upcoming('PT').flatMap((x) => (isFest(x) ? x.concerts.flatMap((a) => [a.artist, ...(a.support || [])]) : x.artist.split(', '))));
+    const trips = upcoming('ES').filter((x) => !isFest(x) && !here.has(x.artist));
+    say('Испания, «worth the trip»: нет площадки, поэтому нет и страницы', trips.filter((x) => !x.venue && !x.venues));
+    say('Испания, «worth the trip»: нет цены, факта или истории приездов', trips.filter((x) => !x.price || !facts.artists[x.artist] || !live[x.artist]));
     say('Нет факта, поэтому нет и страницы', pt.filter((x) => !facts.artists[x.artist]));
 }
 
@@ -85,7 +89,8 @@ function validate() {
             for (const v of x.venues || []) if (!venues[v]) bad(`нет площадки ${v}`);
             if (!place(x)) bad('нет города');
             const i = x.info || {};
-            for (const t of [i.doors, i.start, (i.expected || {}).set, (i.expected || {}).end]) if (t && !time.test(t)) bad(`неверное время ${t}`);
+            for (const k of [x.venues, i.starts]) if (k && k.length !== x.dates.length) bad('venues и starts: по одному на каждую дату');
+            for (const t of [i.doors, i.start, ...(i.starts || []), (i.expected || {}).set, (i.expected || {}).end]) if (t && !time.test(t)) bad(`неверное время ${t}`);
             if (isFest(x)) {
                 const all = x.concerts.map((a) => a.dates[0]);
                 if (all.some((d, k) => k && d < all[k - 1])) bad('дни фестиваля не по порядку');
