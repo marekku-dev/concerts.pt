@@ -10,8 +10,16 @@
 	gap: 14px;
 	position: absolute;
 	top: 5px;
-	left: 12px;
-	right: 12px;
+	left: 0;
+	right: 0;
+}
+
+/* На телефоне карточка во всю ширину, без отступа ссылки прилипнут к краю экрана */
+@media (max-width: 768px) {
+	.page-back {
+		left: 12px;
+		right: 12px;
+	}
 }
 
 .page-back a {
