@@ -583,6 +583,11 @@ a.city-link {
     text-align: center;
 }
 
+/* Перед «more» всегда пустая строка */
+#concerts .expanded .more {
+    margin-top: 20px;
+}
+
 #concerts .more-link {
     color: #b3b3b3;
     text-decoration: underline dotted;
@@ -601,12 +606,7 @@ a.city-link {
 .tour-stop-place {
     display: flex;
     align-items: center;
-    gap: 8px;
-}
-
-/* Даты разных городов стоят друг под другом */
-.tour-stop-place .concert-city {
-    min-width: 80px;
+    gap: 6px;
 }
 
 @media (hover: hover) {
