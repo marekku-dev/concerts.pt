@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, SITE, write } from './config.mjs';
+import { ROOT, SITE, YEAR, write } from './config.mjs';
 import { esc, url } from './util.mjs';
 import { exactDates, formatDates, placeName } from '../src/shared/format.js';
 
@@ -52,18 +52,21 @@ function split(words, count) {
     }
     return best.lines;
 }
+// Предлог держим со следующим словом, «Super Bock» и «Campo Pequeno» не рвём
+const words = (name) => name.replace(/ (in|em|no|na|to|de|da|do|dos) /g, ' $1\u00a0').replace(/(Super) (?=Bock)|(Campo) (?=Pequeno)/, (s) => s.trim() + '\u00a0').split(' ');
 const variants = (words, max) => Array.from({ length: Math.min(max, words.length) }, (_, i) => split(words, i + 1));
 
-function draw(name, date, city) {
+// Имя белым, под ним серым дата и город. Города может не быть.
+function draw(name, date, city = '') {
     const site = 34;
     const siteWidth = measure('concerts.pt').width * site;
     let best = null;
     // Города переносим только целиком: «Barcelona, A Coruña, | Bilbao & Madrid»
-    for (const lines of variants(name.split(' '), 3)) for (const cities of variants(city.split(/(?<=,) | (?=[&e] )/), 2)) {
+    for (const lines of variants(words(name), 3)) for (const cities of city ? variants(city.split(/(?<=,) | (?=[&e] )/), 2) : [[]]) {
         const widest = Math.max(...[...lines, date, ...cities].map((s) => measure(s).width));
         const size = Math.floor(Math.min(
             (W - 2 * PAD) / widest,
-            (W - 2 * PAD - siteWidth - 36) / measure(cities[cities.length - 1]).width, // справа стоит адрес сайта
+            (W - 2 * PAD - siteWidth - 36) / measure([date, ...cities].pop()).width, // справа стоит адрес сайта
             (H - TOP - BOTTOM) / ((lines.length + cities.length) * LEADING + CAP),
         ));
         if (!best || size > best.size) best = { lines, cities, size };
@@ -78,11 +81,19 @@ ${rows.map(line).join('\n')}
 ${text('concerts.pt', W - PAD, base, site, '#8c8c8c', 'text-anchor="end"')}`);
 }
 
+const save = (file, picture) => { write(file, new Resvg(picture, { font }).render().asPng()); return `${SITE}/${file}`; };
+
 // Рисует картинку и возвращает её адрес. Дата в адресе: при переносе концерта
 // чаты увидят новую ссылку и не покажут старую картинку.
 export function ogImage(e, l) {
     if (!Resvg) return `${SITE}/opengraph.png`;
     const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}.png`;
-    write(file, new Resvg(draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l)), { font }).render().asPng());
-    return `${SITE}/${file}`;
+    return save(file, draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l)));
+}
+
+// Картинка главной, города, месяца, площадки и Испании: заголовок страницы и год
+export function ogPage(l, slug, h1, { date = YEAR, city } = {}) {
+    if (!Resvg) return `${SITE}/opengraph.png`;
+    const name = url(l, slug).slice(1, -1).replace(/\//g, '-');
+    return save(`og/pages/${!slug ? `${l}-home` : name}${name.includes(YEAR) ? '' : `-${YEAR}`}.png`, draw(h1, date, city));
 }

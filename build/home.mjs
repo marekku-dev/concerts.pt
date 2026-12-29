@@ -6,6 +6,7 @@ import { T } from './strings.mjs';
 import { jsonLd, pt, trips } from './events.mjs';
 import { nav, urls } from './layout.mjs';
 import { formatDates, placeName } from '../src/shared/format.js';
+import { ogPage } from './og.mjs';
 import { esc, url } from './util.mjs';
 
 const upcoming = pt.filter((e) => e.last >= today);
@@ -65,7 +66,8 @@ function translate(html) {
 
 export function homePages() {
     const template = swap(fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8'), '<!-- SEO:JSONLD -->', graph());
-    const fill = (html, l) => between(html, '<!-- SEO:PRERENDER:START -->', '<!-- SEO:PRERENDER:END -->', list(l));
+    const picture = (html, l) => swap(html, `${SITE}/opengraph.png`, ogPage(l, '', l === 'pt' ? 'Concertos em Portugal' : 'Concerts in Portugal'));
+    const fill = (html, l) => picture(between(html, '<!-- SEO:PRERENDER:START -->', '<!-- SEO:PRERENDER:END -->', list(l)), l);
     write('index.html', fill(template, 'en'));
     write('pt/index.html', fill(translate(template), 'pt'));
     urls.push('/pt/');
