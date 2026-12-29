@@ -574,13 +574,11 @@
     "city": "Lisbon",
     "concerts": [
       {
-        "artist": "The Strokes",
+        "artist": "The Strokes, Jungle, The Neighbourhood",
         "dates": [
           "2027-07-08"
         ],
         "support": [
-          "Jungle",
-          "The Neighbourhood",
           "Beirut",
           "Paris Paloma",
           "Tom Misch",
@@ -611,7 +609,7 @@
         "featured": true
       },
       {
-        "artist": "Tame Impala",
+        "artist": "Tame Impala, James Blake",
         "dates": [
           "2027-07-10"
         ],
@@ -619,7 +617,6 @@
           "sombr",
           "Myles Smith",
           "Kehlani",
-          "James Blake",
           "Seu Jorge",
           "Sofia Isella",
           "Pond",
