@@ -589,6 +589,26 @@ a.city-link {
     text-underline-offset: 3px;
 }
 
+#concerts .more-link + .more-link {
+    margin-left: 14px;
+}
+
+/* Тур по нескольким городам: строка на каждый город в раскрытой карточке */
+.tour-stop {
+    align-items: center;
+}
+
+.tour-stop-place {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Даты разных городов стоят друг под другом */
+.tour-stop-place .concert-city {
+    min-width: 80px;
+}
+
 @media (hover: hover) {
     #concerts .more-link:hover {
         color: #000;

@@ -171,6 +171,43 @@ function festivalPriceRange(pricing) {
     return `€${min}+`;
 }
 
+// Один тур, несколько городов: в данных это отдельные записи (у каждой своя
+// страница и билеты), а в списке — одна строка с общими датами. Города видны
+// в раскрытой карточке. Склеиваем записи одного артиста, если между датами
+// не больше двух недель.
+function groupTours(data) {
+    const out = [];
+    data.forEach(item => {
+        const same = item.type !== 'festival' && out.find(o => o.type !== 'festival' && o.artist === item.artist
+            && Math.abs(parseDay(item.dates[0]) - parseDay(o.dates[o.dates.length - 1])) <= 14 * 864e5);
+        if (!same) { out.push(item); return; }
+        out[out.indexOf(same)] = {
+            artist: item.artist,
+            dates: [...same.dates, ...item.dates].sort(),
+            lastInPortugal: same.lastInPortugal || item.lastInPortugal,
+            stops: [...(same.stops || [same]), item],
+        };
+    });
+    return out;
+}
+
+// Города тура в раскрытой карточке: город и дата слева, цена справа
+function stopsHTML(stops) {
+    const rows = stops.map(s => `
+                    <div class="concert-row tour-stop detail">
+                        <div class="tour-stop-place">${cityHTML(s.city, s.mapLink)}<span>${formatDates(s.dates)}</span></div>
+                        <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
+                            <span class="price">${priceLabel(s.price)}</span>
+                            <img src="/ticket.svg" alt="Ticket" class="ticket-icon">
+                        </a>
+                    </div>`).join('');
+    const links = stops.filter(s => s.page).map(s => {
+        const inCity = IS_PT ? (s.city === 'Porto' ? 'no' : 'em') : 'in';
+        return `<a href="${s.page}" class="more-link">${UI.more} ${inCity} ${cityLabel(s.city)}</a>`;
+    }).join('');
+    return rows + (links ? `<p class="detail more">${links}</p>` : '');
+}
+
 // Рендер одного списка концертов в указанный контейнер.
 // data — массив концертов/фестивалей; container — DOM-элемент;
 // ptDateMap (опционально) — Map «нормализованное имя артиста → дата его
@@ -178,6 +215,7 @@ function festivalPriceRange(pricing) {
 // Португалии, в ES-списке рисуем рядом лейбл «Mar 6 in PT». Нужно только
 // для ES-списка.
 function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot) {
+        data = groupTours(data);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
@@ -396,6 +434,16 @@ function renderConcertList(data, container, ptDateMap, onLayoutChange, pastSlot)
 
                 // Лейбл «<date> in PT» для дубля в ES
                 const inPtLabel = inPtLabelHTML(item.artist, item.dates);
+
+                if (item.stops) {
+                    return `
+                    <div class="concert-row">
+                        <h3>${item.artist}${lastInPtLabel}${inPtLabel}</h3>
+                        <div class="concert-meta"><p>${formattedDates}</p></div>
+                    </div>
+                    ${stopsHTML(item.stops)}
+                `;
+                }
 
                 return `
                     <div class="concert-row">
