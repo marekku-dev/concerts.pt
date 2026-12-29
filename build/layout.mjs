@@ -1,5 +1,5 @@
 // Каркас страницы: <head>, шапка, подписка, подвал
-import { AREAS, SITE, YEAR, today, write } from './config.mjs';
+import { AREAS, SITE, today, write } from './config.mjs';
 import { T } from './strings.mjs';
 import { jsonLd } from './events.mjs';
 import { esc, url } from './util.mjs';
@@ -60,10 +60,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	</nav>
 
 	<div class="intro-card ${facts ? 'page-top' : 'page-intro'}">
-		<div class="title">
-			<h1>${esc(h1)}</h1>
-			<p>${YEAR}</p>
-		</div>${intro ? `
+		<h1>${esc(h1)}</h1>${intro ? `
 		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
 		<div class="page-facts">
 		${facts}

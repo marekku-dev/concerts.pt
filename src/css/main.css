@@ -37,23 +37,13 @@ h1, h2, h3 {
 	font-weight: 400;
 }
 
-.title {
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-}
-
-.title h1 {
+h1 {
 	font: 600 29px/1.05 "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
-	text-transform: none;
 	text-wrap: balance;
 }
 
-.title + .intro {
+h1 + .intro {
 	margin-top: 12px;
 }
 
