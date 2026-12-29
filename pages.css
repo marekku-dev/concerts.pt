@@ -35,41 +35,102 @@
 	flex-shrink: 0;
 }
 
-.page-facts dl,
+.page-facts {
+	padding-top: 12px;
+}
+
+.page-facts dl {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
 .page-fact p {
 	padding: 6px 0;
 }
 
-.fact-row {
-	display: flex;
-	justify-content: space-between;
-	gap: 20px;
-	padding: 4px 0;
-}
-
-.fact-row dt {
+.fact dt,
+.timeline span {
 	color: #b3b3b3;
-	flex-shrink: 0;
 }
 
-.fact-row dd {
-	text-align: right;
-}
-
-.fact-row a {
+.fact a {
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
 }
 
+/* График вечера: линия с отметками, чёрный отрезок — выступление артиста */
+.timeline {
+	display: grid;
+	list-style: none;
+	margin: 20px 0 0;
+	padding: 0;
+}
+
+.timeline li {
+	position: relative;
+	padding: 14px 10px 0 0;
+}
+
+.timeline li:last-child {
+	padding-right: 0;
+	text-align: right;
+}
+
+.timeline span {
+	display: block;
+}
+
+.timeline li::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: #e5e5e5;
+}
+
+.timeline li.main::before,
+.timeline li.main + li::before {
+	background: #000;
+}
+
+.timeline li::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #000;
+}
+
+.timeline li:last-child::after {
+	left: auto;
+	right: 0;
+}
+
 .page-button {
 	display: block;
-	margin: 10px 0 0;
+	margin: 16px 0 0;
 	padding: 9px 16px;
 	background: #000;
 	color: #fff;
 	border-radius: 8px;
 	text-align: center;
 	text-decoration: none;
+}
+
+.page-button span {
+	margin-left: 4px;
+	color: #b3b3b3;
+}
+
+.page-button.sold {
+	background: #f4f4f4;
+	color: #b3b3b3;
 }
 
 .page-note {
@@ -116,7 +177,7 @@
 		text-underline-offset: 3px;
 	}
 
-	.page-button:hover {
+	a.page-button:hover {
 		background: #333;
 	}
 }

@@ -29,7 +29,7 @@ const MONTHS = {
 };
 const T = {
     en: {
-        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', age: 'Age', checked: 'Checked on', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
+        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', ages: (n) => `Ages ${n}+`, end: 'End', later: 'Later', checked: 'Checked on', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
         know: 'Good to know', also: 'Also around then', byMonth: 'By month', lineup: 'Line-up', past: 'This one has already happened.', spain: 'Spain', other: 'Português',
         subTitle: 'Get the monthly heads-up',
         sub1: "Once at&nbsp;the start of&nbsp;each month, get an&nbsp;email with what's playing in&nbsp;Portugal&nbsp;– plus any new shows added since. No&nbsp;spam, just the&nbsp;lineup.",
@@ -37,7 +37,7 @@ const T = {
         subBtn: 'Subscribe', support: 'Support us on',
     },
     pt: {
-        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', age: 'Idade', checked: 'Verificado a', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
+        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', ages: (n) => `Maiores de ${n} anos`, end: 'Fim', later: 'A seguir', checked: 'Verificado a', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
         know: 'Sabia que', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Receba o resumo do mês',
         sub1: 'No&nbsp;início de&nbsp;cada mês, um&nbsp;email em&nbsp;inglês com os&nbsp;concertos em&nbsp;Portugal e&nbsp;as&nbsp;novidades. Sem spam, só&nbsp;o&nbsp;cartaz.',
@@ -63,6 +63,26 @@ const clock = (time, l) => {
     const [h, m] = time.split(':').map(Number);
     return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`;
 };
+// График вечера: двери, разогрев, артист, конец. Колонки пропорциональны времени.
+// info.expected (set, end) — оценка по setlist.fm, выводится со знаком «~».
+function timeline(e, l) {
+    const { doors, start, support, expected = {} } = e.info;
+    if (!start) return '';
+    const min = (t) => { const [h, m] = t.split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
+    const marks = [];
+    if (doors) marks.push({ name: T[l].doors, at: doors });
+    marks.push({ name: support ? support.join(', ') : T[l].start, at: start, main: !support });
+    if (support) marks.push(expected.set ? { name: e.name, at: expected.set, about: true, main: true } : { name: e.name, text: T[l].later });
+    if (expected.end) marks.push({ name: T[l].end, at: expected.end, about: true });
+    if (marks.length < 2) return '';
+    const cols = marks.slice(0, -1).map((m, i) => {
+        const next = marks[i + 1];
+        return `minmax(min-content, ${next.at ? min(next.at) - min(m.at) : 90}fr)`;
+    });
+    return `<ol class="timeline" style="grid-template-columns: ${cols.join(' ')} fit-content(45%)">
+			${marks.map((m) => `<li${m.main && expected.end ? ' class="main"' : ''}><span>${esc(m.name)}</span> ${m.at ? (m.about ? '~' : '') + clock(m.at, l) : m.text}</li>`).join('\n\t\t\t')}
+		</ol>`;
+}
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Даты: короткие для списков («Mar 6» / «6 mar»), длинные для текста.
@@ -371,18 +391,16 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
             const when = full(e.dates, l);
             const price = priceText(e.price, l);
             const sold = e.price === 'Sold out';
-            const line = (k, v) => `<div class="fact-row"><dt>${k}</dt><dd>${v}</dd></div>`;
+            const cell = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
             const whereHtml = (city) => { const t = esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')); return e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${t}</a>` : t; };
             const rows = [
-                ...(multi ? e.stops.map((s) => line(esc(cityName(s.city, l)), esc(full(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
-                    : [line(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), line(T[l].place, whereHtml(e.city))]),
-                e.info.doors ? line(T[l].doors, clock(e.info.doors, l)) : '',
-                e.info.start ? line(T[l].start, clock(e.info.start, l)) : '',
-                e.info.support ? line(T[l].opener, e.info.support.map(esc).join(', ')) : '',
-                e.info.age ? line(T[l].age, `${e.info.age}+`) : '',
-                price ? line(T[l].price, e.fest ? esc(festPricing(e.pricing, l)).replace(/, /g, '<br>') : esc(price)) : '',
-                e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? line(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
+                ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(full(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
+                    : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
+                e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
             ].filter(Boolean).join('\n\t\t\t');
+            const evening = timeline(e, l);
+            const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
+            const button = past ? '' : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
             const lineup = e.fest ? `<section class="month-group">
 		<h2 class="month-heading">${T[l].lineup}</h2>
 		${e.concerts.map((c) => `<div class="page-row"><div class="concert-row"><h3>${esc(c.artist)}</h3><p class="page-date">${fmt(c.dates, l)}</p></div>${(c.support || []).length ? `<p class="support">${c.support.map(esc).join(', ')}</p>` : ''}</div>`).join('\n\t\t')}
@@ -392,7 +410,12 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 		<p>${esc(e.fact[l])}</p>
 	</section>` : '';
             const noteDay = e.note && `${fmt([e.note.checked], l, true)}`;
-            const note = e.note && !past ? `<p class="page-note">${esc(e.note[l])} ${T[l].checked} ${noteDay}.</p>` : '';
+            const small = past ? [] : [
+                e.fest && e.pricing ? `${esc(festPricing(e.pricing, l))}.` : '',
+                e.note ? `${esc(e.note[l])} ${T[l].checked} ${noteDay}.` : '',
+                e.info.age ? `${T[l].ages(e.info.age)}.` : '',
+            ].filter(Boolean);
+            const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
             const t0 = Date.parse(e.dates[0]);
             const near = pt.filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0)).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
             const also = `<section class="month-group">
@@ -417,8 +440,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 		<dl>
 			${rows}
 		</dl>
-		${past || sold ? '' : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${T[l].tickets}</a>`}
-		${note}
+		${[evening, button, note].filter(Boolean).join('\n\t\t')}
 	</section>
 
 	${[lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,

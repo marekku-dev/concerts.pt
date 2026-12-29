@@ -1009,7 +1009,11 @@
       "support": [
         "Marmozets"
       ],
-      "age": 6
+      "age": 6,
+      "expected": {
+        "set": "21:15",
+        "end": "23:00"
+      }
     },
     "ticketNote": {
       "checked": "2026-12-29",
@@ -1059,7 +1063,11 @@
       "support": [
         "Last Train"
       ],
-      "age": 6
+      "age": 6,
+      "expected": {
+        "set": "21:30",
+        "end": "22:50"
+      }
     }
   },
   {
@@ -1081,7 +1089,11 @@
         "Monolord"
       ],
       "age": 6,
-      "hall": "Sala Tejo"
+      "hall": "Sala Tejo",
+      "expected": {
+        "set": "21:00",
+        "end": "22:45"
+      }
     }
   },
   {
@@ -1099,7 +1111,10 @@
     "info": {
       "doors": "19:00",
       "start": "19:30",
-      "age": 6
+      "age": 6,
+      "expected": {
+        "end": "21:45"
+      }
     }
   },
   {
