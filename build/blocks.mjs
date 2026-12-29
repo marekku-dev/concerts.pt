@@ -2,6 +2,8 @@
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
 import { MONTHS, exactDates, formatDates, parts, placeName, priceText } from '../src/shared/format.js';
+import { cardHTML } from '../src/shared/card.js';
+import { allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, url } from './util.mjs';
 
 // Белая карточка с серым заголовком
@@ -31,11 +33,27 @@ export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.m
     return `<div class="concert-row"><p><a href="${esc(x.link)}" target="_blank" rel="noopener">${place}</a>${price ? ` <span>${esc(price)}</span>` : ''}</p><p class="page-date">${exactDates(x.dates, l)}</p></div>`;
 }).join('\n\t\t'), 'page-spain') : '');
 
-// Концерты карточками по месяцам
+// Событие в виде записи для карточки списка (src/shared/card.js)
+const listItem = (e, l) => ({
+    type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.name) : undefined, artist: esc(e.name), nameLink: true,
+    dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
+    price: e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]),
+    concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
+    cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates, mapLink: s.guide && esc(s.guide.mapLink) })) : undefined,
+});
+
+// Концерты карточками по месяцам, как на главной: по клику раскрываются
+// (src/js/cards.js), первый предстоящий раскрыт сразу.
 export function monthCards(list, l) {
+    const items = groupTours(list.map((e) => listItem(e, l)));
+    const last = (item) => allDates(item).pop();
+    const first = items.find((item) => last(item) >= today);
     const groups = new Map();
-    list.forEach((e) => { const m = parts(e.dates[0]).m; groups.set(m, [...(groups.get(m) || []), e]); });
-    return [...groups].map(([m, g]) => card(MONTHS[l][m], g.map((e) => row(e, l)).join('\n\t\t'))).join('\n\n\t');
+    items.forEach((item) => { const m = parts(allDates(item)[0]).m; groups.set(m, [...(groups.get(m) || []), item]); });
+    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}">${cardHTML(item, l)}</div>`;
+    return `<div id="concerts">
+	${[...groups].map(([m, g]) => card(MONTHS[l][m], g.map(block).join('\n\t\t'))).join('\n\n\t')}
+	</div>`;
 }
 
 // Как добраться до площадки

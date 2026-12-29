@@ -29,7 +29,7 @@ function normalize(data, country, year = YEAR) {
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '',
+            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal,
         };
         e.last = dates[dates.length - 1];
         e.cities = e.city.split(/ & |, /);

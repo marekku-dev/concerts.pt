@@ -139,6 +139,10 @@ footer a {
 	text-decoration: none;
 }
 
+.concert h3 a, .festival-header h3 a {
+	color: inherit;
+}
+
 .intro-card {
     padding: 12px 12px 64px;
     background-color: #fff;

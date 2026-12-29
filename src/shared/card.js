@@ -1,26 +1,36 @@
-// Разметка карточек концерта и фестиваля в списке на главной
-import { festivalPrice, formatDates, inCity, placeName, priceText } from '../shared/format.js';
-import { LANG, UI } from './ui.js';
+// Карточка концерта и фестиваля в списках: одна и та же на главной (браузер)
+// и на страницах городов, площадок и Испании (сборка).
+import { exactDates, festivalPrice, formatDates, inCity, placeName, priceText } from './format.js';
+
+export const CARD = {
+    en: { more: 'more', since: 'since', tickets: 'Tickets' },
+    pt: { more: 'mais', since: 'desde', tickets: 'Bilhetes' },
+};
 
 // Ссылка на страницу концерта, видна в раскрытой карточке
-const moreHTML = (item) => (item.page
-    ? `<p class="detail more"><a href="${item.page}" class="more-link" aria-label="${UI.more}: ${item.name || item.artist}">${UI.more}</a></p>`
+const moreHTML = (item, l) => (item.page
+    ? `<p class="detail more"><a href="${item.page}" class="more-link" aria-label="${CARD[l].more}: ${item.name || item.artist}">${CARD[l].more}</a></p>`
     : '');
+
+// На собранных страницах имя — настоящая ссылка: для поисковиков и без JavaScript.
+// Обычный клик по ней раскрывает карточку (src/js/cards.js).
+const nameHTML = (item) => (item.nameLink && item.page ? `<a href="${item.page}">${item.name || item.artist}</a>` : item.name || item.artist);
+
 // Лейбл «since YYYY» показываем, только если последний концерт
 // был более 10 лет назад
-function lastInPtLabelHTML(year) {
+function lastInPtLabelHTML(year, l) {
     if (!year) return '';
     const currentYear = new Date().getFullYear();
     if (currentYear - year <= 10) return '';
-    return `<span class="last-in-pt">${UI.since} ${year}</span>`;
+    return `<span class="last-in-pt">${CARD[l].since} ${year}</span>`;
 }
 
 // Город + (опционально) иконка-стрелка с ссылкой на Google Maps.
 // extraCls — доп. классы на обёртку (напр. 'detail', чтобы скрывать до раскрытия).
 // Если mapLink не задан — просто текст, без иконки и без перехода.
-function cityHTML(city, mapLink, extraCls = '') {
+function cityHTML(l, city, mapLink, extraCls = '') {
     if (!city) return '';
-    city = placeName(city, LANG);
+    city = placeName(city, l);
     const cls = `concert-city${extraCls ? ' ' + extraCls : ''}`;
     if (mapLink) {
         return `<a href="${mapLink}" target="_blank" rel="noopener" class="${cls} city-link map-link">${city}<img src="/img/compass.svg" alt="Map" class="map-icon"></a>`;
@@ -29,12 +39,12 @@ function cityHTML(city, mapLink, extraCls = '') {
 }
 
 // Города тура в раскрытой карточке: город, дата и «more» слева, цена справа
-function stopsHTML(stops, artist) {
+function stopsHTML(stops, artist, l) {
     return stops.map(s => `
                     <div class="concert-row tour-stop detail">
-                        <div class="tour-stop-place">${cityHTML(s.city, s.mapLink)}<span>${formatDates(s.dates, LANG)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${UI.more}: ${artist} ${inCity(s.city, LANG)}">${UI.more}</a>` : ''}</div>
+                        <div class="tour-stop-place">${cityHTML(l, s.city, s.mapLink)}<span>${exactDates(s.dates, l)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${CARD[l].more}: ${artist} ${inCity(s.city, l)}">${CARD[l].more}</a>` : ''}</div>
                         <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
-                            <span class="price">${priceText(s.price, LANG)}</span>
+                            <span class="price">${priceText(s.price, l) || CARD[l].tickets}</span>
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
                         </a>
                     </div>`).join('');
@@ -42,7 +52,7 @@ function stopsHTML(stops, artist) {
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
 // их появление/скрытие анимируется через CSS по классу .expanded
-export function cardHTML(item) {
+export function cardHTML(item, l) {
     if (item.type === 'festival') {
         // Если у фестиваля есть отмеченные (featured) артисты,
         // в свёрнутом виде показываем только их, остальных скрываем
@@ -50,7 +60,7 @@ export function cardHTML(item) {
 
         let concertsHTML = '';
         item.concerts.forEach(concert => {
-            const formattedDate = formatDates(concert.dates, LANG);
+            const formattedDate = formatDates(concert.dates, l);
 
             let supportHTML = '';
             if (concert.support && concert.support.length) {
@@ -58,7 +68,7 @@ export function cardHTML(item) {
                 supportHTML = `<p class="support detail">${shown.join(', ')}</p>`;
             }
 
-            const lastInPtLabel = lastInPtLabelHTML(concert.lastInPortugal);
+            const lastInPtLabel = lastInPtLabelHTML(concert.lastInPortugal, l);
 
             // Скрываем строку только когда есть featured и этот артист не featured
             const hiddenCls = (hasFeatured && !concert.featured)
@@ -77,15 +87,15 @@ export function cardHTML(item) {
         });
 
         const allDates = item.concerts.flatMap(c => c.dates).sort();
-        const festivalDates = formatDates(allDates, LANG, { range: true });
-        const price = festivalPrice(item.pricing) || item.pricing || '';
+        const festivalDates = formatDates(allDates, l, { range: true });
+        const price = festivalPrice(item.pricing) || item.pricing || CARD[l].tickets;
 
-        const festCityHTML = cityHTML(item.city, item.mapLink, 'detail');
+        const festCityHTML = cityHTML(l, item.city, item.mapLink, 'detail');
 
         return `
             <div class="festival-header concert-row">
                 <div class="concert-name">
-                    <h3>${item.name}</h3>
+                    <h3>${nameHTML(item)}</h3>
                     ${festCityHTML}
                 </div>
                 <div class="concert-meta">
@@ -101,43 +111,46 @@ export function cardHTML(item) {
             <div class="festival-concerts">
                 ${concertsHTML}
             </div>
-            ${moreHTML(item)}
+            ${moreHTML(item, l)}
         `;
     } else {
-        const formattedDates = formatDates(item.dates, LANG);
+        // Тур одной записью (Испания): города с датами по строкам, билеты и страница общие
+        const concertCityHTML = item.cities
+            ? item.cities.map(c => `<div class="tour-stop-place detail">${cityHTML(l, c.city, c.mapLink)}<span>${exactDates(c.dates, l)}</span></div>`).join('')
+            : cityHTML(l, item.city, item.mapLink, 'detail');
+        // У тура из нескольких записей в шапке диапазон, точные даты в строках городов
+        const formattedDates = item.stops ? formatDates(item.dates, l) : exactDates(item.dates, l);
 
-        const concertCityHTML = cityHTML(item.city, item.mapLink, 'detail');
-
-        const lastInPtLabel = lastInPtLabelHTML(item.lastInPortugal);
+        const lastInPtLabel = lastInPtLabelHTML(item.lastInPortugal, l);
 
 
         if (item.stops) {
             return `
             <div class="concert-row">
-                <h3>${item.artist}${lastInPtLabel}</h3>
+                <h3>${nameHTML(item)}${lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
-            ${stopsHTML(item.stops, item.artist)}
+            ${stopsHTML(item.stops, item.artist, l)}
         `;
         }
 
         return `
             <div class="concert-row">
                 <div class="concert-name">
-                    <h3>${item.artist}${lastInPtLabel}</h3>
+                    <h3>${nameHTML(item)}${lastInPtLabel}</h3>
                     ${concertCityHTML}
                 </div>
                 <div class="concert-meta">
                     <p>${formattedDates}</p>
                     <div class="detail">
                         <a href="${item.link}" target="_blank" class="price-wrapper ticket-link">
-                            <span class="price">${priceText(item.price, LANG)}</span>
+                            <span class="price">${priceText(item.price, l) || CARD[l].tickets}</span>
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
                         </a>
                     </div>
                 </div>
             </div>
-            ${moreHTML(item)}
+            ${moreHTML(item, l)}
         `;
     }
 }

@@ -1,7 +1,8 @@
 // Список концертов: карточки по месяцам и раскрытие
 import { MONTHS, exactDates, placeName, priceText } from '../shared/format.js';
-import { cardHTML } from './card.js';
-import { allDates, groupTours, parseDay } from './data.js';
+import { cardHTML } from '../shared/card.js';
+import './cards.js';
+import { allDates, groupTours, parseDay } from '../shared/tours.js';
 import { LANG, UI } from './ui.js';
 
 const monthOf = (dates) => dates[0].slice(0, 7);
@@ -10,11 +11,7 @@ function card(item, open) {
     const el = document.createElement('div');
     el.className = item.type === 'festival' ? 'festival-block' : 'concert';
     el.classList.toggle('expanded', open);
-    el.innerHTML = cardHTML(item);
-    // Клик раскрывает карточку, но не мешает ссылкам внутри
-    el.addEventListener('click', (e) => {
-        if (!e.target.closest('.ticket-link, .map-link, .more-link')) el.classList.toggle('expanded');
-    });
+    el.innerHTML = cardHTML(item, LANG);
     return el;
 }
 

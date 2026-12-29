@@ -49,6 +49,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/png" href="/favicon.png">
 	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
+	<script type="module" src="/js/cards.js"></script>
 	<script type="module" src="/js/subscribe.js"></script>
 	<script defer src="/js/analytics.js"></script>
 </head>
