@@ -5,12 +5,13 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { ROOT, SITE, write } from './config.mjs';
 import { esc, url } from './util.mjs';
-import { formatDates, placeName } from '../src/shared/format.js';
+import { exactDates, formatDates, placeName } from '../src/shared/format.js';
 
 const W = 1200;
 const H = 630;
 const PAD = 56;
 const CAP = 0.675; // высота прописных у Funnel Display
+const LEADING = 1; // шаг строк в долях кегля
 const TOP = 60;
 const BOTTOM = 62;
 
@@ -40,39 +41,40 @@ function measure(s) {
     return sizes.get(s);
 }
 
-// Делим имя на строки так, чтобы самая длинная была как можно короче
-function split(name, count) {
-    const words = name.split(' ');
-    if (count === 1) return [name];
+// Делим на строки так, чтобы самая длинная была как можно короче
+function split(words, count) {
+    if (count === 1) return [words.join(' ')];
     let best = null;
     for (let i = 1; i <= words.length - count + 1; i++) {
-        const lines = [words.slice(0, i).join(' '), ...split(words.slice(i).join(' '), count - 1)];
+        const lines = [words.slice(0, i).join(' '), ...split(words.slice(i), count - 1)];
         const widest = Math.max(...lines.map((s) => measure(s).width));
         if (!best || widest < best.widest) best = { lines, widest };
     }
     return best.lines;
 }
+const variants = (words, max) => Array.from({ length: Math.min(max, words.length) }, (_, i) => split(words, i + 1));
 
 function draw(name, date, city) {
     const site = 34;
     const siteWidth = measure('concerts.pt').width * site;
     let best = null;
-    for (let n = 1; n <= Math.min(3, name.split(' ').length); n++) {
-        const lines = split(name, n);
+    // Города переносим только целиком: «Barcelona, A Coruña, | Bilbao & Madrid»
+    for (const lines of variants(name.split(' '), 3)) for (const cities of variants(city.split(/(?<=,) | (?=[&e] )/), 2)) {
+        const widest = Math.max(...[...lines, date, ...cities].map((s) => measure(s).width));
         const size = Math.floor(Math.min(
-            (W - 2 * PAD) / Math.max(...lines.map((s) => measure(s).width), measure(date).width),
-            (W - 2 * PAD - siteWidth - 36) / measure(city).width, // справа от города стоит адрес сайта
-            (H - TOP - BOTTOM) / (n + 1 + CAP + 0.1),
+            (W - 2 * PAD) / widest,
+            (W - 2 * PAD - siteWidth - 36) / measure(cities[cities.length - 1]).width, // справа стоит адрес сайта
+            (H - TOP - BOTTOM) / ((lines.length + cities.length) * LEADING + CAP),
         ));
-        if (!best || size > best.size) best = { lines, size };
+        if (!best || size > best.size) best = { lines, cities, size };
     }
-    const { lines, size } = best;
-    const line = (s, y, fill) => text(s, PAD - measure(s).left * size, y, size, fill, tight(size));
+    const { lines, cities, size } = best;
+    // Имя, дата и город стоят с одним шагом, низ прижат к адресу сайта
+    const rows = [...lines, date, ...cities];
     const base = H - BOTTOM;
+    const line = (s, i) => text(s, PAD - measure(s).left * size, base - (rows.length - 1 - i) * size * LEADING, size, i < lines.length ? '#fff' : '#8c8c8c', tight(size));
     return svg(`<rect width="${W}" height="${H}"/>
-${lines.map((s, i) => line(s, TOP + CAP * size + i * size, '#fff')).join('\n')}
-${line(date, base - size, '#8c8c8c')}
-${line(city, base, '#8c8c8c')}
+${rows.map(line).join('\n')}
 ${text('concerts.pt', W - PAD, base, site, '#8c8c8c', 'text-anchor="end"')}`);
 }
 
@@ -81,6 +83,6 @@ ${text('concerts.pt', W - PAD, base, site, '#8c8c8c', 'text-anchor="end"')}`);
 export function ogImage(e, l) {
     if (!Resvg) return `${SITE}/opengraph.png`;
     const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}.png`;
-    write(file, new Resvg(draw(e.name, formatDates(e.dates, l), placeName(e.city, l)), { font }).render().asPng());
+    write(file, new Resvg(draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l)), { font }).render().asPng());
     return `${SITE}/${file}`;
 }
