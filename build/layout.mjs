@@ -53,8 +53,12 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, even
 
 <div class="wrapper">
 
+	<nav class="page-back">
+		<a href="${url(l)}"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h11"/></svg>${T[l].allConcerts}</a>${crumbs.map((c) => `
+		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
+	</nav>
+
 	<div class="intro-card page-intro">
-		<p class="crumbs">${trail.map((c) => `<a href="${c.href}">${esc(c.name)}</a>`).join(' / ')}</p>
 		<div class="title">
 			<h1>${esc(h1)}</h1>
 			<p>${YEAR}</p>

@@ -1,7 +1,7 @@
 // Подписи на собранных страницах
 export const T = {
     en: {
-        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', end: 'End', later: 'Later', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
+        home: 'Concerts in Portugal', allConcerts: 'All concerts', doors: 'Doors', start: 'Starts', opener: 'Support act', end: 'End', later: 'Later', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
         before: 'In Portugal before', shows: (n) => (n === 1 ? '1 show' : `${n} shows`), tour: 'Tour', lastTime: 'Last time', lastOwn: 'Last own show', firstTime: 'First time in Portugal.', setlist: 'Setlist', showSongs: 'show songs', hideSongs: 'hide songs', encore: 'Encore', calendar: 'add to calendar:',
         know: 'Good to know', also: 'Also around then', byMonth: 'By month', lineup: 'Line-up', past: 'This one has already happened.', spain: 'Spain', other: 'Português',
         subTitle: 'Get the monthly heads-up',
@@ -10,7 +10,7 @@ export const T = {
         subBtn: 'Subscribe', support: 'Support us on',
     },
     pt: {
-        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', end: 'Fim', later: 'A seguir', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
+        home: 'Concertos em Portugal', allConcerts: 'Todos os concertos', doors: 'Portas', start: 'Início', opener: 'Primeira parte', end: 'Fim', later: 'A seguir', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
         before: 'Antes em Portugal', shows: (n) => (n === 1 ? '1 concerto' : `${n} concertos`), tour: 'Digressão', lastTime: 'Última vez', lastOwn: 'Último em nome próprio', firstTime: 'Primeira vez em Portugal.', setlist: 'Alinhamento', showSongs: 'ver músicas', hideSongs: 'esconder músicas', encore: 'Encore', calendar: 'adicionar ao calendário:',
         know: 'Sabia que', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Receba o resumo do mês',
