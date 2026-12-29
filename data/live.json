@@ -244,5 +244,87 @@
     "portugal": [
       { "date": "2004-10-23", "place": "Paradise Garage", "city": "Lisbon" }
     ]
+  },
+  "Benjamin Clementine": {
+    "checked": "2026-12-29",
+    "total": 26,
+    "since": 2015,
+    "portugal": [
+      { "date": "2019-06-10", "place": "Coliseu do Porto", "city": "Porto", "tour": "An Evening With Benjamin Clementine & His Parisian String Quintet" },
+      { "date": "2023-09-22", "place": "Campo Pequeno", "city": "Lisbon" },
+      { "date": "2023-09-23", "place": "Super Bock Arena", "city": "Porto" },
+      { "date": "2024-07-11", "place": "NOS Alive", "city": "Oeiras", "festival": true },
+      { "date": "2025-07-04", "place": "Ageas Cooljazz", "city": "Cascais", "festival": true },
+      { "date": "2026-08-14", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true }
+    ]
+  },
+  "Karol G": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2024-07-07", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" },
+      { "date": "2024-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" }
+    ]
+  },
+  "Jennifer Lopez": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2007-07-07", "place": "Estádio da Luz", "city": "Lisbon" },
+      { "date": "2012-10-04", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dance Again World Tour" },
+      { "date": "2012-10-05", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dance Again World Tour" }
+    ]
+  },
+  "Bruno Mars": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2013-11-16", "place": "MEO Arena", "city": "Lisbon", "tour": "The Moonshine Jungle Tour" },
+      { "date": "2017-04-04", "place": "MEO Arena", "city": "Lisbon", "tour": "24K Magic World Tour" },
+      { "date": "2018-06-24", "place": "Rock in Rio Lisboa", "city": "Lisbon", "tour": "24K Magic World Tour", "festival": true }
+    ]
+  },
+  "Nick Cave": {
+    "checked": "2026-12-29",
+    "total": 18,
+    "since": 1988,
+    "portugal": [
+      { "date": "2018-06-09", "place": "NOS Primavera Sound", "city": "Porto", "tour": "Skeleton Tree Tour", "festival": true },
+      { "date": "2022-06-09", "place": "NOS Primavera Sound", "city": "Porto", "festival": true },
+      { "date": "2022-09-03", "place": "MEO Kalorama", "city": "Lisbon", "festival": true },
+      { "date": "2024-10-27", "place": "MEO Arena", "city": "Lisbon", "tour": "The Wild God Tour" },
+      { "date": "2026-07-09", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+    ]
+  },
+  "The Teskey Brothers": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2023-04-08", "place": "Centro Cultural de Belém", "city": "Lisbon", "tour": "EU/UK Tour 2023" },
+      { "date": "2025-07-11", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+    ]
+  },
+  "Mika": {
+    "checked": "2026-12-29",
+    "portugal": [
+      { "date": "2008-07-10", "place": "Super Bock Super Rock", "city": "Lisbon", "festival": true },
+      { "date": "2010-05-11", "place": "Campo Pequeno", "city": "Lisbon", "tour": "The Boy Who Knew Too Much Tour" },
+      { "date": "2010-08-07", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "festival": true },
+      { "date": "2010-10-25", "place": "Festa das Latas", "city": "Coimbra", "festival": true },
+      { "date": "2011-07-16", "place": "Marés Vivas", "city": "Vila Nova de Gaia", "festival": true },
+      { "date": "2012-08-04", "place": "Expofacic", "city": "Cantanhede", "festival": true },
+      { "date": "2012-11-22", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "The Origin of Love Tour" },
+      { "date": "2016-05-20", "place": "Rock in Rio Lisboa", "city": "Lisbon", "festival": true },
+      { "date": "2026-09-18", "place": "Parque de Santiago", "city": "Viseu", "tour": "Hyperlove Summer Tour" }
+    ]
+  },
+  "Dream Theater": {
+    "checked": "2026-12-29",
+    "total": 16,
+    "since": 2000,
+    "portugal": [
+      { "date": "2014-01-15", "place": "Coliseu do Porto", "city": "Porto", "tour": "Along for the Ride Tour" },
+      { "date": "2017-04-30", "place": "Coliseu do Porto", "city": "Porto", "tour": "Images, Words & Beyond Tour" },
+      { "date": "2020-02-01", "place": "Multiusos de Gondomar", "city": "Gondomar", "tour": "Distance over Time Tour" },
+      { "date": "2020-02-02", "place": "Campo Pequeno", "city": "Lisbon", "tour": "Distance over Time Tour" },
+      { "date": "2022-04-29", "place": "Campo Pequeno", "city": "Lisbon", "tour": "Top of the World Tour" },
+      { "date": "2024-11-16", "place": "MEO Arena", "city": "Lisbon", "tour": "40th Anniversary Tour" }
+    ]
   }
 }

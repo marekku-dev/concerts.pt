@@ -15,10 +15,11 @@ function history(who, l, many) {
     const show = (v) => `${esc(v.place + city(v))}<br>${monthYear(v.date, l)}`;
     const tour = (v) => (v.tour ? `<br><span>${esc(v.tour)}</span>` : '');
     const last = visits[visits.length - 1];
+    // total и since: приездов много, в portugal записаны только последние.
     // Последний приезд был на фестиваль — показываем и последний собственный концерт.
     // ownUnknown: по данным не понять, какие концерты были собственными.
     const own = !who.ownUnknown && last.festival && visits.filter((v) => !v.festival).pop();
-    return `${title}<p>${T[l].shows(visits.length, parts(visits[0].date).y, parts(last.date).y)}</p>
+    return `${title}<p>${T[l].shows(who.total || visits.length, who.since || parts(visits[0].date).y, parts(last.date).y)}</p>
 		<dl>
 			${own ? fact(T[l].lastTime, show(last) + tour(last)) + '\n\t\t\t' + fact(T[l].lastOwn, show(own) + tour(own))
         : fact(T[l].lastTime, show(last)) + (last.tour ? '\n\t\t\t' + fact(T[l].tour, esc(last.tour)) : '')}
