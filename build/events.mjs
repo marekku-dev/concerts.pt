@@ -49,6 +49,22 @@ const byDate = (a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0]
 export const inArea = (area) => pt.flatMap((e) => e.stops.filter((s) => area.cities.includes(s.city)).map((s) => atStop(e, s))).sort(byDate);
 export const atVenue = (venue) => pt.flatMap((e) => e.stops.filter((s) => s.guide === venue).map((s) => atStop(e, s))).sort(byDate);
 
+// Где артист ещё играет в Испании: свои концерты по городам и фестивали.
+// «Группа А, Группа Б» на одной афише: в who остаётся, кто именно играет.
+const names = (s) => s.replace(/^.*?: /, '').split(', ');
+export function inSpain(e) {
+    if (e.fest) return [];
+    const band = names(e.key);
+    return es.filter((x) => x.last >= today).flatMap((x) => {
+        const plays = x.fest ? x.concerts.filter((c) => names(c.artist).some((n) => band.includes(n))) : [];
+        const who = band.filter((n) => (x.fest ? plays.some((c) => names(c.artist).includes(n)) : names(x.key).includes(n)));
+        if (!who.length) return [];
+        const item = { link: x.link, price: x.fest ? '' : x.price, who: who.length < band.length ? who.join(', ') : '' };
+        return x.fest ? [{ ...item, festival: x.name, city: x.city, dates: [...new Set(plays.flatMap((c) => c.dates))].sort() }]
+            : x.stops.map((s) => ({ ...item, city: s.city, dates: s.dates }));
+    }).filter((x) => x.dates[x.dates.length - 1] >= today).sort(byDate);
+}
+
 // Три громких имени для описания страницы: сначала те, у кого есть своя страница
 export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)
     .sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0)).slice(0, n).map((e) => e.name).join(', ');

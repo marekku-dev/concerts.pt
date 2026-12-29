@@ -22,6 +22,22 @@ export function row(e, l) {
 			${lineup}
 		</div>`;
 }
+
+// Даты того же артиста в Испании, по строке на город.
+// Дни с перерывами пишем все («May 13, 15, 17»): по ним планируют поездку.
+const exactDates = (dates, l) => {
+    const gaps = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 864e5);
+    if (dates.length < 3 || !gaps || parts(dates[0]).m !== parts(dates[dates.length - 1]).m) return formatDates(dates, l);
+    const days = dates.map((d) => parts(d).d).join(', ');
+    return formatDates([dates[0]], l).replace(/\d+/, days);
+};
+const calm = (name) => name.replace(/\p{L}+/gu, (w) => w[0] + w.slice(1).toLowerCase());
+export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => {
+    const place = esc([x.who, x.festival && calm(x.festival), placeName(x.city, l)].filter(Boolean).join(', '));
+    const price = priceText(x.price, l);
+    return `<div class="concert-row"><p><a href="${esc(x.link)}" target="_blank" rel="noopener">${place}</a>${price ? ` <span>${esc(price)}</span>` : ''}</p><p class="page-date">${exactDates(x.dates, l)}</p></div>`;
+}).join('\n\t\t'), 'page-spain') : '');
+
 // Концерты карточками по месяцам
 export function monthCards(list, l) {
     const groups = new Map();
