@@ -1,6 +1,6 @@
 // Концерты и фестивали: /muse-lisbon-2027/, /nos-alive-2027/
 // Страница есть, если артист или фестиваль записан в facts.json
-import { YEAR, today } from '../config.mjs';
+import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { pt } from '../events.mjs';
 import { card, festPricing, row, thereCard, timeline } from '../blocks.mjs';
@@ -62,7 +62,7 @@ export function artistPages(l) {
 		<dl>
 			${rows}
 		</dl>
-		${[evening, button, note, past ? '' : calendar(e, l)].filter(Boolean).join('\n\t\t')}
+		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}
 	</section>
 
 	${[lineup, beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,

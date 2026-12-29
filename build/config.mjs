@@ -7,6 +7,9 @@ export const DIST = path.join(ROOT, 'dist');
 export const SITE = 'https://concerts.pt';
 export const YEAR = '2027';
 
+// «Добавить в календарь» (build/calendar.mjs) готово, но скрыто, пока нет дизайна
+export const SHOW_CALENDAR = false;
+
 // Города, у которых есть своя страница, и пригороды, которые в неё входят
 export const AREAS = {
     lisbon: { cities: ['Lisbon', 'Cascais', 'Oeiras'], slug: { en: 'lisbon', pt: 'lisboa' }, name: { en: 'Lisbon', pt: 'Lisboa' } },
