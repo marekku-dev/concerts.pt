@@ -84,12 +84,14 @@ footer a {
 }
 
 .wrapper {
+	position: relative;
 	width: 360px;
-	margin: 20px auto;
+	margin: 0 auto 20px;
 	/* MONTH CARDS активны: wrapper прозрачный, белый фон «нарезан» на
 	   карточки; padding 0 по бокам — карточки во всю ширину 360px;
 	   gap 4px — серые промежутки между всеми карточками. */
-	padding: 10px 0;
+	/* Сверху 30px серого поля: на отдельных страницах в нём ссылки назад */
+	padding: 30px 0 10px;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
