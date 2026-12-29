@@ -72,6 +72,13 @@
 	text-decoration: none;
 }
 
+.page-note {
+	margin: 10px 6px 0;
+	color: #b3b3b3;
+	text-align: center;
+	text-wrap: balance;
+}
+
 .page-links p {
 	display: flex;
 	flex-wrap: wrap;

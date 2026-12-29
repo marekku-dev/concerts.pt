@@ -29,7 +29,7 @@ const MONTHS = {
 };
 const T = {
     en: {
-        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', age: 'Age', status: 'Tickets', checked: 'Checked on', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
+        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', age: 'Age', checked: 'Checked on', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
         know: 'Good to know', also: 'Also around then', byMonth: 'By month', lineup: 'Line-up', past: 'This one has already happened.', spain: 'Spain', other: 'Português',
         subTitle: 'Get the monthly heads-up',
         sub1: "Once at&nbsp;the start of&nbsp;each month, get an&nbsp;email with what's playing in&nbsp;Portugal&nbsp;– plus any new shows added since. No&nbsp;spam, just the&nbsp;lineup.",
@@ -37,7 +37,7 @@ const T = {
         subBtn: 'Subscribe', support: 'Support us on',
     },
     pt: {
-        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', age: 'Idade', status: 'Bilhetes', checked: 'Verificado a', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
+        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', age: 'Idade', checked: 'Verificado a', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
         know: 'Sabia que', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Receba o resumo do mês',
         sub1: 'No&nbsp;início de&nbsp;cada mês, um&nbsp;email em&nbsp;inglês com os&nbsp;concertos em&nbsp;Portugal e&nbsp;as&nbsp;novidades. Sem spam, só&nbsp;o&nbsp;cartaz.',
@@ -392,10 +392,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 		<p>${esc(e.fact[l])}</p>
 	</section>` : '';
             const noteDay = e.note && `${fmt([e.note.checked], l, true)}`;
-            const note = e.note && !past ? `<section class="month-group page-fact">
-		<h2 class="month-heading">${T[l].status}</h2>
-		<p>${esc(e.note[l])} ${T[l].checked} ${noteDay}.</p>
-	</section>` : '';
+            const note = e.note && !past ? `<p class="page-note">${esc(e.note[l])} ${T[l].checked} ${noteDay}.</p>` : '';
             const t0 = Date.parse(e.dates[0]);
             const near = pt.filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0)).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
             const also = `<section class="month-group">
@@ -421,9 +418,10 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 			${rows}
 		</dl>
 		${past || sold ? '' : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${T[l].tickets}</a>`}
+		${note}
 	</section>
 
-	${[note, lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
+	${[lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
                 events: [e], index: true,
             });
         }
