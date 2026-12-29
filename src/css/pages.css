@@ -178,47 +178,13 @@
 	text-underline-offset: 3px;
 }
 
-/* Прошлые приезды: шкала лет, чёрная точка — этот концерт */
-.visits {
-	position: relative;
-	height: 8px;
-	margin-top: 10px;
-}
-
-.visits::before {
-	content: "";
-	position: absolute;
-	top: 3px;
-	left: 0;
-	right: 0;
-	height: 2px;
-	background: #e5e5e5;
-}
-
-.visits i {
-	position: absolute;
-	top: 0;
-	left: calc(var(--at) * (100% - 8px));
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: #b3b3b3;
-}
-
-.visits i:last-child {
-	background: #000;
-}
-
-.visits-years {
-	display: flex;
-	justify-content: space-between;
-	margin-top: 6px;
+/* Прошлые приезды */
+.page-before h3 + p {
 	color: #b3b3b3;
 }
 
-.visits-years b {
-	color: #000;
-	font-weight: 400;
+.page-before .month-heading + p {
+	padding-top: 6px;
 }
 
 .page-before dl {
