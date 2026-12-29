@@ -1544,16 +1544,6 @@
     "city": "Barcelona",
     "concerts": [
       {
-        "artist": "Mötley Crüe",
-        "dates": [
-          "2027-07-03"
-        ],
-        "support": [],
-        "lastInPortugal": null,
-        "added": "2026-12-27",
-        "featured": true
-      },
-      {
         "artist": "Alice Cooper, Saxon, Tom Morello, Kreator",
         "dates": [
           "2027-07-01",
@@ -1569,6 +1559,16 @@
           "Overkill",
           "Doro"
         ],
+        "lastInPortugal": null,
+        "added": "2026-12-27",
+        "featured": true
+      },
+      {
+        "artist": "Mötley Crüe",
+        "dates": [
+          "2027-07-03"
+        ],
+        "support": [],
         "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true

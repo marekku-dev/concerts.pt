@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+/*
+ * Помощник регулярной проверки: выдаёт короткие списки, чтобы не читать
+ * файлы с данными целиком.
+ *
+ *   node tools/check.js due [дней]   концерты ближайших дней (по умолчанию 28)
+ *   node tools/check.js week         что уже есть и чего не хватает, для большой проверки
+ *   node tools/check.js show "Muse"  полная запись концерта или фестиваля
+ *   node tools/check.js validate     ошибки в данных; запускать перед каждым коммитом
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const DATA = fs.existsSync(path.join(ROOT, 'data')) ? path.join(ROOT, 'data') : ROOT;
+const json = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
+const today = new Date().toISOString().slice(0, 10);
+const plus = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+
+const venues = json('venues.json');
+const facts = json('facts.json');
+const lists = { PT: json('concerts.json'), ES: json('concerts-es.json') };
+const isFest = (x) => x.type === 'festival';
+const name = (x) => x.name || x.artist;
+const dates = (x) => (isFest(x) ? x.concerts.flatMap((c) => c.dates) : x.dates).slice().sort();
+const last = (x) => dates(x).pop();
+const place = (x) => [x.city || (venues[x.venue] || {}).city, (venues[x.venue] || {}).name].filter(Boolean).join(', ');
+const span = (x) => { const d = [...new Set(dates(x))]; return d.length > 2 ? `${d[0]}…${d[d.length - 1]}` : d.join(' и '); };
+const upcoming = (c) => lists[c].filter((x) => last(x) >= today);
+
+function due(days) {
+    const till = plus(days);
+    for (const c of ['PT', 'ES']) for (const x of upcoming(c).filter((e) => dates(e)[0] <= till)) {
+        console.log([c, span(x), name(x), place(x), x.price || x.pricing || 'цены нет', x.link].join(' | '));
+        if (x.ticketNote) console.log(`   ticketNote от ${x.ticketNote.checked}: ${x.ticketNote.en}`);
+    }
+}
+
+function week() {
+    for (const c of ['PT', 'ES']) {
+        console.log(`\n# ${c}: уже на сайте`);
+        for (const x of upcoming(c)) console.log(`${span(x)} ${name(x)} (${x.city || (venues[x.venue] || {}).city || '?'}) ${x.price || x.pricing || '—'}`);
+    }
+    console.log('\n# Афиши португальских фестивалей (сверить с официальными сайтами)');
+    for (const x of upcoming('PT').filter(isFest)) {
+        console.log(`${name(x)}: ${x.link}`);
+        for (const a of x.concerts) console.log(`   ${a.dates.join(', ')}: ${a.artist}${(a.support || []).length ? '; ' + a.support.join(', ') : ''}`);
+    }
+    const pt = upcoming('PT').filter((x) => !isFest(x));
+    const soon = pt.filter((x) => dates(x)[0] <= plus(92));
+    const say = (title, arr) => console.log(`\n# ${title}\n${arr.map((x) => `${dates(x)[0]} ${name(x)} | ${x.link}`).join('\n') || 'всё заполнено'}`);
+    say('Нет времени начала (ближайшие 3 месяца)', soon.filter((x) => !x.info || !x.info.start));
+    say('Есть время, но нет ожидаемого конца (setlist.fm)', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
+    say('Нет цены', pt.filter((x) => !x.price));
+    say('Нет факта, поэтому нет и страницы', pt.filter((x) => !facts.artists[x.artist]));
+}
+
+function show(q) {
+    for (const c of ['PT', 'ES']) for (const x of upcoming(c)) {
+        if (name(x).toLowerCase().includes(q.toLowerCase())) console.log(c, JSON.stringify(x, null, 2));
+    }
+}
+
+function validate() {
+    const errors = [];
+    const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+    const day = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
+    for (const c of ['PT', 'ES']) {
+        const seen = new Set();
+        let prev = '';
+        for (const x of lists[c]) {
+            const id = `${c} ${name(x)} ${dates(x)[0]}`;
+            const bad = (m) => errors.push(`${id}: ${m}`);
+            if (!name(x)) bad('нет имени');
+            if (!dates(x).length || !dates(x).every(day)) bad('неверная дата');
+            if (last(x) >= today && dates(x)[0] < prev) bad('нарушен порядок дат');
+            prev = dates(x)[0];
+            if (seen.has(`${name(x)}|${prev}`)) bad('дубль');
+            seen.add(`${name(x)}|${prev}`);
+            if (last(x) < today) continue; // архив не проверяем
+            if (!/^https?:\/\//.test(x.link || '')) bad('нет ссылки');
+            if (x.venue && !venues[x.venue]) bad(`нет площадки ${x.venue}`);
+            for (const v of x.venues || []) if (!venues[v]) bad(`нет площадки ${v}`);
+            if (!place(x)) bad('нет города');
+            const i = x.info || {};
+            for (const t of [i.doors, i.start, (i.expected || {}).set, (i.expected || {}).end]) if (t && !time.test(t)) bad(`неверное время ${t}`);
+            if (isFest(x)) {
+                const all = x.concerts.map((a) => a.dates[0]);
+                if (all.some((d, k) => k && d < all[k - 1])) bad('дни фестиваля не по порядку');
+                for (const a of x.concerts) {
+                    const acts = [...a.artist.split(', '), ...(a.support || [])];
+                    const twice = acts.filter((n, k) => acts.indexOf(n) !== k);
+                    if (twice.length) bad(`повтор в афише: ${twice.join(', ')}`);
+                }
+            }
+            if (x.ticketNote && (!x.ticketNote.en || !x.ticketNote.pt || !(x.ticketNote.title || {}).en || !(x.ticketNote.title || {}).pt)) bad('ticketNote неполный');
+        }
+    }
+    for (const [n, f] of Object.entries(facts.artists)) if (!f.en || !f.pt) errors.push(`facts ${n}: нужны en и pt`);
+    if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+    console.log(`Данные в порядке: PT ${lists.PT.length}, ES ${lists.ES.length}`);
+}
+
+const [cmd, arg] = process.argv.slice(2);
+if (cmd === 'due') due(Number(arg) || 28);
+else if (cmd === 'week') week();
+else if (cmd === 'show' && arg) show(arg);
+else if (cmd === 'validate') validate();
+else { console.error('Команды: due [дней] | week | show "имя" | validate'); process.exit(1); }

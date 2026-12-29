@@ -16,6 +16,19 @@
   to = "/.netlify/functions/subscribe"
   status = 200
 
+# Служебные файлы посетителям не показываем
+[[redirects]]
+  from = "/docs/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/"
+  status = 404
+  force = true
+
 # Месячный дайджест: 1-го числа каждого месяца в 08:00 UTC функция создаёт
 # черновик кампании в Brevo. Cron в формате UTC. "0 8 1 * *" = 1-е число, 08:00.
 [functions."monthly-digest"]
