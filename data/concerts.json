@@ -145,7 +145,7 @@
       "2027-04-05",
       "2027-04-06"
     ],
-    "price": "€28...140",
+    "price": "€38...140",
     "link": "https://www.ticketline.pt/evento/simple-minds-live-2027-107241",
     "festival": null,
     "city": "Porto & Lisbon",
@@ -156,7 +156,8 @@
       "campo-pequeno"
     ],
     "info": {
-      "age": 6
+      "age": 6,
+      "start": "20:30"
     }
   },
   {
@@ -170,7 +171,15 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "doors": "18:30",
+      "start": "20:00",
+      "age": 6,
+      "expected": {
+        "end": "22:50"
+      }
+    }
   },
   {
     "artist": "Benjamin Clementine",
@@ -203,7 +212,8 @@
         "Black Label Society",
         "Testament"
       ],
-      "age": 6
+      "age": 6,
+      "start": "19:00"
     }
   },
   {
@@ -311,7 +321,12 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "estadio-da-luz"
+    "venue": "estadio-da-luz",
+    "info": {
+      "support": [
+        "Wolf Alice"
+      ]
+    }
   },
   {
     "type": "festival",
@@ -428,7 +443,12 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "coliseu-lisboa"
+    "venue": "coliseu-lisboa",
+    "info": {
+      "doors": "20:00",
+      "start": "21:00",
+      "age": 6
+    }
   },
   {
     "artist": "Simply Red",
@@ -505,6 +525,28 @@
       "expected": {
         "end": "23:00"
       }
+    }
+  },
+  {
+    "artist": "James Blunt",
+    "dates": [
+      "2027-07-02"
+    ],
+    "price": "€35+",
+    "link": "https://echoboomer.pt/james-blunt-regressa-portugal-2027/",
+    "festival": null,
+    "city": "Lamego",
+    "lastInPortugal": null,
+    "added": "2026-12-29",
+    "venue": "cais-de-cambres",
+    "ticketNote": {
+      "checked": "2026-12-29",
+      "title": {
+        "en": "Douro & Porto Wine Festival",
+        "pt": "Douro & Porto Wine Festival"
+      },
+      "en": "Part of the Douro & Porto Wine Festival, July 2 & 3. Natalie Imbruglia is on the bill too.",
+      "pt": "Integrado no Douro & Porto Wine Festival, 2 e 3 de julho. Natalie Imbruglia também está no cartaz."
     }
   },
   {
@@ -768,7 +810,13 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "estadio-restelo"
+    "venue": "estadio-restelo",
+    "info": {
+      "support": [
+        "Anderson .Paak",
+        "Janelle Monáe"
+      ]
+    }
   },
   {
     "type": "festival",
@@ -837,7 +885,10 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "lav-lisboa-ao-vivo"
+    "venue": "lav-lisboa-ao-vivo",
+    "info": {
+      "start": "20:30"
+    }
   },
   {
     "artist": "The Teskey Brothers",
@@ -850,7 +901,10 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "start": "19:30"
+    }
   },
   {
     "artist": "Epica",
@@ -876,7 +930,15 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "start": "20:00",
+      "support": [
+        "Periphery",
+        "Vildhjarta"
+      ],
+      "age": 6
+    }
   },
   {
     "artist": "Mika",
@@ -889,20 +951,39 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "age": 6
+    }
   },
   {
     "artist": "Till Lindemann",
     "dates": [
       "2027-11-07"
     ],
-    "price": "€65+",
+    "price": "€65...70",
     "link": "https://www.ticketline.pt/evento/till-lindemann-world-tour-2027-109301",
     "festival": null,
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "start": "20:30",
+      "age": 18,
+      "expected": {
+        "end": "23:00"
+      }
+    },
+    "ticketNote": {
+      "checked": "2026-12-29",
+      "title": {
+        "en": "Date, Venue and Tickets",
+        "pt": "Data, Local e Bilhetes"
+      },
+      "en": "Over 18s only.",
+      "pt": "Só para maiores de 18 anos."
+    }
   },
   {
     "artist": "Dream Theater",
@@ -915,7 +996,10 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "start": "18:00"
+    }
   },
   {
     "artist": "Tindersticks",
@@ -945,7 +1029,11 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "start": "19:30",
+      "age": 6
+    }
   },
   {
     "artist": "Heilung",
@@ -958,6 +1046,11 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "support": [
+        "Lilith Max"
+      ]
+    }
   }
 ]
