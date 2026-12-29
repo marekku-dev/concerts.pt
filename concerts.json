@@ -1002,20 +1002,44 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "doors": "18:00",
+      "start": "19:30",
+      "support": [
+        "Marmozets"
+      ],
+      "age": 6
+    },
+    "ticketNote": {
+      "checked": "2026-12-29",
+      "title": {
+        "en": "Regular Tickets Sold Out, Packages Left",
+        "pt": "Bilhetes Esgotados, Restam Pacotes"
+      },
+      "en": "Regular tickets are sold out. Two packages were still on sale, from €235.",
+      "pt": "Os bilhetes normais estão esgotados. Ainda havia dois pacotes à venda, desde €235."
+    }
   },
   {
     "artist": "Bullet For My Valentine, Pendulum",
     "dates": [
       "2027-01-21"
     ],
-    "price": "",
+    "price": "€40...55",
     "link": "https://www.ticketline.pt/evento/bullet-for-my-valentine-pendulum-108190",
     "festival": null,
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "campo-pequeno"
+    "venue": "campo-pequeno",
+    "info": {
+      "doors": "19:00",
+      "start": "20:00",
+      "support": [
+        "Dark Divine"
+      ]
+    }
   },
   {
     "artist": "Royal Blood",
@@ -1028,7 +1052,15 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "coliseu-lisboa"
+    "venue": "coliseu-lisboa",
+    "info": {
+      "doors": "19:30",
+      "start": "20:30",
+      "support": [
+        "Last Train"
+      ],
+      "age": 6
+    }
   },
   {
     "artist": "Mastodon",
@@ -1041,7 +1073,16 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "meo-arena"
+    "venue": "meo-arena",
+    "info": {
+      "doors": "19:00",
+      "start": "20:00",
+      "support": [
+        "Monolord"
+      ],
+      "age": 6,
+      "hall": "Sala Tejo"
+    }
   },
   {
     "artist": "Damien Rice",
@@ -1054,7 +1095,12 @@
     "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venue": "coliseu-lisboa"
+    "venue": "coliseu-lisboa",
+    "info": {
+      "doors": "19:00",
+      "start": "19:30",
+      "age": 6
+    }
   },
   {
     "artist": "Benjamin Clementine",
@@ -1081,7 +1127,11 @@
     "festival": null,
     "city": "Porto & Lisbon",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venues": [
+      "super-bock-arena",
+      "campo-pequeno"
+    ]
   },
   {
     "artist": "Thirty Seconds to Mars",
@@ -1426,7 +1476,12 @@
       }
     ],
     "added": "2026-12-27",
-    "venue": "passeio-maritimo-alges"
+    "venue": "passeio-maritimo-alges",
+    "info": {
+      "doors": "15:00",
+      "start": "17:00",
+      "age": 6
+    }
   },
   {
     "type": "festival",
@@ -1727,7 +1782,11 @@
     "festival": null,
     "city": "Lisbon & Porto",
     "lastInPortugal": null,
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "venues": [
+      "coliseu-lisboa",
+      "coliseu-porto"
+    ]
   },
   {
     "artist": "Within Temptation",

@@ -7,6 +7,7 @@
  *   /lisbon/march-2027/         город + месяц, если событий два и больше
  *   /bruno-mars-lisbon-2027/    артист, если о нём есть запись в facts.json
  *   /nos-alive-2027/            фестиваль, если он есть в facts.json
+ *   /meo-arena/                 площадка, если у неё в venues.json есть поле page
  *   /spain/                     Испания
  *   /pt/...                     всё то же по-португальски + главная /pt/
  */
@@ -28,7 +29,7 @@ const MONTHS = {
 };
 const T = {
     en: {
-        home: 'Concerts in Portugal', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
+        home: 'Concerts in Portugal', doors: 'Doors', start: 'Starts', opener: 'Support act', age: 'Age', status: 'Tickets', checked: 'Checked on', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price', last: 'Last time here',
         know: 'Good to know', also: 'Also around then', byMonth: 'By month', lineup: 'Line-up', past: 'This one has already happened.', spain: 'Spain', other: 'Português',
         subTitle: 'Get the monthly heads-up',
         sub1: "Once at&nbsp;the start of&nbsp;each month, get an&nbsp;email with what's playing in&nbsp;Portugal&nbsp;– plus any new shows added since. No&nbsp;spam, just the&nbsp;lineup.",
@@ -36,7 +37,7 @@ const T = {
         subBtn: 'Subscribe', support: 'Support us on',
     },
     pt: {
-        home: 'Concertos em Portugal', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
+        home: 'Concertos em Portugal', doors: 'Portas', start: 'Início', opener: 'Primeira parte', age: 'Idade', status: 'Bilhetes', checked: 'Verificado a', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço', last: 'Última vez cá',
         know: 'Sabia que', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Receba o resumo do mês',
         sub1: 'No&nbsp;início de&nbsp;cada mês, um&nbsp;email em&nbsp;inglês com os&nbsp;concertos em&nbsp;Portugal e&nbsp;as&nbsp;novidades. Sem spam, só&nbsp;o&nbsp;cartaz.',
@@ -51,6 +52,17 @@ const cityName = (c, l) => (l === 'pt' && CITY_PT[c]) || c;
 const placeName = (c, l) => c.split(/( & |, )/).map((p) => (p === ' & ' ? (l === 'pt' ? ' e ' : p) : cityName(p, l))).join('');
 const priceText = (p, l) => (p === 'Sold out' ? T[l].soldOut : p || '');
 const D = (iso) => { const [y, m, d] = iso.split('-').map(Number); return { y, m: m - 1, d }; };
+// Местное время Португалии со сдвигом, для разметки: 2027-01-10T19:30+00:00
+const stamp = (iso, time) => {
+    const off = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Lisbon', timeZoneName: 'longOffset' })
+        .formatToParts(new Date(`${iso}T12:00:00Z`)).find((p) => p.type === 'timeZoneName').value.replace('GMT', '');
+    return `${iso}T${time}${off || '+00:00'}`;
+};
+const clock = (time, l) => {
+    if (l === 'pt') return time.replace(':', 'h');
+    const [h, m] = time.split(':').map(Number);
+    return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`;
+};
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 // Даты: короткие для списков («Mar 6» / «6 mar»), длинные для текста.
@@ -90,7 +102,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
                 fest, dates, country, link: x.link, concerts: x.concerts,
                 key: fest ? x.name : x.artist,
                 name: f ? f.title : fest ? x.name : x.artist,
-                city: x.city || v.city || '', venue: v.name || '', map: x.mapLink || v.mapLink || '',
+                city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
                 price: fest ? (nums ? `€${Math.min(...nums.map((n) => +n.replace(/\D/g, '')))}+` : '') : x.price || '',
                 pricing: x.pricing || '',
             };
@@ -98,7 +110,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
             e.cities = e.city.split(/ & |, /);
             // «Porto & Lisbon» с двумя датами: по одной дате на город
             e.stops = e.cities.length > 1 && e.cities.length === dates.length
-                ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]] })) : [{ city: e.city, dates }];
+                ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]] })) : [{ city: e.city, dates, guide: v }];
             if (country === 'PT') {
                 if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
                 else if (!fest && facts.artists[x.artist]) {
@@ -123,7 +135,8 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
     function ld(e, l) {
         return e.stops.map((s) => {
             const min = (e.price.match(/\d+/) || [])[0];
-            const place = [e.venue, cityName(s.city, l)].filter(Boolean).join(', ');
+            const hall = e.venue || (s.guide && s.guide.name) || '';
+            const place = [hall, cityName(s.city, l)].filter(Boolean).join(', ');
             const when = full(s.dates, l);
             const lineup = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
             const description = (e.fest
@@ -134,10 +147,11 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
                 description, image: [`${SITE}/opengraph.png`], ...(e.slug ? { url: SITE + url(l, e.slug[l]) } : {}),
                 startDate: s.dates[0], endDate: s.dates[s.dates.length - 1],
                 eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-                location: { '@type': 'Place', name: e.venue || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
+                location: { '@type': 'Place', name: hall || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
                 performer: (e.fest ? e.concerts.flatMap((c) => c.artist.replace(/^.*?: /, '').split(', ')) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
                 offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
             };
+            if (e.info.start && s.dates.length === 1) { node.startDate = stamp(s.dates[0], e.info.start); if (e.info.doors) node.doorTime = stamp(s.dates[0], e.info.doors); }
             if (min) Object.assign(node.offers, { price: min, priceCurrency: 'EUR' });
             return node;
         });
@@ -147,7 +161,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 
     // --- очистка прошлой сборки ----------------------------------------------
     for (const d of fs.readdirSync(ROOT, { withFileTypes: true })) {
-        if (d.isDirectory() && (/-20\d\d$/.test(d.name) || ['lisbon', 'porto', 'spain', 'pt'].includes(d.name))) {
+        if (d.isDirectory() && (/-20\d\d$/.test(d.name) || ['lisbon', 'porto', 'spain', 'pt', ...Object.values(venues).map((v) => v.page)].includes(d.name))) {
             fs.rmSync(path.join(ROOT, d.name), { recursive: true });
         }
     }
@@ -265,8 +279,36 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
     const top = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)
         .sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0)).slice(0, n).map((e) => e.name).join(', ');
 
+    // Площадки со своей страницей
+    const halls = Object.values(venues).filter((v) => v.page);
+    const venueNav = (l, cities) => {
+        const list = halls.filter((v) => cities.includes(v.city));
+        return list.length ? `<section class="month-group page-links">
+		<h2 class="month-heading">${T[l].venues}</h2>
+		<p>${list.map((v) => `<a href="${url(l, v.page)}">${esc(v.name)}</a>`).join(' ')}</p>
+	</section>` : '';
+    };
+    const thereCard = (v, l, link) => (v && v.getThere ? `<section class="month-group page-fact">
+		<h2 class="month-heading">${T[l].there}</h2>
+		<p>${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>${link && v.page ? `
+		<p class="page-more"><a href="${url(l, v.page)}">${T[l].allAt} ${esc(v.name)}</a></p>` : ''}
+	</section>` : '');
+
     for (const l of ['en', 'pt']) {
         const en = l === 'en';
+
+        for (const v of halls) {
+            const area = Object.values(AREAS).find((a) => a.cities.includes(v.city));
+            const list = pt.flatMap((e) => e.stops.filter((s) => s.guide === v).map((s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] })))
+                .filter((e) => e.last >= today).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+            page(l, { en: v.page, pt: v.page }, {
+                title: en ? `${v.name} Concerts ${YEAR}: Dates, Prices and Tickets` : `Concertos ${v.name} ${YEAR}: Datas, Preços e Bilhetes`,
+                desc: en ? `Major international concerts at ${v.name}, ${cityName(v.city, l)}, in ${YEAR}: ${top(list)}. Dates, prices, tickets and how to get there.`
+                    : `Grandes concertos internacionais em ${YEAR}: ${v.name}, ${cityName(v.city, l)}. ${top(list)}. Datas, preços, bilhetes e como chegar.`,
+                h1: v.name, crumbs: [{ name: area.name[l], href: url(l, area.slug[l]) }], intro: v.about[l],
+                body: [monthCards(list, l), thereCard(v, l)].filter(Boolean).join('\n\n\t'), events: list, index: list.length > 0,
+            });
+        }
 
         // Города и месяцы
         for (const area of Object.values(AREAS)) {
@@ -289,7 +331,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
                 h1: en ? `Concerts in ${name}` : `Concertos ${name === 'Porto' ? 'no' : 'em'} ${name}`,
                 intro: en ? `A hand-picked list of major international artists playing in and around ${name} this year.`
                     : `Uma lista escolhida à mão dos grandes artistas internacionais que tocam ${name === 'Porto' ? 'no Porto' : 'em Lisboa'} e arredores este ano.`,
-                body: monthCards(upcoming, l) + '\n\n\t' + monthNav, events: upcoming,
+                body: [monthCards(upcoming, l), monthNav, venueNav(l, area.cities)].filter(Boolean).join('\n\n\t'), events: upcoming,
             });
 
             for (const [m, g] of months) {
@@ -332,8 +374,12 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
             const line = (k, v) => `<div class="fact-row"><dt>${k}</dt><dd>${v}</dd></div>`;
             const whereHtml = (city) => { const t = esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')); return e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${t}</a>` : t; };
             const rows = [
-                ...(multi ? e.stops.map((s) => line(esc(cityName(s.city, l)), esc(full(s.dates, l))))
+                ...(multi ? e.stops.map((s) => line(esc(cityName(s.city, l)), esc(full(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
                     : [line(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), line(T[l].place, whereHtml(e.city))]),
+                e.info.doors ? line(T[l].doors, clock(e.info.doors, l)) : '',
+                e.info.start ? line(T[l].start, clock(e.info.start, l)) : '',
+                e.info.support ? line(T[l].opener, e.info.support.map(esc).join(', ')) : '',
+                e.info.age ? line(T[l].age, `${e.info.age}+`) : '',
                 price ? line(T[l].price, e.fest ? esc(festPricing(e.pricing, l)).replace(/, /g, '<br>') : esc(price)) : '',
                 e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? line(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
             ].filter(Boolean).join('\n\t\t\t');
@@ -344,6 +390,11 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
             const fact = e.fact ? `<section class="month-group page-fact">
 		<h2 class="month-heading">${T[l].know}</h2>
 		<p>${esc(e.fact[l])}</p>
+	</section>` : '';
+            const noteDay = e.note && `${fmt([e.note.checked], l, true)}`;
+            const note = e.note && !past ? `<section class="month-group page-fact">
+		<h2 class="month-heading">${T[l].status}</h2>
+		<p>${esc(e.note[l])} ${T[l].checked} ${noteDay}.</p>
 	</section>` : '';
             const t0 = Date.parse(e.dates[0]);
             const near = pt.filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0)).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
@@ -357,7 +408,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
             const status = past ? ' ' + T[l].past : sold ? (en ? ' Tickets are sold out.' : ' Os bilhetes estão esgotados.') : '';
             page(l, e.slug, {
                 title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
-                    : (en ? `${e.name} in ${where} ${YEAR}: Date, Venue and Tickets` : `${e.name} ${multi ? 'em' : inn} ${where} ${YEAR}: Data, Local e Bilhetes`),
+                    : (en ? `${e.name} in ${where} ${YEAR}: ` : `${e.name} ${multi ? 'em' : inn} ${where} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
                 desc: e.fest ? (en ? `${e.name}, ${when}, ${place}. Line-up so far: ${artists}. Prices and tickets.` : `${e.name}, ${when}, ${place}. Cartaz até agora: ${artists}. Preços e bilhetes.`)
                     : (en ? `${e.name} live in ${place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
                         : `${e.name} ${multi ? 'em' : inn} ${place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
@@ -372,7 +423,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
 		${past || sold ? '' : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${T[l].tickets}</a>`}
 	</section>
 
-	${[lineup, fact, also].filter(Boolean).join('\n\n\t')}`,
+	${[note, lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
                 events: [e], index: true,
             });
         }

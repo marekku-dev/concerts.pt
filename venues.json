@@ -2,7 +2,20 @@
   "meo-arena": {
     "name": "MEO Arena",
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/vvR1N8ZzNcv9KBbu7"
+    "mapLink": "https://maps.app.goo.gl/vvR1N8ZzNcv9KBbu7",
+    "page": "meo-arena",
+    "about": {
+      "en": "Portugal's biggest arena, for up to 20,000 people, by the river in Parque das Nações. Smaller shows play its second hall, Sala Tejo.",
+      "pt": "A maior arena de Portugal, para até 20 mil pessoas, junto ao rio no Parque das Nações. Os concertos mais pequenos são na Sala Tejo."
+    },
+    "getThere": {
+      "en": "Metro to Oriente on the red line, then about 400 metres on foot. Trains stop at the same station.",
+      "pt": "Metro até Oriente, na linha vermelha, e depois cerca de 400 metros a pé. Os comboios param na mesma estação."
+    },
+    "getHome": {
+      "en": "The metro normally runs until 1 am. After that there are night buses 208 and 210.",
+      "pt": "O metro funciona normalmente até à 1h00. Depois há os autocarros noturnos 208 e 210."
+    }
   },
   "estadio-da-luz": {
     "name": "Estádio da Luz",
@@ -12,7 +25,15 @@
   "passeio-maritimo-alges": {
     "name": "Passeio Marítimo de Algés",
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/CnevE1f5gujNVZGDA"
+    "mapLink": "https://maps.app.goo.gl/CnevE1f5gujNVZGDA",
+    "getThere": {
+      "en": "Train from Cais do Sodré to Algés on the Cascais line, then about 10 minutes on foot.",
+      "pt": "Comboio do Cais do Sodré até Algés, na linha de Cascais, e depois cerca de 10 minutos a pé."
+    },
+    "getHome": {
+      "en": "In past years extra trains ran from Algés until about 4:30 am. The 2027 timetable isn't out yet.",
+      "pt": "Em anos anteriores houve comboios extra a partir de Algés até cerca das 4h30. O horário de 2027 ainda não saiu."
+    }
   },
   "hipodromo-cascais": {
     "name": "Hipódromo Manuel Possolo",
@@ -42,7 +63,20 @@
   "campo-pequeno": {
     "name": "Sagres Campo Pequeno",
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/HWdtB82jZUyvj7B38"
+    "mapLink": "https://maps.app.goo.gl/HWdtB82jZUyvj7B38",
+    "page": "campo-pequeno",
+    "about": {
+      "en": "A round brick bullring from 1892 in the middle of Lisbon, now with a roof and a busy concert calendar.",
+      "pt": "Uma praça de touros redonda, em tijolo, de 1892, no centro de Lisboa, hoje com cobertura e muitos concertos."
+    },
+    "getThere": {
+      "en": "Metro to Campo Pequeno on the yellow line. The station is right outside.",
+      "pt": "Metro até Campo Pequeno, na linha amarela. A estação fica mesmo à porta."
+    },
+    "getHome": {
+      "en": "The metro normally runs until 1 am.",
+      "pt": "O metro funciona normalmente até à 1h00."
+    }
   },
   "lav-lisboa-ao-vivo": {
     "name": "LAV — Lisboa ao Vivo",
@@ -67,7 +101,20 @@
   "coliseu-lisboa": {
     "name": "Coliseu dos Recreios",
     "city": "Lisbon",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+dos+Recreios+Lisboa"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+dos+Recreios+Lisboa",
+    "page": "coliseu-dos-recreios",
+    "about": {
+      "en": "Also called Coliseu de Lisboa: a round hall from 1890, a few steps from Rossio.",
+      "pt": "Também conhecido como Coliseu de Lisboa: uma sala redonda de 1890, a dois passos do Rossio."
+    },
+    "getThere": {
+      "en": "Metro to Restauradores on the blue line or Rossio on the green line, then a few minutes on foot.",
+      "pt": "Metro até Restauradores, na linha azul, ou Rossio, na linha verde, e depois uns minutos a pé."
+    },
+    "getHome": {
+      "en": "The metro normally runs until 1 am.",
+      "pt": "O metro funciona normalmente até à 1h00."
+    }
   },
   "estadio-alvalade": {
     "name": "Estádio José Alvalade",
@@ -97,7 +144,16 @@
   "super-bock-arena": {
     "name": "Super Bock Arena",
     "city": "Porto",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Super+Bock+Arena+Pavilh%C3%A3o+Rosa+Mota+Porto"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Super+Bock+Arena+Pavilh%C3%A3o+Rosa+Mota+Porto",
+    "page": "super-bock-arena",
+    "about": {
+      "en": "Porto's domed arena in the Palácio de Cristal gardens, also known as Pavilhão Rosa Mota. Up to 8,000 people.",
+      "pt": "A arena com cúpula do Porto, nos jardins do Palácio de Cristal, também conhecida como Pavilhão Rosa Mota. Até 8 mil pessoas."
+    },
+    "getThere": {
+      "en": "Metro to Casa da Música or Carolina Michaëlis, then walk. Several STCP buses stop closer, including 200, 201, 207, 208 and 501. The underground car park has 453 spaces.",
+      "pt": "Metro até Casa da Música ou Carolina Michaëlis e depois a pé. Vários autocarros da STCP param mais perto, como o 200, 201, 207, 208 e 501. O parque subterrâneo tem 453 lugares."
+    }
   },
   "coliseu-porto": {
     "name": "Coliseu Porto Ageas",

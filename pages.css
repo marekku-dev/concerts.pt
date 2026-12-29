@@ -80,6 +80,16 @@
 	padding: 8px 6px;
 }
 
+.page-more {
+	text-align: center;
+}
+
+.page-more a {
+	color: #b3b3b3;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
 .page-links a,
 .crumbs a {
 	text-underline-offset: 3px;
@@ -87,6 +97,10 @@
 
 @media (hover: hover) {
 	.crumbs a:hover {
+		color: #000;
+	}
+
+	.page-more a:hover {
 		color: #000;
 	}
 
