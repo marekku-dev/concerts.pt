@@ -168,7 +168,7 @@ module.exports = function buildPages({ ldOnly = false } = {}) {
                 startDate: s.dates[0], endDate: s.dates[s.dates.length - 1],
                 eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
                 location: { '@type': 'Place', name: hall || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
-                performer: (e.fest ? e.concerts.flatMap((c) => c.artist.replace(/^.*?: /, '').split(', ')) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
+                performer: (e.fest ? e.concerts.flatMap((c) => [...c.artist.replace(/^.*?: /, '').split(', '), ...(c.support || [])]) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
                 offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
             };
             if (e.info.start && s.dates.length === 1) { node.startDate = stamp(s.dates[0], e.info.start); if (e.info.doors) node.doorTime = stamp(s.dates[0], e.info.doors); }
