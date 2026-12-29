@@ -27,7 +27,6 @@ copy('src/static', '.');
 // Стили склеиваем в один файл, порядок важен
 write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
 copy('src/js', 'js');
-copy('src/shared', 'shared');
 
 for (const l of ['en', 'pt']) {
     homePage(l);
