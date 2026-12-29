@@ -47,7 +47,6 @@ export function artistPages(l) {
         const artists = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
         const venueEn = e.venue ? ` at ${e.venue}` : '';
         const venuePt = e.venue ? ` (${e.venue})` : '';
-        const status = past ? ' ' + T[l].past : sold ? (en ? ' Tickets are sold out.' : ' Os bilhetes estão esgotados.') : '';
         page(l, e.slug, {
             title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
                 : (en ? `${e.name} in ${where} ${YEAR}: ` : `${e.name} ${multi ? 'em' : inn} ${where} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
@@ -56,8 +55,8 @@ export function artistPages(l) {
                     : `${e.name} ${multi ? 'em' : inn} ${place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
-            intro: (e.fest ? (en ? `${e.name} runs ${when} in ${place}.` : `${e.name}: ${when}, ${place}.`)
-                : (en ? `${e.name} live in ${place}: ${when}${venueEn}.` : `${e.name} ${multi ? 'em' : inn} ${place}: ${when}${venuePt}.`)) + status,
+            // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
+            intro: past ? T[l].past : '',
             body: `<section class="month-group page-facts">
 		<dl>
 			${rows}

@@ -62,8 +62,8 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, even
 		<div class="title">
 			<h1>${esc(h1)}</h1>
 			<p>${YEAR}</p>
-		</div>
-		<p class="intro">${esc(intro)}</p>
+		</div>${intro ? `
+		<p class="intro">${esc(intro)}</p>` : ''}
 	</div>
 
 	${body}
