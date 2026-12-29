@@ -1,0 +1,70 @@
+// Концерты и фестивали: /muse-lisbon-2027/, /nos-alive-2027/
+// Страница есть, если артист или фестиваль записан в facts.json
+import { YEAR, today } from '../config.mjs';
+import { T } from '../strings.mjs';
+import { pt } from '../events.mjs';
+import { card, festPricing, row, thereCard, timeline } from '../blocks.mjs';
+import { page } from '../layout.mjs';
+import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
+import { areaOf, esc, fullDates, url } from '../util.mjs';
+
+export function artistPages(l) {
+    const en = l === 'en';
+    for (const e of pt.filter((x) => x.slug)) {
+        const past = e.last < today;
+        const place = placeName(e.city, l);
+        const multi = e.stops.length > 1;
+        const area = areaOf(e.city);
+        const inn = e.city === 'Porto' ? 'no' : e.city === 'Figueira da Foz' ? 'na' : 'em';
+        const where = multi ? (en ? 'Portugal' : 'Portugal') : place;
+        const when = fullDates(e.dates, l);
+        const price = priceText(e.price, l);
+        const sold = e.price === 'Sold out';
+        const cell = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
+        const whereHtml = (city) => { const t = esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')); return e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${t}</a>` : t; };
+        const rows = [
+            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${esc(s.guide.name)}` : '')))
+                : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
+            e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
+        ].filter(Boolean).join('\n\t\t\t');
+        const evening = timeline(e, l);
+        const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
+        const button = past ? '' : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
+        const lineup = e.fest ? card(T[l].lineup, e.concerts.map((c) => `<div class="page-row"><div class="concert-row"><h3>${esc(c.artist)}</h3><p class="page-date">${formatDates(c.dates, l)}</p></div>${(c.support || []).length ? `<p class="support">${c.support.map(esc).join(', ')}</p>` : ''}</div>`).join('\n\t\t')) : '';
+        const fact = e.fact ? card(T[l].know, `<p>${esc(e.fact[l])}</p>`, 'page-fact') : '';
+        // Дату проверки (note.checked) и возраст (info.age) пока не выводим:
+        // данные остаются в concerts.json, место на странице ещё не выбрано.
+        const small = past ? [] : [
+            e.fest && e.pricing ? `${esc(festPricing(e.pricing, l))}.` : '',
+            e.note ? esc(e.note[l]) : '',
+        ].filter(Boolean);
+        const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
+        const t0 = Date.parse(e.dates[0]);
+        const near = pt.filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0)).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+        const also = card(T[l].also, near.map((x) => row(x, l)).join('\n\t\t'));
+        const artists = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
+        const venueEn = e.venue ? ` at ${e.venue}` : '';
+        const venuePt = e.venue ? ` (${e.venue})` : '';
+        const status = past ? ' ' + T[l].past : sold ? (en ? ' Tickets are sold out.' : ' Os bilhetes estão esgotados.') : '';
+        page(l, e.slug, {
+            title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
+                : (en ? `${e.name} in ${where} ${YEAR}: ` : `${e.name} ${multi ? 'em' : inn} ${where} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
+            desc: e.fest ? (en ? `${e.name}, ${when}, ${place}. Line-up so far: ${artists}. Prices and tickets.` : `${e.name}, ${when}, ${place}. Cartaz até agora: ${artists}. Preços e bilhetes.`)
+                : (en ? `${e.name} live in ${place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
+                    : `${e.name} ${multi ? 'em' : inn} ${place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
+            h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
+            crumbs: area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
+            intro: (e.fest ? (en ? `${e.name} runs ${when} in ${place}.` : `${e.name}: ${when}, ${place}.`)
+                : (en ? `${e.name} live in ${place}: ${when}${venueEn}.` : `${e.name} ${multi ? 'em' : inn} ${place}: ${when}${venuePt}.`)) + status,
+            body: `<section class="month-group page-facts">
+		<dl>
+			${rows}
+		</dl>
+		${[evening, button, note].filter(Boolean).join('\n\t\t')}
+	</section>
+
+	${[lineup, thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t')}`,
+            events: [e], index: true,
+        });
+    }
+}

@@ -1,0 +1,84 @@
+// Данные → события, из которых собираются все страницы, и их разметка для Google
+import { SITE, YEAR, readJSON, today } from './config.mjs';
+import { cityName, festivalPrice } from '../src/shared/format.js';
+import { fullDates, slugify, url } from './util.mjs';
+
+export const venues = readJSON('venues.json');
+const facts = readJSON('facts.json');
+
+function normalize(data, country) {
+    return data.map((x) => {
+        const fest = x.type === 'festival';
+        const v = (x.venue && venues[x.venue]) || {};
+        const dates = (fest ? [...new Set(x.concerts.flatMap((c) => c.dates))] : x.dates).slice().sort();
+        const f = fest && country === 'PT' ? facts.festivals[x.name] : null;
+        const e = {
+            fest, dates, country, link: x.link, concerts: x.concerts,
+            key: fest ? x.name : x.artist,
+            name: f ? f.title : fest ? x.name : x.artist,
+            city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
+            price: fest ? festivalPrice(x.pricing) : x.price || '',
+            pricing: x.pricing || '',
+        };
+        e.last = dates[dates.length - 1];
+        e.cities = e.city.split(/ & |, /);
+        // «Porto & Lisbon» с двумя датами: по одной дате на город
+        e.stops = e.cities.length > 1 && e.cities.length === dates.length
+            ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]] })) : [{ city: e.city, dates, guide: v }];
+        if (country === 'PT') {
+            if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
+            else if (!fest && facts.artists[x.artist]) {
+                e.fact = facts.artists[x.artist];
+                const where = (l) => (e.cities.length > 1 ? 'portugal' : slugify(cityName(e.city, l)));
+                e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
+            }
+        }
+        return e;
+    }).filter((e) => e.dates[0].startsWith(YEAR));
+}
+
+export const pt = normalize(readJSON('concerts.json'), 'PT');
+export const es = normalize(readJSON('concerts-es.json'), 'ES');
+
+// Одна остановка тура как отдельное событие: со своим городом и датой
+const atStop = (e, s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] });
+const byDate = (a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0);
+export const inArea = (area) => pt.flatMap((e) => e.stops.filter((s) => area.cities.includes(s.city)).map((s) => atStop(e, s))).sort(byDate);
+export const atVenue = (venue) => pt.flatMap((e) => e.stops.filter((s) => s.guide === venue).map((s) => atStop(e, s))).sort(byDate);
+
+// Три громких имени для описания страницы: сначала те, у кого есть своя страница
+export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)
+    .sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0)).slice(0, n).map((e) => e.name).join(', ');
+
+// Местное время Португалии со сдвигом, для разметки: 2027-01-10T19:30+00:00
+const stamp = (iso, time) => {
+    const off = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Lisbon', timeZoneName: 'longOffset' })
+        .formatToParts(new Date(`${iso}T12:00:00Z`)).find((p) => p.type === 'timeZoneName').value.replace('GMT', '');
+    return `${iso}T${time}${off || '+00:00'}`;
+};
+
+// Разметка schema.org
+export function jsonLd(e, l) {
+    return e.stops.map((s) => {
+        const min = (e.price.match(/\d+/) || [])[0];
+        const hall = e.venue || (s.guide && s.guide.name) || '';
+        const place = [hall, cityName(s.city, l)].filter(Boolean).join(', ');
+        const when = fullDates(s.dates, l);
+        const lineup = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
+        const description = (e.fest
+            ? (l === 'pt' ? `${e.name}, ${when}, ${place}. Cartaz: ${lineup}.` : `${e.name}, ${when}, ${place}. Line-up: ${lineup}.`)
+            : (l === 'pt' ? `${e.name} ao vivo: ${place}, ${when}.` : `${e.name} live at ${place}, ${when}.`)) + (e.fact ? ` ${e.fact[l]}` : '');
+        const node = {
+            '@type': e.fest ? 'Festival' : 'MusicEvent', name: e.name,
+            description, image: [`${SITE}/opengraph.png`], ...(e.slug ? { url: SITE + url(l, e.slug[l]) } : {}),
+            startDate: s.dates[0], endDate: s.dates[s.dates.length - 1],
+            eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: { '@type': 'Place', name: hall || cityName(s.city, l), address: { '@type': 'PostalAddress', addressLocality: cityName(s.city, l), addressCountry: e.country } },
+            performer: (e.fest ? e.concerts.flatMap((c) => [...c.artist.replace(/^.*?: /, '').split(', '), ...(c.support || [])]) : e.name.split(', ')).map((n) => ({ '@type': 'MusicGroup', name: n })),
+            offers: { '@type': 'Offer', url: e.link, availability: `https://schema.org/${e.price === 'Sold out' ? 'SoldOut' : 'InStock'}` },
+        };
+        if (e.info.start && s.dates.length === 1) { node.startDate = stamp(s.dates[0], e.info.start); if (e.info.doors) node.doorTime = stamp(s.dates[0], e.info.doors); }
+        if (min) Object.assign(node.offers, { price: min, priceCurrency: 'EUR' });
+        return node;
+    });
+}

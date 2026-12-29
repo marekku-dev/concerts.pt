@@ -1,0 +1,18 @@
+// Испания: /spain/, /pt/espanha/
+import { YEAR, today } from '../config.mjs';
+import { es } from '../events.mjs';
+import { monthCards } from '../blocks.mjs';
+import { page } from '../layout.mjs';
+
+export function spainPage(l) {
+    const en = l === 'en';
+    const esUp = es.filter((e) => e.last >= today);
+    page(l, { en: 'spain', pt: 'espanha' }, {
+        title: en ? `Concerts in Spain ${YEAR}: Madrid, Barcelona and Beyond` : `Concertos em Espanha ${YEAR}: Madrid, Barcelona e Mais`,
+        desc: en ? `Major international artists and festivals in Spain in ${YEAR}: Madrid, Barcelona, Valencia, Sevilla, Bilbao. Dates and ticket links in one place.`
+            : `Grandes artistas internacionais e festivais em Espanha em ${YEAR}: Madrid, Barcelona, Valência, Sevilha, Bilbau. Datas e bilhetes num só sítio.`,
+        h1: en ? 'Concerts in Spain' : 'Concertos em Espanha',
+        intro: en ? 'A hand-picked list of major international artists and festivals in Spain this year.' : 'Uma lista escolhida à mão dos grandes artistas internacionais e festivais em Espanha este ano.',
+        body: monthCards(esUp, l), events: esUp,
+    });
+}

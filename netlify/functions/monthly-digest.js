@@ -1,7 +1,7 @@
 /*
  * Netlify Scheduled Function — runs on the 1st of each month (see netlify.toml).
  *
- * It builds the monthly digest from concerts.json and creates a DRAFT email
+ * It builds the monthly digest from data/concerts.json and creates a DRAFT email
  * campaign in Brevo (list #2 by default). It does NOT send anything — you
  * review the draft in Brevo and hit Send yourself.
  *
@@ -15,7 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { buildDigest } = require('../../digest-core');
+const { buildDigest } = require('../../newsletter/digest-core');
 
 exports.handler = async () => {
   const API_KEY = (process.env.BREVO_API_KEY || '').trim();
@@ -35,13 +35,13 @@ exports.handler = async () => {
     `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
   // Load concerts.json. With Netlify `included_files` the file is bundled
-  // relative to the project root (process.cwd()), but locally it lives next to
-  // digest-core.js. Try a few sensible locations so it works in both worlds.
+  // relative to the project root (process.cwd()), but locally it lives in
+  // the data folder. Try a few sensible locations so it works in both worlds.
   let data;
   const candidates = [
-    path.join(process.cwd(), 'concerts.json'),
-    path.join(__dirname, 'concerts.json'),
-    path.join(__dirname, '..', '..', 'concerts.json'),
+    path.join(process.cwd(), 'data', 'concerts.json'),
+    path.join(__dirname, 'data', 'concerts.json'),
+    path.join(__dirname, '..', '..', 'data', 'concerts.json'),
   ];
   const found = candidates.find(p => fs.existsSync(p));
   if (!found) {

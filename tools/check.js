@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const DATA = fs.existsSync(path.join(ROOT, 'data')) ? path.join(ROOT, 'data') : ROOT;
+const DATA = path.join(ROOT, 'data');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
 const plus = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);

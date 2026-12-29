@@ -1,0 +1,10 @@
+{
+  "name": "concerts.pt",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "build": "node build/index.mjs",
+    "check": "node tools/check.js validate",
+    "digest": "node newsletter/digest.js"
+  }
+}

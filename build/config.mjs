@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const DIST = path.join(ROOT, 'dist');
+export const SITE = 'https://concerts.pt';
+export const YEAR = '2027';
+
+// Города, у которых есть своя страница, и пригороды, которые в неё входят
+export const AREAS = {
+    lisbon: { cities: ['Lisbon', 'Cascais', 'Oeiras'], slug: { en: 'lisbon', pt: 'lisboa' }, name: { en: 'Lisbon', pt: 'Lisboa' } },
+    porto: { cities: ['Porto', 'Matosinhos'], slug: { en: 'porto', pt: 'porto' }, name: { en: 'Porto', pt: 'Porto' } },
+};
+
+export const today = new Date().toISOString().slice(0, 10);
+
+export const readJSON = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'));
+
+// Запись файла в готовый сайт, папки создаются сами
+export function write(file, text) {
+    const to = path.join(DIST, file);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, text);
+}

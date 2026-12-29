@@ -1,0 +1,92 @@
+// Каркас страницы: <head>, шапка, подписка, подвал
+import { AREAS, SITE, YEAR, today, write } from './config.mjs';
+import { T } from './strings.mjs';
+import { jsonLd } from './events.mjs';
+import { esc, url } from './util.mjs';
+
+// Адреса для sitemap, пополняются при записи страниц
+export const urls = [];
+
+export const nav = (l, alt) => `<nav class="page-nav">
+			<a href="${url(l)}">Portugal</a>
+			<a href="${url(l, AREAS.lisbon.slug[l])}">${AREAS.lisbon.name[l]}</a>
+			<a href="${url(l, AREAS.porto.slug[l])}">Porto</a>
+			<a href="${url(l, l === 'pt' ? 'espanha' : 'spain')}">${T[l].spain}</a>
+			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
+		</nav>`;
+
+export function page(l, slugs, { title, desc, h1, crumbs = [], intro, body, events, index = true }) {
+    const self = url(l, slugs[l]);
+    const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
+    const trail = [{ name: T[l].home, href: url(l) }, ...crumbs];
+    const graph = { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'BreadcrumbList', itemListElement: [...trail, { name: h1, href: self }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.href })) },
+        ...events.filter((e) => e.last >= today).flatMap((e) => jsonLd(e, l)),
+    ] };
+    const html = `<!DOCTYPE HTML>
+<html lang="${l === 'pt' ? 'pt-PT' : 'en'}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="/css/main.css">
+	<link rel="stylesheet" href="/css/pages.css">
+	<title>${esc(title)}</title>
+	<meta name="description" content="${esc(desc)}">${index ? '' : '\n\t<meta name="robots" content="noindex, follow">'}
+	<link rel="canonical" href="${SITE}${self}">
+	<link rel="alternate" hreflang="en" href="${SITE}${url('en', slugs.en)}">
+	<link rel="alternate" hreflang="pt" href="${SITE}${url('pt', slugs.pt)}">
+	<link rel="alternate" hreflang="x-default" href="${SITE}${url('en', slugs.en)}">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="concerts.pt">
+	<meta property="og:title" content="${esc(title)}">
+	<meta property="og:description" content="${esc(desc)}">
+	<meta property="og:url" content="${SITE}${self}">
+	<meta property="og:image" content="${SITE}/opengraph.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" type="image/png" href="/favicon.png">
+	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
+	<script type="module" src="/js/subscribe.js"></script>
+	<script defer src="/js/analytics.js"></script>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+	<div class="intro-card page-intro">
+		<p class="crumbs">${trail.map((c) => `<a href="${c.href}">${esc(c.name)}</a>`).join(' / ')}</p>
+		<div class="title">
+			<h1>${esc(h1)}</h1>
+			<p>${YEAR}</p>
+		</div>
+		<p class="intro">${esc(intro)}</p>
+	</div>
+
+	${body}
+
+	<section class="subscribe">
+		<div class="subscribe-copy">
+			<h2>${T[l].subTitle}</h2>
+			<p>${T[l].sub1}</p>
+			<p>${T[l].sub2}</p>
+		</div>
+		<form class="subscribe-form" novalidate>
+			<input type="email" name="email" class="subscribe-input" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+			<button type="submit" class="subscribe-button">${T[l].subBtn}</button>
+			<p class="subscribe-message" role="status" aria-live="polite"></p>
+		</form>
+	</section>
+
+	<footer>
+		${nav(l, alt)}
+		<p>${T[l].support} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a></p>
+	</footer>
+
+</div>
+
+</body>
+</html>
+`;
+    write(`${self}index.html`, html);
+    if (index) urls.push(self);
+}

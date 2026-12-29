@@ -1,6 +1,6 @@
 // Локальный прокси для подписки через Brevo.
-// Запуск:  BREVO_API_KEY="xkeysib-..." BREVO_LIST_ID="3" node server.js
-// Форма (script.js) шлёт POST /subscribe { "email": "..." },
+// Запуск:  BREVO_API_KEY="xkeysib-..." BREVO_LIST_ID="3" node newsletter/server.js
+// Форма (src/js/subscribe.js) шлёт POST /subscribe { "email": "..." },
 // а этот сервер добавляет API-ключ и форвардит запрос в Brevo.
 //
 // Зачем прокси: API-ключ Brevo нельзя класть во фронтенд-код (его видно
@@ -20,7 +20,7 @@ const ALLOW_ORIGIN = process.env.ALLOW_ORIGIN || '*';
 
 if (!API_KEY) {
     console.error('\n❌ Не задан BREVO_API_KEY. Запусти так:');
-    console.error('   BREVO_API_KEY="xkeysib-..." BREVO_LIST_ID="3" node server.js\n');
+    console.error('   BREVO_API_KEY="xkeysib-..." BREVO_LIST_ID="3" node newsletter/server.js\n');
     process.exit(1);
 }
 
