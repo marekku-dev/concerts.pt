@@ -12,6 +12,7 @@ import { venuePages } from './pages/venues.mjs';
 import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
+import { mailEvents } from './mail.mjs';
 import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
@@ -47,5 +48,8 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
   </url>
 ${urls.filter((u) => u !== '/').map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n  </url>\n`).join('')}</urlset>
 `);
+
+// Те же концерты для писем: отсюда их берут функции Netlify
+fs.writeFileSync(path.join(ROOT, 'newsletter/events.json'), JSON.stringify(mailEvents(), null, 1));
 
 console.log(`[build] Готово: dist/, страниц — ${urls.length}`);

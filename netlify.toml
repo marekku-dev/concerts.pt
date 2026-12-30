@@ -19,7 +19,12 @@
 [functions."monthly-digest"]
   schedule = "0 8 1 * *"
 
-# Функциям нужен доступ к data/concerts.json и общему модулю newsletter/digest-core.js —
-# по умолчанию в бандл попадает только сам файл функции, поэтому включаем явно.
+# Письмо о громком анонсе: каждый день в 13:00 UTC, после ежедневной проверки.
+# Нового крупного концерта нет — функция ничего не делает. Тоже только черновик.
+[functions."announcement"]
+  schedule = "0 13 * * *"
+
+# newsletter/events.json появляется во время сборки. По умолчанию в бандл попадает
+# только сам файл функции, поэтому включаем явно.
 [functions]
-  included_files = ["data/concerts.json", "newsletter/digest-core.js"]
+  included_files = ["newsletter/events.json"]

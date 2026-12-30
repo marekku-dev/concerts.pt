@@ -30,7 +30,9 @@ function normalize(data, country, year = YEAR) {
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal, announced: x.announced || '',
+            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal, announced: x.announced || '', added: x.added || '',
+            // Громкий концерт: арена или стадион. Поле big у концерта важнее площадки.
+            big: !fest && (x.big ?? Boolean(v.big && !(x.info && x.info.hall))),
         };
         e.last = dates[dates.length - 1];
         // Свой градиент с цветами тура или фестиваля, рисует tools/mesh.py. Нет записи — карточка белая.

@@ -1,6 +1,7 @@
 {
   "meo-arena": {
     "name": "MEO Arena",
+    "big": true,
     "city": "Lisbon",
     "mapLink": "https://maps.app.goo.gl/vvR1N8ZzNcv9KBbu7",
     "page": "meo-arena",
@@ -19,8 +20,17 @@
   },
   "estadio-da-luz": {
     "name": "Estádio da Luz",
+    "big": true,
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/8VksUXi7ETh74Tgu8"
+    "mapLink": "https://maps.app.goo.gl/8VksUXi7ETh74Tgu8",
+    "getThere": {
+      "en": "Metro on the blue line. Two stations are close: Colégio Militar/Luz and Alto dos Moinhos. Pick the one nearer the gate on your ticket.",
+      "pt": "Metro na linha azul. Há duas estações perto: Colégio Militar/Luz e Alto dos Moinhos. Escolha a que fica mais perto da porta indicada no bilhete."
+    },
+    "getHome": {
+      "en": "The metro normally runs until 1 am.",
+      "pt": "O metro funciona normalmente até à 1h00."
+    }
   },
   "passeio-maritimo-alges": {
     "name": "Passeio Marítimo de Algés",
@@ -38,7 +48,15 @@
   "hipodromo-cascais": {
     "name": "Hipódromo Manuel Possolo",
     "city": "Cascais",
-    "mapLink": "https://maps.app.goo.gl/cCUkqCdrUttpZcip7"
+    "mapLink": "https://maps.app.goo.gl/cCUkqCdrUttpZcip7",
+    "getThere": {
+      "en": "Train from Cais do Sodré to Cascais, the last stop, then about 10 minutes on foot.",
+      "pt": "Comboio do Cais do Sodré até Cascais, a última paragem, e depois cerca de 10 minutos a pé."
+    },
+    "getHome": {
+      "en": "In 2026 buses replaced the night trains between Cascais and Caxias, so check the way back before you go.",
+      "pt": "Em 2026, à noite, os comboios entre Cascais e Caxias foram substituídos por autocarros: confirme o regresso antes de ir."
+    }
   },
   "estadio-algarve": {
     "name": "Estádio Algarve",
@@ -57,8 +75,13 @@
   },
   "estadio-restelo": {
     "name": "Estádio do Restelo",
+    "big": true,
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/arfStEmfwDZMdHSa8"
+    "mapLink": "https://maps.app.goo.gl/arfStEmfwDZMdHSa8",
+    "getThere": {
+      "en": "Train from Cais do Sodré to Belém on the Cascais line, then a walk to the stadium. Bus 751 stops right by it.",
+      "pt": "Comboio do Cais do Sodré até Belém, na linha de Cascais, e depois a pé até ao estádio. O autocarro 751 para mesmo ao lado."
+    }
   },
   "campo-pequeno": {
     "name": "Sagres Campo Pequeno",
@@ -81,7 +104,11 @@
   "lav-lisboa-ao-vivo": {
     "name": "LAV — Lisboa ao Vivo",
     "city": "Lisbon",
-    "mapLink": "https://maps.app.goo.gl/6rMSUbVD1ssz9CaA6"
+    "mapLink": "https://maps.app.goo.gl/6rMSUbVD1ssz9CaA6",
+    "getThere": {
+      "en": "Buses 718 and 728 stop nearby. The 728 runs along the river between Santa Apolónia and Oriente, and both have a metro station.",
+      "pt": "Os autocarros 718 e 728 param perto. O 728 segue junto ao rio entre Santa Apolónia e Oriente, ambas com metro."
+    }
   },
   "parque-tejo": {
     "name": "Parque Tejo",
@@ -91,7 +118,11 @@
   "paredes-de-coura": {
     "name": "Praia Fluvial do Taboão",
     "city": "Paredes de Coura",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+Fluvial+do+Tabu%C3%A3o+Paredes+de+Coura"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+Fluvial+do+Tabu%C3%A3o+Paredes+de+Coura",
+    "getThere": {
+      "en": "Rede Expressos coaches run from Campanhã in Porto and take just over 2 hours.",
+      "pt": "Os autocarros da Rede Expressos saem de Campanhã, no Porto, e demoram pouco mais de 2 horas."
+    }
   },
   "mimo-guimaraes": {
     "name": "Centro Histórico de Guimarães",
@@ -118,31 +149,69 @@
   },
   "estadio-alvalade": {
     "name": "Estádio José Alvalade",
+    "big": true,
     "city": "Lisbon",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Estádio+José+Alvalade+Lisboa"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Estádio+José+Alvalade+Lisboa",
+    "getThere": {
+      "en": "Metro to Campo Grande on the green or yellow line, right next to the stadium. The station's north exit, the one facing the stadium, is closed until about early 2028, so follow the signs from the other exits.",
+      "pt": "Metro até Campo Grande, na linha verde ou amarela, mesmo ao lado do estádio. A saída norte da estação, virada para o estádio, está fechada até cerca do início de 2028: siga a sinalização a partir das outras saídas."
+    },
+    "getHome": {
+      "en": "The metro normally runs until 1 am.",
+      "pt": "O metro funciona normalmente até à 1h00."
+    }
   },
   "jardins-do-marques": {
     "name": "Jardins do Marquês",
     "city": "Oeiras",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Jardins+do+Palácio+Marquês+de+Pombal+Oeiras"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Jardins+do+Palácio+Marquês+de+Pombal+Oeiras",
+    "getThere": {
+      "en": "Train from Cais do Sodré to Oeiras on the Cascais line, then about 10 minutes on foot.",
+      "pt": "Comboio do Cais do Sodré até Oeiras, na linha de Cascais, e depois cerca de 10 minutos a pé."
+    }
   },
   "praia-do-relogio": {
     "name": "Praia do Relógio",
     "city": "Figueira da Foz",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Relógio+Figueira+da+Foz"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Relógio+Figueira+da+Foz",
+    "getThere": {
+      "en": "Train to Figueira da Foz, then walk to the beach.",
+      "pt": "Comboio até à Figueira da Foz e depois a pé até à praia."
+    },
+    "getHome": {
+      "en": "For past concerts here a special train left for Coimbra at 00:30. Nothing has been announced for 2027 yet.",
+      "pt": "Em concertos anteriores houve um comboio especial para Coimbra às 00h30. Para 2027 ainda não há nada anunciado."
+    }
   },
   "praia-do-aterro": {
     "name": "Praia do Aterro",
     "city": "Matosinhos",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Aterro+Leça+da+Palmeira+Matosinhos"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Praia+do+Aterro+Leça+da+Palmeira+Matosinhos",
+    "getThere": {
+      "en": "In 2026 free shuttles ran from Aliados and Casa da Música in Porto. The 2027 plan isn't out yet.",
+      "pt": "Em 2026 houve autocarros gratuitos a partir dos Aliados e da Casa da Música, no Porto. O plano de 2027 ainda não saiu."
+    },
+    "getHome": {
+      "en": "They ran back until 3 am.",
+      "pt": "O regresso funcionou até às 3h00."
+    }
   },
   "parque-da-cidade-porto": {
     "name": "Parque da Cidade",
     "city": "Porto",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+da+Cidade+Porto"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+da+Cidade+Porto",
+    "getThere": {
+      "en": "Metro to Matosinhos Sul on line A, then about 10 minutes on foot. Buses 500 and 502 stop near the entrance.",
+      "pt": "Metro até Matosinhos Sul, na linha A, e depois cerca de 10 minutos a pé. Os autocarros 500 e 502 param perto da entrada."
+    },
+    "getHome": {
+      "en": "In 2026 night bus 1M ran to Aliados until morning, and line A ran later than usual. The 2027 timetable isn't out yet.",
+      "pt": "Em 2026, o autocarro 1M fez a ligação aos Aliados durante toda a noite e a linha A funcionou até mais tarde. O horário de 2027 ainda não saiu."
+    }
   },
   "super-bock-arena": {
     "name": "Super Bock Arena",
+    "big": true,
     "city": "Porto",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Super+Bock+Arena+Pavilh%C3%A3o+Rosa+Mota+Porto",
     "page": "super-bock-arena",
@@ -158,17 +227,33 @@
   "coliseu-porto": {
     "name": "Coliseu Porto Ageas",
     "city": "Porto",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Porto+Ageas"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Porto+Ageas",
+    "getThere": {
+      "en": "Metro to Bolhão, then about 5 minutes on foot.",
+      "pt": "Metro até Bolhão e depois cerca de 5 minutos a pé."
+    }
   },
   "casa-da-musica": {
     "name": "Casa da Música",
     "city": "Porto",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Casa+da+M%C3%BAsica+Porto",
+    "getThere": {
+      "en": "Metro to Casa da Música on lines A, B, C, E or F, then a few minutes on foot.",
+      "pt": "Metro até Casa da Música, nas linhas A, B, C, E ou F, e depois uns minutos a pé."
+    }
   },
   "cais-de-cambres": {
     "name": "Cais Comercial de Cambres",
     "city": "Lamego",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cais+Comercial+de+Cambres+Lamego"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cais+Comercial+de+Cambres+Lamego",
+    "getThere": {
+      "en": "Train from Porto to Régua takes about 2 hours. Cambres is just across the Douro, a short taxi ride away.",
+      "pt": "O comboio do Porto até à Régua demora cerca de 2 horas. Cambres fica do outro lado do Douro, a uma curta viagem de táxi."
+    },
+    "getHome": {
+      "en": "Check the last train back before you go.",
+      "pt": "Confirme o último comboio de regresso antes de ir."
+    }
   },
   "palau-sant-jordi": {
     "name": "Palau Sant Jordi",

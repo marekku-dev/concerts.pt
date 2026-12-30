@@ -58,6 +58,8 @@ function week() {
     say('Нет цены', pt.filter((x) => !x.price));
     const here = new Set(upcoming('PT').flatMap((x) => (isFest(x) ? x.concerts.flatMap((a) => [a.artist, ...(a.support || [])]) : x.artist.split(', '))));
     const trips = upcoming('ES').filter((x) => !isFest(x) && !here.has(x.artist));
+    const stops = (x) => [x.venue, ...(x.venues || [])].filter(Boolean);
+    say('Нет «как добраться» (venues.json)', [...upcoming('PT'), ...trips].filter((x) => stops(x).some((v) => !venues[v].getThere)));
     say('Испания, «worth the trip»: нет площадки, поэтому нет и страницы', trips.filter((x) => !x.venue && !x.venues));
     say('Испания, «worth the trip»: нет цены, факта или истории приездов', trips.filter((x) => !x.price || !facts.artists[x.artist] || !live[x.artist]));
     const looks = json('looks.json');

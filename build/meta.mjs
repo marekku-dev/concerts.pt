@@ -46,7 +46,7 @@ export function description(e, l, chat = false) {
     const extras = [
         chat && when,
         live.some((x) => x.setlist) && w.setlist,
-        e.stops.length > 1 ? w.maps : g.getThere ? (g.getHome ? w.back : w.there) : w.map,
+        e.stops.length > 1 ? (e.stops.every((s) => s.guide && s.guide.getThere) ? w.there : w.maps) : g.getThere ? (g.getHome ? w.back : w.there) : w.map,
         !expected.set && (e.info.support || []).length > 0 && w.opener,
     ].filter(Boolean);
     // Распродано — билеты не обещаем, но и не пишем об этом: статус может поменяться

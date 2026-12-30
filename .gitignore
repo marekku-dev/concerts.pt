@@ -4,3 +4,6 @@ node_modules/
 
 # Готовый сайт, собирается командой npm run build
 /dist/
+
+# Концерты для писем, собираются вместе с сайтом
+/newsletter/events.json

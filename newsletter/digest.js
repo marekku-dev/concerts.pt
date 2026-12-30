@@ -6,9 +6,9 @@
  * Netlify scheduled function so they never drift apart.
  *
  * Usage:
- *   npm run digest --                 # current month, "new" = added in last 30 days
+ *   npm run digest --                 # current month, "new" = announced in last 30 days
  *   npm run digest -- 2026-07         # a specific month (YYYY-MM)
- *   npm run digest -- 2026-07 14      # ...and "new" = added in last 14 days
+ *   npm run digest -- 2026-07 14      # ...and "new" = announced in last 14 days
  *   npm run digest -- --html          # print HTML version too
  *
  * Flags can go anywhere: `npm run digest -- 2026-08 --html 7`
@@ -36,7 +36,12 @@ if (!/^\d{4}-\d{2}$/.test(targetMonth)) {
 }
 
 // ---- load data & build -----------------------------------------------------
-const dataPath = path.join(__dirname, '..', 'data', 'concerts.json');
+// Файл появляется после npm run build
+const dataPath = path.join(__dirname, 'events.json');
+if (!fs.existsSync(dataPath)) {
+  console.error('Run "npm run build" first.');
+  process.exit(1);
+}
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 const digest = buildDigest(data, targetMonth, newWindowDays, now);

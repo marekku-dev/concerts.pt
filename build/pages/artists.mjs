@@ -72,7 +72,7 @@ export function artistPages(l) {
 			${rows}
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, fact, thereCard(multi ? null : e.guide, l), past ? '' : setlistCard(e, l), videoCard(e, l), past || abroad ? '' : spainCard(inSpain(e), l), also].filter(Boolean).join('\n\n\t'),
+            body: [lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), past ? '' : setlistCard(e, l), videoCard(e, l), past || abroad ? '' : spainCard(inSpain(e), l), also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }

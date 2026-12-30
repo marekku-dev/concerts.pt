@@ -1,7 +1,7 @@
 // Повторяющиеся куски страниц
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
-import { formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
+import { cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML } from '../src/shared/card.js';
 import { allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, url } from './util.mjs';
@@ -80,9 +80,13 @@ export function monthCards(list, l, trips = []) {
 	</div>`;
 }
 
-// Как добраться до площадки, со ссылкой на карту
-export const thereCard = (v, l) => (v && v.getThere ? card(T[l].there, `<p>${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>
-		<p class="page-more"><a href="${esc(v.mapLink)}" target="_blank" rel="noopener">${esc(v.name)} ${T[l].onMap}</a></p>`, 'page-fact') : '');
+// Как добраться, со ссылкой на карту. У тура по нескольким городам — по абзацу на город.
+export const thereCard = (places, l) => {
+    const known = places.filter((v) => v && v.getThere);
+    const one = (v) => `<p>${places.length > 1 ? `<span>${esc(cityName(v.city, l))}</span><br>` : ''}${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>
+		<p class="page-more"><a href="${esc(v.mapLink)}" target="_blank" rel="noopener">${esc(v.name)} ${T[l].onMap}</a></p>`;
+    return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact') : '';
+};
 
 // Площадка ссылкой: на свою страницу, а если её нет — на карту
 export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`

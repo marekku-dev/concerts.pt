@@ -25,7 +25,7 @@ export function venuePages(l) {
             desc: en ? `Major international concerts at ${v.name}, ${cityName(v.city, l)}, in ${YEAR}: ${topNames(list)}. Dates, prices, tickets and how to get there.`
                 : `Grandes concertos internacionais em ${YEAR}: ${v.name}, ${cityName(v.city, l)}. ${topNames(list)}. Datas, preços, bilhetes e como chegar.`,
             h1: v.name, picture: { date: `${en ? 'Concerts' : 'Concertos'} ${YEAR}`, city: cityName(v.city, l) }, crumbs: [{ name: area.name[l], href: url(l, area.slug[l]) }], intro: v.about[l],
-            body: [monthCards(list, l), thereCard(v, l)].filter(Boolean).join('\n\n\t'), events: list, index: list.length > 0,
+            body: [monthCards(list, l), thereCard([v], l)].filter(Boolean).join('\n\n\t'), events: list, index: list.length > 0,
         });
     }
 }
