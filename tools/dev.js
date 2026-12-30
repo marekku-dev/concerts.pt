@@ -17,7 +17,7 @@ const TYPES = {
     '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ics': 'text/calendar; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
 };
 
-const build = () => spawnSync(process.execPath, [path.join(ROOT, 'build/index.mjs')], { stdio: 'inherit' });
+const build = () => spawnSync(process.execPath, [path.join(ROOT, 'build/index.mjs')], { stdio: 'inherit', env: { ...process.env, DEMO: '1' } });
 build();
 
 let timer;

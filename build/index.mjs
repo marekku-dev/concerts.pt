@@ -13,6 +13,7 @@ import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
 import { mailEvents } from './mail.mjs';
+import { demoPage } from './pages/demo.mjs';
 import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
@@ -37,6 +38,8 @@ for (const l of ['en', 'pt']) {
     artistPages(l);
     archivePage(l);
 }
+// Демо фестиваля: только на localhost (npm run dev)
+if (process.env.DEMO) demoPage();
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

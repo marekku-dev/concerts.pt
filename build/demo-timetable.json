@@ -1,0 +1,176 @@
+{
+  "PRIMAVERA PORTO 2026": {
+    "source": "https://ruidosonoro.com/primavera-sound-porto-2026/",
+    "days": [
+      {
+        "date": "2026-06-11",
+        "stages": [
+          {
+            "name": "Estrella Damm",
+            "sets": [
+              ["16:45", "17:35", "emmy Curl"],
+              ["18:40", "19:30", "Nation of Language"],
+              ["20:45", "22:00", "Big Thief"],
+              ["23:40", "00:55", "The xx"]
+            ]
+          },
+          {
+            "name": "Vodafone",
+            "sets": [
+              ["17:40", "18:30", "Inês Marques Lucas"],
+              ["19:40", "20:40", "Sensible Soccers"],
+              ["22:05", "23:35", "Ethel Cain"],
+              ["01:00", "02:15", "KNEECAP"]
+            ]
+          },
+          {
+            "name": "Primavera",
+            "sets": [
+              ["16:35", "17:25", "Vaiapraia"],
+              ["18:35", "19:25", "PAUS"],
+              ["20:45", "21:45", "Oklou"],
+              ["23:40", "00:40", "Agriculture"],
+              ["02:40", "03:40", "Ninajirachi"]
+            ]
+          },
+          {
+            "name": "ZYN",
+            "sets": [
+              ["17:40", "18:25", "The New Eves"],
+              ["19:35", "20:30", "rusowsky"],
+              ["22:10", "23:05", "Texas Is the Reason"],
+              ["01:25", "02:25", "Gelli Haha"]
+            ]
+          },
+          {
+            "name": "Cupra Pulse",
+            "sets": [
+              ["16:00", "18:30", "Mingote"],
+              ["18:30", "21:00", "Gayance"],
+              ["21:00", "23:00", "Diana Oliveira"],
+              ["23:00", "01:00", "Djef"],
+              ["01:00", "03:00", "Trikk"]
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-06-12",
+        "stages": [
+          {
+            "name": "Estrella Damm",
+            "sets": [
+              ["16:45", "17:35", "Rita Vian"],
+              ["18:40", "19:30", "Baxter Dury"],
+              ["20:50", "21:50", "Slowdive"],
+              ["23:10", "00:40", "Gorillaz"]
+            ]
+          },
+          {
+            "name": "Vodafone",
+            "sets": [
+              ["17:40", "18:30", "Buscabulla"],
+              ["19:40", "20:40", "Panda Bear"],
+              ["22:00", "23:00", "Viagra Boys"],
+              ["00:45", "02:00", "Bad Gyal"]
+            ]
+          },
+          {
+            "name": "Primavera",
+            "sets": [
+              ["16:35", "17:25", "Bestia Bebé"],
+              ["18:35", "19:25", "mark william lewis"],
+              ["20:50", "21:50", "Mari Froes"],
+              ["23:20", "00:20", "Water From Your Eyes"],
+              ["02:05", "03:05", "Joey Valence & Brae"]
+            ]
+          },
+          {
+            "name": "ZYN",
+            "sets": [
+              ["17:40", "18:25", "Annahstasia"],
+              ["19:35", "20:30", "Gisela João"],
+              ["22:00", "23:00", "Black Country, New Road"],
+              ["00:50", "01:50", "Melt-Banana"]
+            ]
+          },
+          {
+            "name": "Cupra Pulse",
+            "sets": [
+              ["16:00", "18:30", "oseias."],
+              ["18:30", "21:00", "Umafricana"],
+              ["21:00", "23:00", "Chima Isaaro"],
+              ["23:00", "01:00", "Helviofox"],
+              ["01:00", "03:00", "Danifox"]
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-06-13",
+        "stages": [
+          {
+            "name": "Estrella Damm",
+            "sets": [
+              ["16:45", "17:35", "NAPA"],
+              ["18:40", "19:30", "Yard Act"],
+              ["20:55", "21:55", "JADE"],
+              ["23:15", "00:30", "Massive Attack"]
+            ]
+          },
+          {
+            "name": "Vodafone",
+            "sets": [
+              ["17:45", "18:35", "Triángulo de Amor Bizarro"],
+              ["19:35", "20:50", "Mike D"],
+              ["22:05", "23:05", "Amaarae"],
+              ["00:40", "02:10", "IDLES"]
+            ]
+          },
+          {
+            "name": "Primavera",
+            "sets": [
+              ["16:35", "17:25", "Aiko el grupo"],
+              ["18:45", "19:35", "Duquesa"],
+              ["21:00", "22:00", "Sudan Archives"],
+              ["02:15", "03:15", "Model/Actriz"]
+            ]
+          },
+          {
+            "name": "ZYN",
+            "sets": [
+              ["17:40", "18:40", "The Sophs"],
+              ["19:40", "20:40", "Criolo, Amaro & Dino"],
+              ["22:05", "23:05", "Smerz"],
+              ["01:00", "02:00", "fakemink"]
+            ]
+          },
+          {
+            "name": "Cupra Pulse",
+            "sets": [
+              ["16:00", "18:30", "Walabi"],
+              ["18:30", "20:30", "Caliente Isa"],
+              ["20:30", "22:00", "Cigarra"],
+              ["22:00", "23:05", "Décio"],
+              ["00:30", "02:15", "Riot"]
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-06-14",
+        "stages": [
+          {
+            "name": "ZYN",
+            "sets": [
+              ["15:00", "17:00", "SuM"],
+              ["17:00", "19:00", "Xinobi"],
+              ["19:00", "21:00", "Dixon"],
+              ["21:00", "23:00", "Peggy Gou"]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
