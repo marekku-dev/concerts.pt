@@ -26,8 +26,6 @@ for (const dir of ['data', 'src', 'build']) {
 }
 
 http.createServer((req, res) => {
-    // Письмо накануне: на localhost только изображаем ответ, адрес никуда не записывается
-    if (req.url === '/.netlify/functions/going') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end('{"key":"local"}'); return; }
     let file = path.join(DIST, path.normalize(decodeURIComponent(req.url.split('?')[0])));
     if (!file.startsWith(DIST)) { res.writeHead(403); res.end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {

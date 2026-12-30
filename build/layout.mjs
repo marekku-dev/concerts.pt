@@ -51,7 +51,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<link rel="icon" type="image/png" href="/favicon.png">
 	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 	<script type="module" src="/js/cards.js"></script>
-	<script type="module" src="/js/subscribe.js"></script>${home ? '\n\t<script type="module" src="/js/going.js"></script>' : ''}
+	<script type="module" src="/js/subscribe.js"></script>
 	<script defer src="/js/analytics.js"></script>
 </head>
 

@@ -24,12 +24,7 @@
 [functions."announcement"]
   schedule = "0 13 * * *"
 
-# Письмо накануне тем, кто нажал «I'm going»: в 17:00 UTC, в 19:00 вторая попытка
-# для тех, кому не ушло. Отправляется само, адреса после отправки удаляются.
-[functions."night-before"]
-  schedule = "0 17,19 * * *"
-
-# newsletter/events.json и going.json появляются во время сборки. По умолчанию в бандл попадает
+# newsletter/events.json появляется во время сборки. По умолчанию в бандл попадает
 # только сам файл функции, поэтому включаем явно.
 [functions]
-  included_files = ["newsletter/events.json", "newsletter/going.json"]
+  included_files = ["newsletter/events.json"]

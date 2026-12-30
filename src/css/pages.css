@@ -444,105 +444,6 @@
 	}
 }
 
-/* «I'm going»: кнопка потише, чем билеты, и карточка с формой под ней */
-.page-button.going {
-	width: 100%;
-	margin-top: 6px;
-	border: 0;
-	font-family: inherit;
-	background: #f4f4f4;
-	color: #000;
-	cursor: pointer;
-	-webkit-tap-highlight-color: transparent;
-}
-
-.mesh .page-button.going {
-	background: var(--line);
-	color: var(--ink);
-}
-
-.page-button.going.main {
-	background: #000;
-	color: #fff;
-}
-
-.mesh .page-button.going.main {
-	background: var(--ink);
-	color: var(--paper);
-}
-
-.going svg {
-	display: none;
-	margin-left: 8px;
-}
-
-.going[aria-pressed="true"] svg {
-	display: inline-block;
-}
-
-.going[hidden],
-.going-card [hidden] {
-	display: none;
-}
-
-.going-card > p {
-	padding: 6px 0;
-}
-
-.going-card .subscribe-form {
-	margin-top: 6px;
-}
-
-.going-nights {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 5px;
-	border: 0;
-	padding: 6px 0;
-}
-
-.going-nights legend {
-	padding: 6px 0;
-}
-
-.going-nights input {
-	position: absolute;
-	opacity: 0;
-}
-
-.going-nights span {
-	display: block;
-	padding: 8px 12px;
-	background: #f7f7f7;
-	border-radius: 8px;
-	cursor: pointer;
-}
-
-.going-nights :checked + span {
-	background: #000;
-	color: #fff;
-}
-
-.going-nights :focus-visible + span {
-	outline: 2px solid #000;
-	outline-offset: 2px;
-}
-
-/* Главная: концерты, на которые человек идёт */
-.month-group.going-home {
-	margin-bottom: 0;
-}
-
-.going-home a {
-	padding: 8px 6px;
-	text-decoration: none;
-}
-
-.going-home a span + span {
-	flex-shrink: 0;
-	color: #b3b3b3;
-}
-
 /* После концерта */
 .setlist-songs p {
 	margin-top: 14px;
@@ -555,10 +456,4 @@
 
 .page-setlist .page-more {
 	margin-top: 14px;
-}
-
-@media (hover: hover) {
-	.going-home a:hover span + span {
-		color: #000;
-	}
 }

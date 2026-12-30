@@ -7,4 +7,3 @@ node_modules/
 
 # Концерты для писем, собираются вместе с сайтом
 /newsletter/events.json
-/newsletter/going.json

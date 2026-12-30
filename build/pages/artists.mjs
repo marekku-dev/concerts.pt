@@ -4,7 +4,7 @@
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
-import { card, festPricing, goingButton, goingCard, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
@@ -61,7 +61,7 @@ export function artistPages(l) {
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
         const body = past ? [setlistCard(e, l, true), videoCard(e, l), lineup, fact, thanks, also]
-            : [goingCard(e, l), lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
+            : [lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
@@ -75,7 +75,7 @@ export function artistPages(l) {
             facts: `<dl>
 			${rows}
 		</dl>
-		${[evening, button, past ? '' : goingButton(e, l), note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
+		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
             body: body.filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });

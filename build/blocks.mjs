@@ -88,32 +88,6 @@ export const thereCard = (places, l) => {
     return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact') : '';
 };
 
-// «I'm going»: кнопка в верхней карточке и форма письма накануне под ней.
-// Обе спрятаны, их показывает src/js/going.js. Фестиваль — одна запись на все дни.
-const nights = (e) => (e.fest ? [{ date: e.dates[0], city: '' }] : e.stops.flatMap((s) => s.dates.map((date) => ({ date, city: s.city }))));
-export const goingButton = (e, l) => {
-    const data = { id: e.slug.en, name: e.fest ? e.key : e.name, url: { en: url('en', e.slug.en), pt: url('pt', e.slug.pt) }, nights: nights(e).map((n) => n.date), last: e.fest ? e.last : '' };
-    return `<button type="button" class="page-button going${e.price === 'Sold out' ? ' main' : ''}" aria-pressed="false" data-going="${esc(JSON.stringify(data))}" hidden>${T[l].going}<svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5"/></svg></button>
-		<script type="module" src="/js/going.js"></script>`;
-};
-export const goingCard = (e, l) => {
-    const all = nights(e);
-    const pick = all.length > 1 ? `<fieldset class="going-nights">
-				<legend>${T[l].whichNight}</legend>
-				${all.map((n) => `<label><input type="radio" name="night" value="${n.date}"><span>${formatDates([n.date], l)}${e.stops.length > 1 ? `, ${esc(cityName(n.city, l))}` : ''}</span></label>`).join('\n\t\t\t\t')}
-			</fieldset>` : '';
-    return `<section class="month-group going-card" hidden>
-		<h2 class="month-heading">${T[l].nightBefore}</h2>
-		${pick}
-		<p>${T[l].nightText}</p>
-		<form class="subscribe-form" novalidate>
-			<input type="email" name="email" class="subscribe-input" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
-			<button type="submit" class="subscribe-button">${T[l].emailMe}</button>
-		</form>
-		<p class="subscribe-message" role="status" aria-live="polite"></p>
-	</section>`;
-};
-
 // Площадка ссылкой: на свою страницу, а если её нет — на карту
 export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
     : map ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);

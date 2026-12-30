@@ -16,10 +16,10 @@ const and = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).jo
 const FONT = 'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;color:#000;';
 const label = (text) => `<p style="margin:28px 0 10px;font-size:13px;line-height:16px;letter-spacing:1px;text-transform:uppercase;color:#767676;">${esc(text)}</p>`;
 const row = (e) => `<p style="margin:0 0 12px;"><a href="${esc(e.url)}" style="color:#000;font-weight:bold;">${esc(e.name)}</a><br>${esc(e.when)}, ${esc(e.city)}${e.headliners.length ? `<br><span style="color:#767676;">${esc(e.headliners.join(', '))}</span>` : ''}</p>`;
-const page = (title, body, all = 'See all concerts', home = '/') => `<div style="${FONT}max-width:560px;">
+const page = (title, body) => `<div style="${FONT}max-width:560px;">
 <h1 style="margin:0 0 12px;font-size:26px;line-height:30px;">${esc(title)}</h1>
 ${body}
-<p style="margin:28px 0 0;"><a href="${SITE}${home}" style="color:#000;">${all}</a></p>
+<p style="margin:28px 0 0;"><a href="${SITE}/" style="color:#000;">See all concerts</a></p>
 </div>`;
 const line = (e) => `• ${e.name} – ${e.when}, ${e.city}${e.headliners.length ? `\n  ${e.headliners.join(', ')}` : ''}\n  ${e.url}`;
 
@@ -64,4 +64,4 @@ ${e.fact ? `<p style="margin:0 0 12px;">${esc(e.fact)}</p>\n` : ''}<p style="mar
     };
 }
 
-module.exports = { esc, label, page, buildDigest, findAnnouncements, buildAnnouncement };
+module.exports = { buildDigest, findAnnouncements, buildAnnouncement };
