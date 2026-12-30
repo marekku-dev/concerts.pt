@@ -55,8 +55,8 @@
     ],
     "lastDay": { "en": "Sunday", "pt": "Domingo" },
     "fares": [
-      { "price": "€2.50", "what": { "en": "one trip, sold by the stops", "pt": "uma viagem, à venda nas paragens" } },
-      { "price": "€3.60", "what": { "en": "two trips, plus the Andante card", "pt": "duas viagens, mais o cartão Andante" } },
+      { "price": "€2.50", "what": { "en": "One trip, sold by the stops", "pt": "Uma viagem, à venda nas paragens" } },
+      { "price": "€3.60", "what": { "en": "Two trips, plus the Andante card", "pt": "Duas viagens, mais o cartão Andante" } },
       { "price": "€16", "what": { "en": "Andante Tour, 72 hours", "pt": "Andante Tour, 72 horas" } }
     ],
     "note": { "en": "The Andante shop inside the festival closes at midnight.", "pt": "A loja Andante no recinto fecha à meia-noite." }
