@@ -30,13 +30,14 @@ const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'fest
 // Карточка с соседними концертами на странице концерта
 export const nearCard = (list, l) => (list.length ? card(T[l].also, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
 
-// Недавно объявленные концерты над списком: две плитки в градиентах артистов, ведут на страницу концерта.
+// Недавно объявленные концерты над списком: две белые плитки, ведут на страницу концерта.
+// Градиент артиста проступает по наведению.
 // data-last у них — день, когда новость устареет (src/js/cards.js).
 export const freshCard = (list, l) => {
     const items = groupTours(list.filter((e) => e.slug && e.look).map((e) => listItem(e, l))).slice(0, 2);
     const tile = (x) => {
         const stops = x.stops || [x];
-        return `<a class="fresh-tile mesh ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="background: ${x.look.base} url(/img/mesh/${x.look.file}.webp) 50% 0 / cover">
+        return `<a class="fresh-tile ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="--base: ${x.look.base}; --mesh: url(/img/mesh/${x.look.file}.webp)">
 			<div>
 				<p>${T[l].fresh}</p>
 				<h3>${x.artist}</h3>

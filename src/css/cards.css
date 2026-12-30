@@ -292,7 +292,7 @@ a.city-link {
 
 /* ===== /MONTH CARDS ===== */
 
-/* Just announced: две плитки без белой подложки, вместе шириной с карточку */
+/* Just announced: две белые плитки, вместе шириной с карточку */
 .month-group.fresh {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -303,6 +303,7 @@ a.city-link {
 }
 
 .fresh-tile {
+	--ink: #fff;
 	position: relative;
 	isolation: isolate;
 	display: flex;
@@ -311,12 +312,40 @@ a.city-link {
 	gap: 24px;
 	aspect-ratio: 1;
 	padding: 12px;
-	color: #fff;
+	background: #fff;
+	color: #000;
 	text-decoration: none;
+	transition: color 0.1s linear 0.05s;
 }
 
 .fresh-tile.black {
-	color: #000;
+	--ink: #000;
+}
+
+.fresh-tile div p {
+	color: #b3b3b3;
+	transition: color 0.1s linear 0.05s;
+}
+
+/* Градиент артиста и зерно ждут наведения */
+.fresh-tile::before,
+.fresh-tile::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.35s ease-out;
+}
+
+.fresh-tile::before {
+	background: var(--base) var(--mesh) 50% 0 / cover;
+}
+
+.fresh-tile::after {
+	background: url("/img/grain.svg");
+	mix-blend-mode: overlay;
 }
 
 /* Осталась одна новость — плитка во всю ширину */
@@ -333,18 +362,17 @@ a.city-link {
 }
 
 @media (hover: hover) {
-	.fresh-tile::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background: #fff;
-		opacity: 0;
-		transition: opacity 0.2s ease;
+	.fresh-tile:hover,
+	.fresh-tile:hover div p {
+		color: var(--ink);
+	}
+
+	.fresh-tile:hover::before {
+		opacity: 1;
 	}
 
 	.fresh-tile:hover::after {
-		opacity: 0.1;
+		opacity: 0.55;
 	}
 }
 
