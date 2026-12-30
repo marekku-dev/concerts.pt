@@ -351,3 +351,70 @@ a.city-link {
         color: #000;
     }
 }
+
+/* Раскрытая карточка с градиентом артиста (data/looks.json) */
+.tinted {
+    --ink: #fff;
+    --soft: rgba(255, 255, 255, 0.84);
+    --icon: brightness(0) invert(1);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.tinted.black {
+    --ink: #000;
+    --soft: rgba(0, 0, 0, 0.66);
+    --icon: brightness(0);
+}
+
+.tinted::before,
+.tinted::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tinted::before {
+    background: var(--base) 50% var(--row, 15%) / cover;
+}
+
+/* Картинка грузится, только когда карточку навели или раскрыли */
+.tinted:hover::before,
+.tinted.expanded::before {
+    background-image: var(--mesh);
+}
+
+.tinted.expanded::before {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.tinted.expanded::after {
+    background: url("/img/grain.svg");
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+}
+
+#concerts .tinted.expanded,
+#concerts .tinted.expanded :is(h3, .concert-meta p) {
+    color: var(--ink);
+}
+
+#concerts .tinted.expanded :is(.price, .concert-city, .support, .more-link) {
+    color: var(--soft);
+}
+
+#concerts .tinted.expanded :is(.ticket-icon, .map-icon) {
+    filter: var(--icon);
+    opacity: 0.7;
+}
+
+@media (hover: hover) {
+    #concerts .tinted.expanded :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
+        color: var(--ink);
+    }
+}

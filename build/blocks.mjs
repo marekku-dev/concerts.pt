@@ -38,7 +38,7 @@ const listItem = (e, l) => ({
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
     artist: esc(e.name), nameLink: true,
     dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
-    price: e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]),
+    price: e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]), look: e.look,
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates, mapLink: s.guide && esc(s.guide.mapLink) })) : undefined,
 });
@@ -55,7 +55,7 @@ export function monthCards(list, l, trips = []) {
     const items = groupTours(list.map((e) => listItem(e, l)));
     const last = (item) => allDates(item).pop();
     const first = items.find((item) => last(item) >= today);
-    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}" data-last="${last(item)}">${cardHTML(item, l)}</div>`;
+    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${last(item)}">${cardHTML(item, l)}</div>`;
     const month = (iso) => parts(iso).m;
     const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map((e) => month(e.dates[0]))])].sort((a, b) => a - b);
     return `<div id="concerts">
