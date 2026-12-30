@@ -323,6 +323,10 @@ a.city-link {
 }
 
 .fresh-tile div p {
+	font-size: 13px;
+	line-height: 16px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 	color: #b3b3b3;
 	transition: color 0.1s linear 0.05s;
 }
@@ -357,7 +361,7 @@ a.city-link {
 .fresh-tile h3 {
 	font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
-	margin-top: 2px;
+	margin-top: 4px;
 	overflow-wrap: break-word;
 }
 
