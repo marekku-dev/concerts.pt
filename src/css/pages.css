@@ -58,6 +58,11 @@
 	margin-top: 48px;
 }
 
+.tour {
+	margin-top: 6px;
+	color: #b3b3b3;
+}
+
 .page-facts dl {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -294,6 +299,66 @@
 	text-underline-offset: 3px;
 }
 
+/* Карточка с градиентом артиста: белый текст, белая кнопка, лёгкое зерно */
+.page-top.dark {
+	position: relative;
+	isolation: isolate;
+	background-color: #070305;
+	background-size: 100% 100%;
+	color: #fff;
+}
+
+.dark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: url("/img/grain.svg");
+	mix-blend-mode: overlay;
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.dark .page-facts {
+	margin-top: 96px;
+}
+
+.dark .tour,
+.dark .fact a {
+	color: #fff;
+}
+
+.dark dt,
+.dark .timeline span,
+.dark .page-note,
+.dark .intro {
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.dark .timeline li::before {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.dark .timeline li.main::before,
+.dark .timeline li.main + li::before,
+.dark .timeline li::after {
+	background: #fff;
+}
+
+.dark .page-button {
+	background: #fff;
+	color: #000;
+}
+
+.dark .page-button span {
+	color: #737373;
+}
+
+.dark .page-button.sold {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
 @media (hover: hover) {
 	.page-back a:hover {
 		color: #000;
@@ -313,5 +378,9 @@
 
 	a.page-button:hover {
 		background: #333;
+	}
+
+	.dark a.page-button:hover {
+		background: #e6e6e6;
 	}
 }

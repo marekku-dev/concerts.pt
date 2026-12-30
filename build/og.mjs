@@ -57,7 +57,7 @@ const words = (name) => name.replace(/ (in|em|no|na|to|de|da|do|dos) /g, ' $1\u0
 const variants = (words, max) => Array.from({ length: Math.min(max, words.length) }, (_, i) => split(words, i + 1));
 
 // Имя белым, под ним серым дата и город. Города может не быть.
-function draw(name, date, city = '') {
+function draw(name, date, city = '', look = '') {
     const site = 34;
     const siteWidth = measure('concerts.pt').width * site;
     let best = null;
@@ -75,10 +75,11 @@ function draw(name, date, city = '') {
     // Имя, дата и город стоят с одним шагом, низ прижат к адресу сайта
     const rows = [...lines, date, ...cities];
     const base = H - BOTTOM;
-    const line = (s, i) => text(s, PAD - measure(s).left * size, base - (rows.length - 1 - i) * size * LEADING, size, i < lines.length ? '#fff' : '#8c8c8c', tight(size));
-    return svg(`<rect width="${W}" height="${H}"/>
+    const grey = look ? '#b9b1b2' : '#8c8c8c';
+    const line = (s, i) => text(s, PAD - measure(s).left * size, base - (rows.length - 1 - i) * size * LEADING, size, i < lines.length ? '#fff' : grey, tight(size));
+    return svg(`<rect width="${W}" height="${H}"/>${look ? `<image width="${W}" height="${H}" href="data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, `build/og/mesh/${look}.jpg`), 'base64')}"/>` : ''}
 ${rows.map(line).join('\n')}
-${text('concerts.pt', W - PAD, base, site, '#8c8c8c', 'text-anchor="end"')}`);
+${text('concerts.pt', W - PAD, base, site, grey, 'text-anchor="end"')}`);
 }
 
 const save = (file, picture) => { write(file, new Resvg(picture, { font }).render().asPng()); return `${SITE}/${file}`; };
@@ -87,8 +88,8 @@ const save = (file, picture) => { write(file, new Resvg(picture, { font }).rende
 // чаты увидят новую ссылку и не покажут старую картинку.
 export function ogImage(e, l) {
     if (!Resvg) return `${SITE}/opengraph.png`;
-    const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}.png`;
-    return save(file, draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l)));
+    const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}${e.look ? '-color' : ''}.png`;
+    return save(file, draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l), e.look));
 }
 
 // Картинка главной, города, месяца, площадки и Испании: заголовок страницы и год

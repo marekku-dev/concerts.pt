@@ -1,5 +1,7 @@
 // Данные → события, из которых собираются все страницы, и их разметка для Google
-import { SITE, YEAR, readJSON, today } from './config.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, SITE, YEAR, readJSON, today } from './config.mjs';
 import { cityName, festivalPrice } from '../src/shared/format.js';
 import { fullDates, slugify, url } from './util.mjs';
 
@@ -13,6 +15,9 @@ function addPage(e) {
     e.fact = facts.artists[e.key];
     // «Группа А, Группа Б»: у каждой своя история
     e.live = e.key.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
+    // Свой градиент: рисует tools/mesh.py, нет файла — карточка обычная белая
+    const look = slugify(e.key);
+    if (fs.existsSync(path.join(ROOT, `src/static/img/mesh/${look}.webp`))) e.look = look;
     const where = (l) => (e.cities.length > 1 ? LAND[e.country][l] : slugify(cityName(e.city, l)));
     e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
 }
@@ -25,7 +30,7 @@ function normalize(data, country, year = YEAR) {
         const f = fest && country === 'PT' ? facts.festivals[x.name] : null;
         const e = {
             fest, dates, country, link: x.link, concerts: x.concerts,
-            key: fest ? x.name : x.artist,
+            key: fest ? x.name : x.artist, tour: x.tour || '',
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',

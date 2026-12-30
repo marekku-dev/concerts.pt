@@ -16,7 +16,7 @@ const nav = (l, alt, home) => `<nav class="page-nav">
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
-export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, body, events, graph: extra = [], index = true, image, picture }) {
+export function page(l, slugs, { title, desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -64,8 +64,9 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, facts, bod
 		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
 	</nav>
 `}
-	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}">
-		<h1>${esc(h1)}</h1>${intro ? `
+	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}${look ? ` dark" style="background-image: url(/img/mesh/${look}.webp)` : ''}">
+		<h1>${esc(h1)}</h1>${tour ? `
+		<p class="tour">${esc(tour)}</p>` : ''}${intro ? `
 		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
 		<div class="page-facts">
 		${facts}
