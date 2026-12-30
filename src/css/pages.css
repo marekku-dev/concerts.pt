@@ -185,6 +185,28 @@
 	background: #000;
 }
 
+/* Пока видео играет, на экранах шире телефона карточка выходит за колонку:
+   до 800px, но так, чтобы целиком помещалась в окно */
+@media (min-width: 769px) {
+	.month-group.page-video {
+		--wide: min(800px, 100vw - 48px, (100vh - 80px) * 16 / 9);
+		width: 100%;
+		margin-left: 0;
+		transition: width var(--open), margin-left var(--open);
+	}
+
+	.month-group.page-video.playing {
+		width: var(--wide);
+		margin-left: calc(50% - var(--wide) / 2);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.month-group.page-video {
+		transition: none;
+	}
+}
+
 .video {
 	position: relative;
 	display: flex;
