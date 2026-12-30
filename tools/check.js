@@ -5,6 +5,7 @@
  *
  *   node tools/check.js due [дней]   концерты ближайших дней (по умолчанию 28)
  *   node tools/check.js week         что уже есть и чего не хватает, для большой проверки
+ *   node tools/check.js new          имена, которые искать не надо: на сайте, отклонены, уже предложены
  *   node tools/check.js show "Muse"  полная запись концерта или фестиваля
  *   node tools/check.js validate     ошибки в данных; запускать перед каждым коммитом
  */
@@ -58,7 +59,18 @@ function week() {
     const trips = upcoming('ES').filter((x) => !isFest(x) && !here.has(x.artist));
     say('Испания, «worth the trip»: нет площадки, поэтому нет и страницы', trips.filter((x) => !x.venue && !x.venues));
     say('Испания, «worth the trip»: нет цены, факта или истории приездов', trips.filter((x) => !x.price || !facts.artists[x.artist] || !live[x.artist]));
+    const looks = json('looks.json');
+    say('Нет обложки (looks.json), сказать Марку', [...upcoming('PT'), ...upcoming('ES')].filter((x) => !looks[name(x)] && !(isFest(x) ? false : x.artist.split(', ').some((n) => looks[n]))));
     say('Нет факта, поэтому нет и страницы', pt.filter((x) => !facts.artists[x.artist]));
+}
+
+function known() {
+    const doc = fs.readFileSync(path.join(ROOT, 'docs/check.md'), 'utf8');
+    for (const c of ['PT', 'ES']) console.log(`# ${c}, на сайте\n${[...new Set(upcoming(c).map((x) => `${name(x)} (${x.city || (venues[x.venue] || {}).city || '?'})`))].join(', ')}`);
+    console.log('\n# Не предлагать');
+    for (const l of doc.split('\n')) if (/^\*\*(Марк отказался|Видел и пока)/.test(l)) console.log(l);
+    console.log('\n# Уже предложены Марку, повторно не писать');
+    for (const [n, x] of Object.entries(json('seen.json'))) console.log(`${x.on} ${n}: ${x.what}`);
 }
 
 function show(q) {
@@ -110,6 +122,7 @@ function validate() {
         if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
         if (a.setlist && (!day(a.setlist.date) || !a.setlist.url || !a.setlist.songs.length)) errors.push(`live ${n}: сетлист неполный`);
     }
+    for (const [n, x] of Object.entries(json('seen.json'))) if (!day(x.on) || !x.what) errors.push(`seen ${n}: нужны on и what`);
     if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
     console.log(`Данные в порядке: PT ${lists.PT.length}, ES ${lists.ES.length}`);
 }
@@ -117,6 +130,7 @@ function validate() {
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'due') due(Number(arg) || 28);
 else if (cmd === 'week') week();
+else if (cmd === 'new') known();
 else if (cmd === 'show' && arg) show(arg);
 else if (cmd === 'validate') validate();
-else { console.error('Команды: due [дней] | week | show "имя" | validate'); process.exit(1); }
+else { console.error('Команды: due [дней] | new | week | show "имя" | validate'); process.exit(1); }
