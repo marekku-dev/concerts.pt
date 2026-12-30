@@ -4,7 +4,7 @@
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
-import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, goingButton, goingCard, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
@@ -45,7 +45,7 @@ export function artistPages(l) {
         const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
         const button = past ? '' : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
         const lineup = e.fest ? card(T[l].lineup, e.concerts.map((c) => `<div class="page-row"><div class="concert-row"><h3>${esc(c.artist)}</h3><p class="page-date">${formatDates(c.dates, l)}</p></div>${(c.support || []).length ? `<p class="support">${c.support.map(esc).join(', ')}</p>` : ''}</div>`).join('\n\t\t')) : '';
-        const know = [e.fact && e.fact[l] ? `<p>${esc(e.fact[l])}</p>` : '', lastTime(e, l)].filter(Boolean).join('\n\t\t');
+        const know = [e.fact && e.fact[l] ? `<p>${esc(e.fact[l])}</p>` : '', past ? '' : lastTime(e, l)].filter(Boolean).join('\n\t\t');
         const fact = know ? card(T[l].know, know, 'page-fact page-know') : '';
         // Дату проверки (note.checked) и возраст (info.age) пока не выводим:
         // данные остаются в concerts.json, место на странице ещё не выбрано.
@@ -57,7 +57,11 @@ export function artistPages(l) {
         const t0 = Date.parse(e.dates[0]);
         const near = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0))
             .filter((x, i, all) => !abroad || all.findIndex((y) => y.key === x.key) === i).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
-        const also = nearCard(near, l);
+        const also = nearCard(near, l, past ? T[l].comingUp : undefined);
+        // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
+        const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
+        const body = past ? [setlistCard(e, l, true), videoCard(e, l), lineup, fact, thanks, also]
+            : [goingCard(e, l), lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
@@ -71,8 +75,8 @@ export function artistPages(l) {
             facts: `<dl>
 			${rows}
 		</dl>
-		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), past ? '' : setlistCard(e, l), videoCard(e, l), past || abroad ? '' : spainCard(inSpain(e), l), also].filter(Boolean).join('\n\n\t'),
+		${[evening, button, past ? '' : goingButton(e, l), note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
+            body: body.filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }

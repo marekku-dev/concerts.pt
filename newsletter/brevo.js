@@ -1,5 +1,6 @@
 /*
- * Brevo для функций Netlify. Создаёт только черновики: отправляет их Марк сам.
+ * Brevo для функций Netlify. Рассылки — только черновики, отправляет их Марк сам.
+ * Само уходит одно письмо: накануне концерта тем, кто его попросил (sendEach).
  *
  * Переменные окружения (Netlify → Environment variables):
  *   BREVO_API_KEY  — обязательно
@@ -23,22 +24,32 @@ async function api(method, route, body) {
     return data;
 }
 
+const sender = () => ({ name: env('SENDER_NAME', 'Concerts in Portugal'), email: env('SENDER_EMAIL', 'info@concerts.pt') });
+
 // Названия последних ста кампаний, в любом состоянии
 const campaignNames = async () => ((await api('GET', '/emailCampaigns?limit=100&excludeHtmlContent=true')).campaigns || []).map((c) => c.name);
 
 // Без scheduledAt кампания остаётся черновиком
 const createDraft = ({ name, subject, html }) => api('POST', '/emailCampaigns', {
     name, subject, htmlContent: html,
-    sender: { name: env('SENDER_NAME', 'Concerts in Portugal'), email: env('SENDER_EMAIL', 'info@concerts.pt') },
+    sender: sender(),
     recipients: { listIds: [Number(env('BREVO_LIST_ID', '2'))] },
 });
 
-function loadEvents() {
+function load(name) {
     const found = [process.cwd(), __dirname, path.join(__dirname, '..'), path.join(__dirname, '../..')]
-        .flatMap((d) => [path.join(d, 'newsletter/events.json'), path.join(d, 'events.json')]).find((p) => fs.existsSync(p));
-    if (!found) throw new Error('newsletter/events.json not found');
+        .flatMap((d) => [path.join(d, 'newsletter', name), path.join(d, name)]).find((p) => fs.existsSync(p));
+    if (!found) throw new Error(`newsletter/${name} not found`);
     return JSON.parse(fs.readFileSync(found, 'utf8'));
 }
+
+const loadEvents = () => load('events.json');
+
+// Личное письмо каждому адресу: получатели друг друга не видят
+const sendEach = (emails, { subject, html }) => api('POST', '/smtp/email', {
+    sender: sender(), subject, htmlContent: html,
+    messageVersions: emails.map((email) => ({ to: [{ email }] })),
+});
 
 // Обёртка функции: пишет итог в лог Netlify
 const run = (job) => async () => {
@@ -52,4 +63,4 @@ const run = (job) => async () => {
     }
 };
 
-module.exports = { campaignNames, createDraft, env, loadEvents, run };
+module.exports = { campaignNames, createDraft, env, load, loadEvents, run, sendEach };

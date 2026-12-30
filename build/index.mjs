@@ -12,7 +12,7 @@ import { venuePages } from './pages/venues.mjs';
 import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
-import { mailEvents } from './mail.mjs';
+import { goingMails, mailEvents } from './mail.mjs';
 import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
@@ -51,5 +51,6 @@ ${urls.filter((u) => u !== '/').map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\
 
 // Те же концерты для писем: отсюда их берут функции Netlify
 fs.writeFileSync(path.join(ROOT, 'newsletter/events.json'), JSON.stringify(mailEvents(), null, 1));
+fs.writeFileSync(path.join(ROOT, 'newsletter/going.json'), JSON.stringify(goingMails()));
 
 console.log(`[build] Готово: dist/, страниц — ${urls.length}`);

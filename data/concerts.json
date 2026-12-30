@@ -19,6 +19,10 @@
       "support": [
         "Marmozets"
       ],
+      "tip": {
+        "en": "Your ticket is in the MEO Blueticket app: download it at home and charge your phone.",
+        "pt": "O bilhete está na app MEO Blueticket: descarregue-o em casa e carregue o telemóvel."
+      },
       "age": 6,
       "expected": {
         "set": "21:15",

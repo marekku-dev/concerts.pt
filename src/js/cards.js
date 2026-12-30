@@ -1,4 +1,6 @@
 // Списки концертов. Разметка приходит готовой из сборки, здесь только поведение.
+import { load, save } from './store.js';
+import { UI } from './ui.js';
 
 // Прошедшее убираем сразу, не дожидаясь новой публикации. Если прошло всё
 // (страница старого месяца), список оставляем как есть.
@@ -23,6 +25,23 @@ if (rows.some((el) => !past(el))) {
     const first = list && !list.querySelector('.expanded') && list.querySelector(':is(.concert, .festival-block):not(.trips *)');
     if (first) first.classList.add('expanded');
 }
+
+// Отметка «new»: концерты, которых не было в прошлый визит. Список виденных хранит
+// браузер, обновляет его главная. Визит считаем новым после шести часов тишины,
+// чтобы отметки не пропали, пока человек ходит по сайту. В первый раз не отмечаем ничего.
+const home = !document.querySelector('.page-back');
+const listed = [...document.querySelectorAll('.cards [data-id]')];
+const ids = (el) => el.dataset.id.split(' ');
+const seen = load('seen');
+if (seen) {
+    const unseen = listed.flatMap(ids).filter((id) => !seen.ids.includes(id));
+    const back = Date.now() - seen.at > 6 * 36e5;
+    const fresh = home ? [...new Set([...(back ? [] : seen.fresh), ...unseen])] : seen.fresh;
+    listed.filter((el) => ids(el).some((id) => fresh.includes(id))).forEach((el) => {
+        el.querySelector('h3').insertAdjacentHTML('beforeend', `<span class="last-in-pt">${UI.isNew}</span>`);
+    });
+    if (home) save('seen', { at: Date.now(), fresh, ids: listed.flatMap(ids) });
+} else if (home) save('seen', { at: Date.now(), fresh: [], ids: listed.flatMap(ids) });
 
 // Градиент артиста: сначала грузим картинку, потом плавно проявляем вместе
 // с цветом текста. Пока её нет, карточка обычная серая.

@@ -37,15 +37,19 @@ export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w,
 	</section>`;
 }).join('\n\n\t');
 
-// Сетлист свёрнут: не все хотят знать заранее, что будет
-export const setlistCard = (e, l) => (e.live || []).filter((w) => w.setlist).map((w) => {
+// Сетлист свёрнут: не все хотят знать заранее, что будет.
+// После концерта (past) — только сетлист того самого вечера, сразу раскрытый.
+export const setlistCard = (e, l, past) => (e.live || []).filter((w) => w.setlist && (!past || e.dates.includes(w.setlist.date))).map((w, k, all) => {
     const s = w.setlist;
     const list = (songs, from = 1) => `<ol start="${from}">${songs.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>`;
+    const songs = `${list(s.songs)}${s.encore ? `
+			<p>${T[l].encore}</p>
+			${list(s.encore, s.songs.length + 1)}` : ''}`;
+    if (past) return card(`${T[l].played}${all.length > 1 ? `: ${esc(w.name)}` : ''}`, `<div class="setlist-songs">${songs}</div>
+		<p class="page-more"><a href="${esc(s.url)}" target="_blank" rel="noopener">setlist.fm</a></p>`, 'page-setlist');
     return card(T[l].setlist, `<p class="setlist-from">${esc(s.tour)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.city)}, ${formatDates([s.date], l, { long: true })}</a></p>
 		<details>
 			<summary><span class="closed">${T[l].showSongs}</span><span class="opened">${T[l].hideSongs}</span></summary>
-			${list(s.songs)}${s.encore ? `
-			<p>${T[l].encore}</p>
-			${list(s.encore, s.songs.length + 1)}` : ''}
+			${songs}
 		</details>`, 'page-setlist');
 }).join('\n\n\t');

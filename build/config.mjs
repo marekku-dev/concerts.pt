@@ -16,7 +16,8 @@ export const AREAS = {
     porto: { cities: ['Porto', 'Matosinhos'], slug: { en: 'porto', pt: 'porto' }, name: { en: 'Porto', pt: 'Porto' } },
 };
 
-export const today = new Date().toISOString().slice(0, 10);
+// TODAY=2027-01-11 npm run build — посмотреть сайт таким, каким он будет в этот день
+export const today = process.env.TODAY || new Date().toISOString().slice(0, 10);
 
 export const readJSON = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'));
 

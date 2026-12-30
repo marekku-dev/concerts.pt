@@ -16,6 +16,10 @@
     "getHome": {
       "en": "The metro normally runs until 1 am. After that there are night buses 208 and 210.",
       "pt": "O metro funciona normalmente até à 1h00. Depois há os autocarros noturnos 208 e 210."
+    },
+    "rules": {
+      "en": "Bags up to A4 are usually fine, bigger ones and backpacks may be turned away. Leave food, bottles, cans, umbrellas, selfie sticks and professional cameras at home. There's a cloakroom.",
+      "pt": "Malas até ao tamanho A4 costumam passar; maiores e mochilas podem ficar à porta. Deixe em casa comida, garrafas, latas, guarda-chuvas, paus de selfie e câmaras profissionais. Há bengaleiro."
     }
   },
   "estadio-da-luz": {
@@ -99,6 +103,10 @@
     "getHome": {
       "en": "The metro normally runs until 1 am.",
       "pt": "O metro funciona normalmente até à 1h00."
+    },
+    "rules": {
+      "en": "There's a cloakroom, €1 per item. Food and drink from outside aren't allowed, and once you leave you can't come back in.",
+      "pt": "Há bengaleiro, a €1 por peça. Não pode levar comida nem bebida, e quem sai já não volta a entrar."
     }
   },
   "lav-lisboa-ao-vivo": {

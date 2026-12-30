@@ -31,6 +31,10 @@ const span = (x) => { const d = [...new Set(dates(x))]; return d.length > 2 ? `$
 const upcoming = (c) => lists[c].filter((x) => last(x) >= today);
 
 function due(days) {
+    // Назавтра после концерта на странице должен появиться сетлист того вечера
+    const happened = lists.PT.filter((x) => !isFest(x) && facts.artists[x.artist] && last(x) < today && last(x) >= plus(-7)
+        && x.artist.split(', ').some((n) => !dates(x).includes(((live[n] || {}).setlist || {}).date)));
+    if (happened.length) console.log(`# Уже прошли, нет сетлиста того вечера (live.json)\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
     const till = plus(days);
     for (const c of ['PT', 'ES']) for (const x of upcoming(c).filter((e) => dates(e)[0] <= till)) {
         console.log([c, span(x), name(x), place(x), x.price || x.pricing || 'цены нет', x.link].join(' | '));

@@ -4,7 +4,7 @@ import { T } from './strings.mjs';
 import { cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML } from '../src/shared/card.js';
 import { allDates, groupTours } from '../src/shared/tours.js';
-import { clock, esc, url } from './util.mjs';
+import { clock, esc, slugify, url } from './util.mjs';
 
 // Белая карточка с серым заголовком
 export const card = (title, body, cls = '') => `<section class="month-group${cls && ' ' + cls}">
@@ -14,7 +14,7 @@ export const card = (title, body, cls = '') => `<section class="month-group${cls
 
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
-    until: e.until,
+    until: e.until, id: e.slug ? e.slug.en : `${slugify(e.key)}-${e.dates[0]}`,
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
     artist: esc(e.name), nameLink: true,
     dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
@@ -25,10 +25,10 @@ const listItem = (e, l) => ({
 
 // Карточка списка: по клику раскрывается, внутри градиент артиста
 const lastDay = (item) => allDates(item).pop();
-const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
+const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} ${item.id || item.stops ? `data-id="${(item.stops || [item]).map((s) => s.id).join(' ')}" ` : ''}data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
 
 // Карточка с соседними концертами на странице концерта
-export const nearCard = (list, l) => (list.length ? card(T[l].also, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
+export const nearCard = (list, l, title = T[l].also) => (list.length ? card(title, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
 
 // Недавно объявленные концерты над списком: две белые плитки, ведут на страницу концерта.
 // Градиент артиста проступает по наведению.
@@ -86,6 +86,32 @@ export const thereCard = (places, l) => {
     const one = (v) => `<p>${places.length > 1 ? `<span>${esc(cityName(v.city, l))}</span><br>` : ''}${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>
 		<p class="page-more"><a href="${esc(v.mapLink)}" target="_blank" rel="noopener">${esc(v.name)} ${T[l].onMap}</a></p>`;
     return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact') : '';
+};
+
+// «I'm going»: кнопка в верхней карточке и форма письма накануне под ней.
+// Обе спрятаны, их показывает src/js/going.js. Фестиваль — одна запись на все дни.
+const nights = (e) => (e.fest ? [{ date: e.dates[0], city: '' }] : e.stops.flatMap((s) => s.dates.map((date) => ({ date, city: s.city }))));
+export const goingButton = (e, l) => {
+    const data = { id: e.slug.en, name: e.fest ? e.key : e.name, url: { en: url('en', e.slug.en), pt: url('pt', e.slug.pt) }, nights: nights(e).map((n) => n.date), last: e.fest ? e.last : '' };
+    return `<button type="button" class="page-button going${e.price === 'Sold out' ? ' main' : ''}" aria-pressed="false" data-going="${esc(JSON.stringify(data))}" hidden>${T[l].going}<svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5"/></svg></button>
+		<script type="module" src="/js/going.js"></script>`;
+};
+export const goingCard = (e, l) => {
+    const all = nights(e);
+    const pick = all.length > 1 ? `<fieldset class="going-nights">
+				<legend>${T[l].whichNight}</legend>
+				${all.map((n) => `<label><input type="radio" name="night" value="${n.date}"><span>${formatDates([n.date], l)}${e.stops.length > 1 ? `, ${esc(cityName(n.city, l))}` : ''}</span></label>`).join('\n\t\t\t\t')}
+			</fieldset>` : '';
+    return `<section class="month-group going-card" hidden>
+		<h2 class="month-heading">${T[l].nightBefore}</h2>
+		${pick}
+		<p>${T[l].nightText}</p>
+		<form class="subscribe-form" novalidate>
+			<input type="email" name="email" class="subscribe-input" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+			<button type="submit" class="subscribe-button">${T[l].emailMe}</button>
+		</form>
+		<p class="subscribe-message" role="status" aria-live="polite"></p>
+	</section>`;
 };
 
 // Площадка ссылкой: на свою страницу, а если её нет — на карту

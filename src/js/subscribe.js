@@ -10,7 +10,7 @@ const SUBSCRIBE_ENDPOINT = IS_LOCAL
     : '/.netlify/functions/subscribe';
 
 function initSubscribeForm() {
-    const form = document.querySelector('.subscribe-form');
+    const form = document.querySelector('.subscribe .subscribe-form');
     if (!form) return;
 
     const input = form.querySelector('.subscribe-input');
