@@ -30,6 +30,27 @@
 	text-decoration: none;
 }
 
+/* Язык: текущий чёрный, второй серый. Поля невидимые, чтобы легко попасть пальцем */
+.langs {
+	margin-left: auto;
+	color: #b3b3b3;
+}
+
+.langs span {
+	color: #000;
+}
+
+.langs a {
+	display: inline-block;
+	margin: -10px -12px -10px 0;
+	padding: 10px 12px 10px 0;
+}
+
+.langs a:first-child {
+	margin: -10px 0 -10px -12px;
+	padding: 10px 0 10px 12px;
+}
+
 .page-row {
 	padding: 8px 0;
 }

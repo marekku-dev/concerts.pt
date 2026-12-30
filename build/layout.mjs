@@ -16,6 +16,9 @@ const nav = (l, alt, home) => `<nav class="page-nav">
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
+// Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
+const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('/')}</div>`;
+
 export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
@@ -55,15 +58,15 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<script defer src="/js/analytics.js"></script>
 </head>
 
-<body>
+<body${home ? ' class="home"' : ''}>
 
 <div class="wrapper">
 
-	${home ? '' : `<nav class="page-back">
-		<a href="${url(l)}"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h11"/></svg>${T[l].allConcerts}</a>${crumbs.map((c) => `
-		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
+	<nav class="page-back">
+		${home ? '' : `<a href="${url(l)}"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h11"/></svg>${T[l].allConcerts}</a>
+		`}${langs(l, alt)}
 	</nav>
-`}
+
 	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}${look ? ` mesh ${look.text}" style="background-color: ${look.base}; background-image: url(/img/mesh/${look.file}.webp)` : ''}">
 		<h1>${esc(h1)}</h1>${tour ? `
 		<p class="tour">${esc(tour)}</p>` : ''}${intro ? `

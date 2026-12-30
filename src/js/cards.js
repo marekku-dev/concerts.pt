@@ -29,7 +29,7 @@ if (rows.some((el) => !past(el))) {
 // Отметка «new»: концерты, которых не было в прошлый визит. Список виденных хранит
 // браузер, обновляет его главная. Визит считаем новым после шести часов тишины,
 // чтобы отметки не пропали, пока человек ходит по сайту. В первый раз не отмечаем ничего.
-const home = !document.querySelector('.page-back');
+const home = document.body.matches('.home');
 const listed = [...document.querySelectorAll('.cards [data-id]')];
 const ids = (el) => el.dataset.id.split(' ');
 const seen = load('seen');
