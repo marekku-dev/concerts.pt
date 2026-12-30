@@ -59,9 +59,13 @@ export function monthCards(list, l, trips = []) {
 	</div>`;
 }
 
-// Как добраться до площадки
-export const thereCard = (v, l, link) => (v && v.getThere ? card(T[l].there, `<p>${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>${link && v.page ? `
-		<p class="page-more"><a href="${url(l, v.page)}">${T[l].allAt} ${esc(v.name)}</a></p>` : ''}`, 'page-fact') : '');
+// Как добраться до площадки, со ссылкой на карту
+export const thereCard = (v, l) => (v && v.getThere ? card(T[l].there, `<p>${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>
+		<p class="page-more"><a href="${esc(v.mapLink)}" target="_blank" rel="noopener">${esc(v.name)} ${T[l].onMap}</a></p>`, 'page-fact') : '');
+
+// Площадка ссылкой: на свою страницу, а если её нет — на карту
+export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
+    : map ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
 
 // График вечера: двери, разогрев, артист, конец. Колонки пропорциональны времени.
 // info.expected (set, end) — оценка по setlist.fm, выводится со знаком «~».

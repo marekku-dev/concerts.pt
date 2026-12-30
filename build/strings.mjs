@@ -1,7 +1,7 @@
 // Подписи на собранных страницах
 export const T = {
     en: {
-        home: 'Concerts in Portugal', homeIntro: 'Hey! Aggregator sites make it far too easy to miss a great show. So here\'s a hand-picked list of major international artists performing in Portugal this year – all in one place.', allConcerts: 'All concerts', doors: 'Doors', start: 'Starts', opener: 'Support', end: 'End', later: 'Later', there: 'Getting there', allAt: 'All concerts at', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price',
+        home: 'Concerts in Portugal', homeIntro: 'Hey! Aggregator sites make it far too easy to miss a great show. So here\'s a hand-picked list of major international artists performing in Portugal this year – all in one place.', allConcerts: 'All concerts', doors: 'Doors', start: 'Starts', opener: 'Support', end: 'End', later: 'Later', there: 'Getting there', onMap: 'on Google Maps', venues: 'By venue', tickets: 'Get tickets', soldOut: 'Sold out', date: 'Date', dates: 'Dates', place: 'Where', price: 'Price',
         lastTime: 'Last time in Portugal', firstTime: 'First time in Portugal.', never: 'No shows in Portugal yet.', setlist: 'Setlist', showSongs: 'show songs', hideSongs: 'hide songs', encore: 'Encore', calendar: 'add to calendar:',
         know: 'Good to know', alsoSpain: 'Also in Spain', trip: 'worth the trip to Spain', also: 'Also around then', byMonth: 'By month', lineup: 'Line-up', past: 'This one has already happened.', spain: 'Spain', other: 'Português',
         subTitle: 'Get the monthly heads-up',
@@ -10,7 +10,7 @@ export const T = {
         subBtn: 'Subscribe', support: 'Support us on',
     },
     pt: {
-        home: 'Concertos em Portugal', homeIntro: 'Nos agregadores é fácil perder um grande concerto. Por isso, aqui está uma lista escolhida à mão dos grandes artistas internacionais que tocam em Portugal este ano, tudo num só sítio.', allConcerts: 'Todos os concertos', doors: 'Portas', start: 'Início', opener: 'Primeira parte', end: 'Fim', later: 'A seguir', there: 'Como chegar', allAt: 'Todos os concertos:', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço',
+        home: 'Concertos em Portugal', homeIntro: 'Nos agregadores é fácil perder um grande concerto. Por isso, aqui está uma lista escolhida à mão dos grandes artistas internacionais que tocam em Portugal este ano, tudo num só sítio.', allConcerts: 'Todos os concertos', doors: 'Portas', start: 'Início', opener: 'Primeira parte', end: 'Fim', later: 'A seguir', there: 'Como chegar', onMap: 'no Google Maps', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço',
         lastTime: 'Última vez em Portugal', firstTime: 'Primeira vez em Portugal.', never: 'Ainda sem concertos em Portugal.', setlist: 'Alinhamento', showSongs: 'ver músicas', hideSongs: 'esconder músicas', encore: 'Encore', calendar: 'adicionar ao calendário:',
         know: 'Bom saber', alsoSpain: 'Também em Espanha', trip: 'vale a viagem a Espanha', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Receba o resumo do mês',

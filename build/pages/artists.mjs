@@ -4,7 +4,7 @@
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
-import { card, festPricing, nearCard, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
@@ -31,9 +31,9 @@ export function artistPages(l) {
         const price = priceText(e.price, l);
         const sold = e.price === 'Sold out';
         const cell = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
-        const whereHtml = (city) => { const t = esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')); return e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">${t}</a>` : t; };
+        const whereHtml = (city) => placeLink(esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')), e.guide, e.map, l);
         const rows = [
-            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br><a href="${esc(s.guide.mapLink)}" target="_blank" rel="noopener">${esc(s.guide.name)}</a>` : '') + (s.start ? `<br>${clock(s.start, l)}` : '')))
+            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${placeLink(esc(s.guide.name), s.guide, s.guide.mapLink, l)}` : '') + (s.start ? `<br>${clock(s.start, l)}` : '')))
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
             // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
             e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
@@ -74,7 +74,7 @@ export function artistPages(l) {
 			${rows}
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
+            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l), fact, also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }
