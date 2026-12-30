@@ -128,6 +128,7 @@
   },
   {
     "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
     "dates": [
       "2027-04-02",
       "2027-04-04"
@@ -163,6 +164,7 @@
   },
   {
     "artist": "Thirty Seconds to Mars",
+    "tour": "A Beautiful Lie vs This Is War",
     "dates": [
       "2027-04-06"
     ],
@@ -184,6 +186,7 @@
   },
   {
     "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
     "dates": [
       "2027-04-06",
       "2027-04-07"
@@ -445,6 +448,7 @@
   },
   {
     "artist": "Patti Smith",
+    "tour": "Patti Smith Quartet",
     "dates": [
       "2027-06-15"
     ],
@@ -522,6 +526,7 @@
   },
   {
     "artist": "James Blunt",
+    "tour": "Airplane Mode Tour",
     "dates": [
       "2027-07-01"
     ],
@@ -542,6 +547,7 @@
   },
   {
     "artist": "James Blunt",
+    "tour": "Airplane Mode Tour",
     "dates": [
       "2027-07-02"
     ],
