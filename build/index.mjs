@@ -13,6 +13,7 @@ import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
 import { mailEvents } from './mail.mjs';
+import { demoPage } from './pages/demo.mjs';
 import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
@@ -26,7 +27,7 @@ function copy(from, to) {
 }
 copy('src/static', '.');
 // Стили склеиваем в один файл, порядок важен
-write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
+write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages', 'timetable'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
 copy('src/js', 'js');
 
 for (const l of ['en', 'pt']) {
@@ -37,6 +38,8 @@ for (const l of ['en', 'pt']) {
     artistPages(l);
     archivePage(l);
 }
+// Проба расписания фестиваля: только на localhost (npm run dev), в готовый сайт не попадает
+if (process.env.DEMO) demoPage();
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

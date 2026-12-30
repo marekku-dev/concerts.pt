@@ -1,0 +1,209 @@
+/* Расписание фестиваля по сценам (build/timetable.mjs) */
+.timetable {
+	--px: 1.1px; /* высота минуты */
+	--hour: 28px;
+	--soft: #b3b3b3;
+}
+
+.tt-days {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 5px;
+	padding: 8px 0 10px;
+}
+
+.tt-days button {
+	padding: 6px 11px;
+	border: 0;
+	border-radius: 8px;
+	background: #f7f7f7;
+	color: #000;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.tt-days [aria-pressed="true"] {
+	background: #000;
+	color: #fff;
+}
+
+.tt-link {
+	display: block;
+	margin: 0 auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--soft);
+	font-family: inherit;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.tt-earlier {
+	margin-bottom: 12px;
+}
+
+.tt-all {
+	margin-top: 14px;
+}
+
+.timetable [hidden] {
+	display: none;
+}
+
+.tt-day {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--hour) var(--four);
+	transition: grid-template-columns var(--open);
+}
+
+.tt-day h3 {
+	align-self: end;
+	overflow: hidden;
+}
+
+/* Отступ внутри: у спрятанной колонки ширина ноль, и от имени не должно остаться полоски */
+.tt-day h3 span {
+	display: block;
+	padding: 0 2px 8px 4px;
+	color: #767676;
+	font-size: 12px;
+	line-height: 14px;
+}
+
+.tt-hours,
+.tt-day ul {
+	position: relative;
+	height: calc((var(--to) - var(--from)) * var(--px) + 6px);
+	margin: 0;
+	list-style: none;
+}
+
+.tt-hours span {
+	position: absolute;
+	top: calc((var(--a) - var(--from)) * var(--px) - 7px);
+	color: var(--soft);
+	font-size: 11px;
+	line-height: 14px;
+}
+
+.tt-day ul {
+	overflow: hidden;
+	z-index: 1;
+}
+
+.tt-day li {
+	position: absolute;
+	top: calc(max(var(--a) - var(--from), 0) * var(--px));
+	left: 0;
+	right: 2px;
+	height: calc((var(--b) - max(var(--a), var(--from))) * var(--px) - 2px);
+	padding: 4px 1px 4px 4px;
+	overflow: hidden;
+	border-radius: 6px;
+	background: #f4f4f4;
+	color: #000;
+}
+
+.tt-day li span {
+	display: block;
+	font-size: 12px;
+	line-height: 14px;
+}
+
+.tt-day .gone {
+	background: none;
+	color: var(--soft);
+}
+
+/* Кто на сцене сейчас — в цветах фестиваля */
+.tt-day .live {
+	background: var(--base) var(--mesh) 78% 12% / 420px;
+}
+
+.timetable.white .live {
+	color: #fff;
+}
+
+/* Линия времени идёт под карточками, чтобы не зачёркивать имена */
+.tt-now {
+	position: absolute;
+	left: 0;
+	right: 2px;
+	bottom: calc((var(--to) - var(--a)) * var(--px) + 5px);
+	height: 2px;
+	background: #000;
+}
+
+.tt-now b {
+	position: absolute;
+	top: -9px;
+	left: -6px;
+	z-index: 2;
+	padding: 2px 4px;
+	border-radius: 6px;
+	background: #000;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 400;
+	line-height: 16px;
+}
+
+/* Телефон: влезает пять сцен. Их больше — после раскрытия листается вбок. */
+@media (max-width: 768px) {
+	.timetable {
+		padding-right: 6px;
+	}
+
+	.tt-day {
+		grid-template-columns: var(--hour) var(--five);
+	}
+
+	.expanded .tt-scroll {
+		overflow-x: auto;
+	}
+
+	.expanded .tt-day {
+		grid-template-columns: var(--hour) var(--every);
+		min-width: calc(var(--hour) + 66px * var(--stages, 5));
+	}
+}
+
+/* Компьютер: по клику карточка выходит за колонку, как видео */
+@media (min-width: 769px) {
+	.timetable {
+		--wide: min(800px, 100vw - 48px);
+		width: 100%;
+		padding-right: 10px;
+		transition: width var(--open), margin-left var(--open);
+	}
+
+	.timetable.expanded {
+		width: var(--wide);
+		margin-left: calc(50% - var(--wide) / 2);
+	}
+
+	.expanded .tt-day {
+		grid-template-columns: var(--hour) var(--every);
+	}
+}
+
+@media (hover: hover) {
+	.tt-link:hover {
+		color: #000;
+	}
+
+	.tt-days button:not([aria-pressed="true"]):hover {
+		background: #ebebeb;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.timetable,
+	.tt-day {
+		transition: none;
+	}
+}
