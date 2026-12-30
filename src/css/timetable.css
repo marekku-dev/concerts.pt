@@ -5,60 +5,63 @@
 	--days: 32px;
 }
 
-/* Дни стоят над именами сцен и вместе с ними остаются наверху */
-.tt-days {
+/* Строка над именами сцен: слева дни, справа ссылки. Вместе с именами остаётся наверху */
+.tt-bar {
 	position: sticky;
 	top: 0;
 	z-index: 5;
 	display: flex;
-	gap: 16px;
+	justify-content: space-between;
 	box-sizing: border-box;
 	height: var(--days);
 	margin: -6px -12px 0;
-	padding: 0 17px; /* поле карточки и отступ имён сцен */
+	padding: 0 16px 0 17px; /* поле карточки и отступы имён сцен и часов */
 	background: #fff;
 }
 
-.tt-days button {
+.tt-days,
+.tt-links {
+	display: flex;
+	gap: 16px;
+}
+
+.tt-links {
+	margin-left: auto;
+}
+
+/* Нажимать можно на всю высоту строки */
+.tt-bar button,
+.tt-bar a {
+	display: block;
 	margin: 0 -8px;
-	padding: 4px 8px 0;
+	padding: 10px 8px 8px;
 	border: 0;
 	background: none;
 	color: var(--soft);
 	font-family: inherit;
 	font-size: 12px; /* как имена сцен */
 	line-height: 14px;
+	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
 }
 
-.tt-days [aria-pressed="true"] {
+.tt-links button,
+.tt-links a {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
+.tt-bar [aria-pressed="true"] {
 	color: #000;
 }
 
-.tt-days ~ .tt-day .tt-heads {
-	top: calc(var(--days) - 1px); /* пиксель внахлёст, чтобы между ними не было щели */
-}
-
-.tt-link {
-	display: block;
-	margin: 0 auto;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--soft);
-	font-family: inherit;
-	text-decoration: underline dotted;
-	text-underline-offset: 3px;
-	cursor: pointer;
-}
-
-.tt-all {
-	margin-top: 14px;
-}
-
-.timetable .page-more {
-	margin-top: 14px;
+/* Самые узкие телефоны */
+@media (max-width: 350px) {
+	.tt-days,
+	.tt-links {
+		gap: 10px;
+	}
 }
 
 .timetable [hidden] {
@@ -76,7 +79,7 @@
 /* Имена сцен остаются наверху, пока листаешь расписание */
 .tt-heads {
 	position: sticky;
-	top: 0;
+	top: calc(var(--days) - 1px); /* пиксель внахлёст, чтобы между ними не было щели */
 	z-index: 4;
 	margin: 0 -12px;
 	padding: 6px 12px;
@@ -218,8 +221,8 @@
 }
 
 @media (hover: hover) {
-	.tt-link:hover,
-	.tt-days button:hover {
+	.tt-bar button:hover,
+	.tt-bar a:hover {
 		color: #000;
 	}
 }
@@ -230,3 +233,4 @@
 		transition: none;
 	}
 }
+
