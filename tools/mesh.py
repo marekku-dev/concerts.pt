@@ -5,11 +5,16 @@
   python3 tools/mesh.py          нарисовать все
   python3 tools/mesh.py muse     только одного артиста
 
-Имя в LOOKS это имя артиста латиницей через дефис. Результат кладём в git:
+Цвета и форма: data/looks.json, ключ — имя артиста как в concerts.json.
+text: white или black, base: цвет под текстом, points: пятна [x, y, цвет, радиус, сила]
+в долях карточки. Слева и внизу стоит текст, там пятен быть не должно.
+Другой рисунок из тех же цветов: поменять seed. Результат кладём в git:
   src/static/img/mesh/<имя>.webp   фон карточки на странице
   build/og/mesh/<имя>.jpg          фон картинки для чата
 Нужны numpy и Pillow. На сборку сайта скрипт не влияет.
 """
+import json
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -17,19 +22,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Цвета с афиши тура. Точка: x, y (доли карточки), цвет, радиус, сила.
-# Слева и внизу стоит белый текст, там должно оставаться темно.
-LOOKS = {
-    # The Wow! Signal: чёрный космос, алый луч, белое свечение планеты
-    'muse': {
-        'dark': '#070305', 'seed': 8, 'warp': .22, 'freq': 1.7,
-        'points': [
-            (.98, .28, '#e4032b', .2, 4), (.78, .14, '#e4032b', .2, 4), (.66, .27, '#ff5a3c', .12, 4),
-            (.92, .38, '#ffd9cc', .08, 5), (.36, .3, '#7d0019', .2, 1.6), (1, 0, '#7d0019', .18, 3),
-        ],
-    },
-}
-# Тёмные точки под текстом, общие для всех
+LOOKS = json.loads((ROOT / 'data/looks.json').read_text())
+# Точки спокойного фона под текстом, общие для всех
 CALM = [(0, .05, .3, 1.2), (.25, 0, .22, 1), (0, .5, .26, 1.2), (0, 1, .5, 1.6), (.5, 1, .5, 1.6),
         (1, 1, .5, 1.6), (.5, .76, .3, 1.3), (1, .78, .28, 1.3)]
 
@@ -64,7 +58,7 @@ def mesh(look, X, Y):
     fade = smooth((.66 - Y) / .25)  # к нижней половине с текстом изгибы гаснут
     u, v = X + (u - X) * fade, Y + (v - Y) * fade
     total, color = np.zeros(X.shape), np.zeros(X.shape + (3,))
-    for px, py, c, r, w in [(x, y, look['dark'], r, w) for x, y, r, w in CALM] + look['points']:
+    for px, py, c, r, w in [(x, y, look['base'], r, w) for x, y, r, w in CALM] + look['points']:
         d = ((u - px) ** 2 + (v - py) ** 2) / r ** 2
         z = w * np.exp(-1.15 * d) + w * 1e-4 / (d + .1)
         total += z
@@ -77,7 +71,8 @@ def grid(w, h):
     return x / (w - 1), y / (h - 1)
 
 
-for name, look in LOOKS.items():
+for artist, look in LOOKS.items():
+    name = re.sub(r'[^a-z0-9]+', '-', artist.lower()).strip('-')
     if len(sys.argv) > 1 and name not in sys.argv[1:]:
         continue
     card = ROOT / f'src/static/img/mesh/{name}.webp'
@@ -89,6 +84,6 @@ for name, look in LOOKS.items():
     X, Y = grid(1200, 630)
     field = mesh(look, .30 + (X - .36) * 1.10, .0 + Y * .62)
     keep = smooth((X - .30) / .34)[..., None]
-    field = lab(look['dark']) * (1 - keep) + field * keep
+    field = lab(look['base']) * (1 - keep) + field * keep
     noise = np.random.default_rng(1).normal(0, .35, X.shape)[..., None]  # против полос
     Image.fromarray((rgb(field) + noise).round().clip(0, 255).astype('uint8')).save(chat, quality=90, subsampling=0)

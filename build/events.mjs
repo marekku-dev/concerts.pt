@@ -1,13 +1,12 @@
 // Данные → события, из которых собираются все страницы, и их разметка для Google
-import fs from 'node:fs';
-import path from 'node:path';
-import { ROOT, SITE, YEAR, readJSON, today } from './config.mjs';
+import { SITE, YEAR, readJSON, today } from './config.mjs';
 import { cityName, festivalPrice } from '../src/shared/format.js';
 import { fullDates, slugify, url } from './util.mjs';
 
 export const venues = readJSON('venues.json');
 const facts = readJSON('facts.json');
 const live = readJSON('live.json');
+const looks = readJSON('looks.json');
 
 // Своя страница концерта: адрес, факт, история приездов и сетлист
 const LAND = { PT: { en: 'portugal', pt: 'portugal' }, ES: { en: 'spain', pt: 'espanha' } };
@@ -15,9 +14,8 @@ function addPage(e) {
     e.fact = facts.artists[e.key];
     // «Группа А, Группа Б»: у каждой своя история
     e.live = e.key.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
-    // Свой градиент: рисует tools/mesh.py, нет файла — карточка обычная белая
-    const look = slugify(e.key);
-    if (fs.existsSync(path.join(ROOT, `src/static/img/mesh/${look}.webp`))) e.look = look;
+    // Свой градиент с цветами тура, рисует tools/mesh.py. Нет записи — карточка белая.
+    if (looks[e.key]) e.look = { file: slugify(e.key), text: looks[e.key].text, base: looks[e.key].base };
     const where = (l) => (e.cities.length > 1 ? LAND[e.country][l] : slugify(cityName(e.city, l)));
     e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
 }

@@ -64,7 +64,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, tour, look
 		<a href="${c.href}">${esc(c.name)}</a>`).join('')}
 	</nav>
 `}
-	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}${look ? ` dark" style="background-image: url(/img/mesh/${look}.webp)` : ''}">
+	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}${look ? ` mesh ${look.text}" style="background-color: ${look.base}; background-image: url(/img/mesh/${look.file}.webp)` : ''}">
 		<h1>${esc(h1)}</h1>${tour ? `
 		<p class="tour">${esc(tour)}</p>` : ''}${intro ? `
 		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `

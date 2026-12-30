@@ -299,16 +299,29 @@
 	text-underline-offset: 3px;
 }
 
-/* Карточка с градиентом артиста: белый текст, белая кнопка, лёгкое зерно */
-.page-top.dark {
+/* Карточка с градиентом артиста (data/looks.json). Текст белый или чёрный. */
+.page-top.mesh {
+	--ink: #fff;
+	--soft: rgba(255, 255, 255, 0.86);
+	--line: rgba(255, 255, 255, 0.3);
+	--paper: #000;
+	--price: #737373;
 	position: relative;
 	isolation: isolate;
-	background-color: #070305;
 	background-size: 100% 100%;
-	color: #fff;
+	color: var(--ink);
 }
 
-.dark::before {
+.page-top.mesh.black {
+	--ink: #000;
+	--soft: rgba(0, 0, 0, 0.68);
+	--line: rgba(0, 0, 0, 0.2);
+	--paper: #fff;
+	--price: #b3b3b3;
+}
+
+/* Лёгкое зерно */
+.mesh::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -319,44 +332,44 @@
 	pointer-events: none;
 }
 
-.dark .page-facts {
+.mesh .page-facts {
 	margin-top: 96px;
 }
 
-.dark .tour,
-.dark .fact a {
-	color: #fff;
+.mesh .tour,
+.mesh .fact a {
+	color: var(--ink);
 }
 
-.dark dt,
-.dark .timeline span,
-.dark .page-note,
-.dark .intro {
-	color: rgba(255, 255, 255, 0.86);
+.mesh dt,
+.mesh .timeline span,
+.mesh .page-note,
+.mesh .intro {
+	color: var(--soft);
 }
 
-.dark .timeline li::before {
-	background: rgba(255, 255, 255, 0.3);
+.mesh .timeline li::before {
+	background: var(--line);
 }
 
-.dark .timeline li.main::before,
-.dark .timeline li.main + li::before,
-.dark .timeline li::after {
-	background: #fff;
+.mesh .timeline li.main::before,
+.mesh .timeline li.main + li::before,
+.mesh .timeline li::after {
+	background: var(--ink);
 }
 
-.dark .page-button {
-	background: #fff;
-	color: #000;
+.mesh .page-button {
+	background: var(--ink);
+	color: var(--paper);
 }
 
-.dark .page-button span {
-	color: #737373;
+.mesh .page-button span {
+	color: var(--price);
 }
 
-.dark .page-button.sold {
-	background: rgba(255, 255, 255, 0.16);
-	color: #fff;
+.mesh .page-button.sold {
+	background: var(--line);
+	color: var(--ink);
 }
 
 @media (hover: hover) {
@@ -380,7 +393,7 @@
 		background: #333;
 	}
 
-	.dark a.page-button:hover {
+	.mesh.white a.page-button:hover {
 		background: #e6e6e6;
 	}
 }

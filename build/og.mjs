@@ -57,7 +57,7 @@ const words = (name) => name.replace(/ (in|em|no|na|to|de|da|do|dos) /g, ' $1\u0
 const variants = (words, max) => Array.from({ length: Math.min(max, words.length) }, (_, i) => split(words, i + 1));
 
 // Имя белым, под ним серым дата и город. Города может не быть.
-function draw(name, date, city = '', look = '') {
+function draw(name, date, city = '', look = null) {
     const site = 34;
     const siteWidth = measure('concerts.pt').width * site;
     let best = null;
@@ -75,9 +75,11 @@ function draw(name, date, city = '', look = '') {
     // Имя, дата и город стоят с одним шагом, низ прижат к адресу сайта
     const rows = [...lines, date, ...cities];
     const base = H - BOTTOM;
-    const grey = look ? '#b9b1b2' : '#8c8c8c';
-    const line = (s, i) => text(s, PAD - measure(s).left * size, base - (rows.length - 1 - i) * size * LEADING, size, i < lines.length ? '#fff' : grey, tight(size));
-    return svg(`<rect width="${W}" height="${H}"/>${look ? `<image width="${W}" height="${H}" href="data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, `build/og/mesh/${look}.jpg`), 'base64')}"/>` : ''}
+    const dark = look && look.text === 'black';
+    const main = dark ? '#000' : '#fff';
+    const grey = !look ? '#8c8c8c' : dark ? '#000" fill-opacity=".62' : '#fff" fill-opacity=".72';
+    const line = (s, i) => text(s, PAD - measure(s).left * size, base - (rows.length - 1 - i) * size * LEADING, size, i < lines.length ? main : grey, tight(size));
+    return svg(`<rect width="${W}" height="${H}"/>${look ? `<image width="${W}" height="${H}" href="data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, `build/og/mesh/${look.file}.jpg`), 'base64')}"/>` : ''}
 ${rows.map(line).join('\n')}
 ${text('concerts.pt', W - PAD, base, site, grey, 'text-anchor="end"')}`);
 }

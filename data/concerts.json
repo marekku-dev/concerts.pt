@@ -312,6 +312,7 @@
   },
   {
     "artist": "U2",
+    "tour": "The Greatest Show On Earth World Tour",
     "dates": [
       "2027-05-27",
       "2027-05-28"
@@ -466,6 +467,7 @@
   },
   {
     "artist": "Karol G",
+    "tour": "Viajando Por El Mundo Tropitour",
     "dates": [
       "2027-06-18"
     ],
