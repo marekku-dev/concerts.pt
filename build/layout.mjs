@@ -16,7 +16,7 @@ const nav = (l, alt, home) => `<nav class="page-nav">
 			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
-export function page(l, slugs, { title, desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
+export function page(l, slugs, { title, social = title, desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -41,7 +41,7 @@ export function page(l, slugs, { title, desc, h1, crumbs = [], intro, tour, look
 	<link rel="alternate" hreflang="x-default" href="${SITE}${url('en', slugs.en)}">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="concerts.pt">
-	<meta property="og:title" content="${esc(title)}">
+	<meta property="og:title" content="${esc(social)}">
 	<meta property="og:description" content="${esc(desc)}">
 	<meta property="og:url" content="${SITE}${self}">
 	<meta property="og:image" content="${image || ogPage(l, slugs[l], h1, picture)}">

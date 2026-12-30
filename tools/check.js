@@ -112,7 +112,7 @@ function validate() {
                     if (twice.length) bad(`повтор в афише: ${twice.join(', ')}`);
                 }
             }
-            if (x.ticketNote && (!x.ticketNote.en || !x.ticketNote.pt || !(x.ticketNote.title || {}).en || !(x.ticketNote.title || {}).pt)) bad('ticketNote неполный');
+            if (x.ticketNote && (!x.ticketNote.en || !x.ticketNote.pt)) bad('ticketNote неполный');
         }
     }
     for (const [n, f] of Object.entries(facts.artists)) if (!f.en || !f.pt) errors.push(`facts ${n}: нужны en и pt`);

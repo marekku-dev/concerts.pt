@@ -26,10 +26,6 @@
     },
     "ticketNote": {
       "checked": "2026-12-29",
-      "title": {
-        "en": "Regular Tickets Sold Out, Packages Left",
-        "pt": "Bilhetes Esgotados, Restam Pacotes"
-      },
       "en": "Regular tickets are sold out. Two packages were still on sale, from €235.",
       "pt": "Os bilhetes normais estão esgotados. Ainda havia dois pacotes à venda, desde €235."
     }
@@ -342,10 +338,6 @@
     },
     "ticketNote": {
       "checked": "2026-12-30",
-      "title": {
-        "en": "Last Tickets, Date and Venue",
-        "pt": "Últimos Bilhetes, Data e Local"
-      },
       "en": "May 27 is sold out. For May 28 there were still restricted-view seats and VIP packages.",
       "pt": "O dia 27 de maio está esgotado. Para 28 de maio ainda havia lugares com visibilidade restrita e pacotes VIP."
     }
@@ -570,10 +562,6 @@
     "venue": "cais-de-cambres",
     "ticketNote": {
       "checked": "2026-12-29",
-      "title": {
-        "en": "Douro & Porto Wine Festival",
-        "pt": "Douro & Porto Wine Festival"
-      },
       "en": "Part of the Douro & Porto Wine Festival, July 2 & 3. Natalie Imbruglia is on the bill too.",
       "pt": "Integrado no Douro & Porto Wine Festival, 2 e 3 de julho. Natalie Imbruglia também está no cartaz."
     }
@@ -1012,10 +1000,6 @@
     },
     "ticketNote": {
       "checked": "2026-12-29",
-      "title": {
-        "en": "Date, Venue and Tickets",
-        "pt": "Data, Local e Bilhetes"
-      },
       "en": "Over 18s only.",
       "pt": "Só para maiores de 18 anos."
     }

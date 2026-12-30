@@ -8,6 +8,7 @@ import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline 
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
+import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
 import { areaOf, clock, esc, fullDates, fullExactDates, url } from '../util.mjs';
@@ -57,15 +58,12 @@ export function artistPages(l) {
         const near = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0))
             .filter((x, i, all) => !abroad || all.findIndex((y) => y.key === x.key) === i).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
         const also = nearCard(near, l);
-        const artists = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
-        const venueEn = e.venue ? ` at ${e.venue}` : '';
-        const venuePt = e.venue ? ` (${e.venue})` : '';
+        const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
+            // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
             title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
-                : (en ? `${e.name} in ${found} ${YEAR}: ` : `${e.name} ${multi ? 'em' : innFound} ${found} ${YEAR}: `) + (e.note ? e.note.title[l] : sold ? (en ? 'Sold Out, Date and Venue' : 'Bilhetes Esgotados, Data e Local') : en ? 'Date, Venue and Tickets' : 'Data, Local e Bilhetes'),
-            desc: e.fest ? (en ? `${e.name}, ${when}, ${place}. Line-up so far: ${artists}. Prices and tickets.` : `${e.name}, ${when}, ${place}. Cartaz até agora: ${artists}. Preços e bilhetes.`)
-                : (en ? `${e.name} live in ${suburb ? found : place}, ${when}${venueEn}.${sold ? ' Sold out.' : price ? ` Tickets ${price}.` : ''} Dates, venue and ticket link.`
-                    : `${e.name} ${multi ? 'em' : innFound} ${suburb ? found : place}, ${when}${venuePt}.${sold ? ' Esgotado.' : price ? ` Bilhetes ${price}.` : ''} Data, local e link para bilhetes.`),
+                : `${short}${sold || past ? '' : en ? ' – Tickets' : ' – Bilhetes'}`,
+            social: short, desc: description(e, l),
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
