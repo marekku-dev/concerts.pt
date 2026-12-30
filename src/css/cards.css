@@ -294,21 +294,12 @@ a.city-link {
 
 /* Just announced: две плитки без белой подложки, вместе шириной с карточку */
 .month-group.fresh {
-	position: relative;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 4px;
 	margin-bottom: 0;
 	padding: 0;
 	background: none;
-}
-
-/* Заголовок стоит внизу предыдущей карточки, в её пустом поле: 4px — просвет между карточками */
-.fresh .month-heading {
-	position: absolute;
-	bottom: calc(100% + 4px + 6px);
-	left: 0;
-	right: 0;
 }
 
 .fresh-tile {
@@ -329,7 +320,7 @@ a.city-link {
 }
 
 /* Осталась одна новость — плитка во всю ширину */
-.fresh .month-heading + .fresh-tile:last-child {
+.fresh-tile:only-child {
 	grid-column: 1 / -1;
 	aspect-ratio: 2;
 }
@@ -337,6 +328,7 @@ a.city-link {
 .fresh-tile h3 {
 	font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
+	margin-top: 2px;
 	overflow-wrap: break-word;
 }
 

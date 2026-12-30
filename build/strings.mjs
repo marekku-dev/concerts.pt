@@ -11,7 +11,7 @@ export const T = {
     },
     pt: {
         home: 'Concertos em Portugal', homeIntro: 'Nos agregadores é fácil perder um grande concerto. Por isso, aqui está uma lista escolhida à mão dos grandes artistas internacionais que tocam em Portugal este ano, tudo num só sítio.', allConcerts: 'Todos os concertos', doors: 'Portas', start: 'Início', opener: 'Primeira parte', end: 'Fim', later: 'A seguir', there: 'Como chegar', onMap: 'no Google Maps', venues: 'Por sala', tickets: 'Comprar bilhetes', soldOut: 'Esgotado', date: 'Data', dates: 'Datas', place: 'Local', price: 'Preço',
-        lastTime: 'Última vez em Portugal', firstTime: 'Primeira vez em Portugal.', never: 'Ainda sem concertos em Portugal.', setlist: 'Alinhamento', video: 'Como é ao vivo', play: 'Ver', fresh: 'Acabados de anunciar', showSongs: 'ver músicas', hideSongs: 'esconder músicas', encore: 'Encore', calendar: 'adicionar ao calendário:',
+        lastTime: 'Última vez em Portugal', firstTime: 'Primeira vez em Portugal.', never: 'Ainda sem concertos em Portugal.', setlist: 'Alinhamento', video: 'Como é ao vivo', play: 'Ver', fresh: 'Anunciado há pouco', showSongs: 'ver músicas', hideSongs: 'esconder músicas', encore: 'Encore', calendar: 'adicionar ao calendário:',
         know: 'Bom saber', alsoSpain: 'Também em Espanha', trip: 'vale a viagem a Espanha', also: 'Também por essa altura', byMonth: 'Por mês', lineup: 'Cartaz', past: 'Este concerto já aconteceu.', spain: 'Espanha', other: 'English',
         subTitle: 'Seja o primeiro a saber',
         sub1: 'Uma vez por&nbsp;mês, um&nbsp;email em&nbsp;inglês com os&nbsp;concertos em&nbsp;Portugal. E&nbsp;um&nbsp;aviso curto quando for anunciado um&nbsp;grande nome, antes de&nbsp;os&nbsp;bilhetes esgotarem. Grátis e&nbsp;sem spam.',

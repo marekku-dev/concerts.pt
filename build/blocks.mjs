@@ -37,12 +37,14 @@ export const freshCard = (list, l) => {
     const tile = (x) => {
         const stops = x.stops || [x];
         return `<a class="fresh-tile mesh ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="background: ${x.look.base} url(/img/mesh/${x.look.file}.webp) 50% 0 / cover">
-			<h3>${x.artist}</h3>
+			<div>
+				<p>${T[l].fresh}</p>
+				<h3>${x.artist}</h3>
+			</div>
 			<p>${[...new Set(stops.map((s) => placeName(s.city, l)))].join(', ')}<br>${formatDates(x.dates, l)}</p>
 		</a>`;
     };
     return items.length ? `<section class="month-group fresh">
-		<h2 class="month-heading">${T[l].fresh}</h2>
 		${items.map(tile).join('\n\t\t')}
 	</section>` : '';
 };
