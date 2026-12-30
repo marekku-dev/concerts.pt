@@ -2,7 +2,7 @@
 .timetable {
 	--px: 1.1px; /* высота минуты */
 	--soft: #b3b3b3;
-	--days: 40px;
+	--days: 32px;
 }
 
 /* Дни стоят над именами сцен и вместе с ними остаются наверху */
@@ -21,11 +21,13 @@
 
 .tt-days button {
 	margin: 0 -8px;
-	padding: 6px 8px 0;
+	padding: 4px 8px 0;
 	border: 0;
 	background: none;
 	color: var(--soft);
-	font: inherit;
+	font-family: inherit;
+	font-size: 12px; /* как имена сцен */
+	line-height: 14px;
 	white-space: nowrap;
 	cursor: pointer;
 }
