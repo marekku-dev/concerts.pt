@@ -1,14 +1,14 @@
 /* Подписка на письмо */
 
 /* Newsletter subscription.
-   Белый фон карточки (MONTH CARDS) + flex-раскладка. По бокам padding 12px
-   как у месяцев-карточек, сверху/снизу — 40px воздуха. */
+   Белый фон карточки (MONTH CARDS) + flex-раскладка. Сверху и по бокам
+   12px, как у верхней карточки, снизу 40px воздуха. */
 .subscribe {
     background-color: #fff;
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding: 40px 12px;
+    padding: 12px 12px 40px;
 }
 
 .subscribe-copy h2 {
