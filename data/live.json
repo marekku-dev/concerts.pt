@@ -1,6 +1,11 @@
 {
   "Muse": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "LrcuNpDxOOg",
+      "title": "Knights of Cydonia",
+      "place": "Festival d’été de Québec"
+    },
     "portugal": [
       { "date": "2000-08-23", "place": "Ilha do Ermal", "city": "Vieira do Minho", "tour": "Showbiz", "festival": true },
       { "date": "2002-04-19", "place": "Hard Club", "city": "Porto", "tour": "Origin of Symmetry" },

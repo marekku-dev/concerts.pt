@@ -14,6 +14,7 @@ export const card = (title, body, cls = '') => `<section class="month-group${cls
 
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
+    until: e.until,
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
     artist: esc(e.name), nameLink: true,
     dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
@@ -24,10 +25,16 @@ const listItem = (e, l) => ({
 
 // Карточка списка: по клику раскрывается, внутри градиент артиста
 const lastDay = (item) => allDates(item).pop();
-const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${lastDay(item)}">${cardHTML(item, l)}</div>`;
+const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
 
 // Карточка с соседними концертами на странице концерта
 export const nearCard = (list, l) => (list.length ? card(T[l].also, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
+
+// Недавно объявленные концерты над списком. data-last у них — день, когда новость устареет.
+export const freshCard = (list, l) => {
+    const items = groupTours(list.map((e) => listItem(e, l))).slice(0, 4);
+    return items.length ? card(T[l].fresh, items.map((x) => block(x, l)).join('\n\t\t'), 'cards') : '';
+};
 
 // Даты того же артиста в Испании: карточка на город или фестиваль.
 // Имя артиста пишем, только если из двух групп едет одна.

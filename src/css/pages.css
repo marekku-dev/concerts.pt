@@ -179,6 +179,39 @@
 	color: #b3b3b3;
 }
 
+/* Видео: обложка-градиент, после нажатия на её месте плеер */
+.video {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	margin-top: 6px;
+	border: 0;
+	border-radius: 8px;
+	background-color: #000;
+	overflow: hidden;
+}
+
+.video svg {
+	transition: transform 0.2s ease;
+}
+
+.video-title {
+	padding-top: 10px;
+	text-align: center;
+}
+
+.video-title span {
+	color: #b3b3b3;
+}
+
+@media (hover: hover) {
+	.video:hover svg {
+		transform: scale(1.06);
+	}
+}
+
 /* Сетлист, свёрнут по умолчанию */
 .setlist-from {
 	padding: 6px 0 0;

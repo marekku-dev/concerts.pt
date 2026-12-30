@@ -97,6 +97,7 @@ function validate() {
             seen.add(`${name(x)}|${prev}`);
             if (last(x) < today) continue; // архив не проверяем
             if (!/^https?:\/\//.test(x.link || '')) bad('нет ссылки');
+            if (x.announced && !day(x.announced)) bad('неверная дата announced');
             if (x.venue && !venues[x.venue]) bad(`нет площадки ${x.venue}`);
             for (const v of x.venues || []) if (!venues[v]) bad(`нет площадки ${v}`);
             if (!place(x)) bad('нет города');

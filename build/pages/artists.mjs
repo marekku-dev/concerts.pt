@@ -6,7 +6,7 @@ import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
 import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
-import { lastTime, setlistCard } from '../live.mjs';
+import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
@@ -72,7 +72,7 @@ export function artistPages(l) {
 			${rows}
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l), fact, also].filter(Boolean).join('\n\n\t'),
+            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), videoCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l), fact, also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }

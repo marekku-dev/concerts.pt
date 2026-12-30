@@ -30,7 +30,7 @@ function normalize(data, country, year = YEAR) {
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal,
+            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal, announced: x.announced || '',
         };
         e.last = dates[dates.length - 1];
         // Свой градиент с цветами тура или фестиваля, рисует tools/mesh.py. Нет записи — карточка белая.
@@ -82,6 +82,13 @@ function onlyInSpain() {
 export const trips = onlyInSpain();
 // Страница есть, когда известны площадки. Факт об артисте желателен, но не обязателен.
 trips.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPage);
+
+// «Just announced»: объявленные за последние полтора месяца, свежие сверху. Распроданные не дразним.
+const FRESH_DAYS = 45;
+const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+export const fresh = pt.filter((e) => e.announced && e.price !== 'Sold out' && e.last >= today && addDays(e.announced, FRESH_DAYS) >= today)
+    .map((e) => ({ ...e, until: [e.last, addDays(e.announced, FRESH_DAYS)].sort()[0] }))
+    .sort((a, b) => (a.announced < b.announced ? 1 : a.announced > b.announced ? -1 : 0));
 
 // Три громких имени для описания страницы: сначала те, у кого есть своя страница
 export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)

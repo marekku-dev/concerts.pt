@@ -24,6 +24,17 @@ export const lastTime = (e, l) => {
     return `<p>${known[0].portugal.length ? label : ''}${lastVisit(known[0], l, abroad)}</p>`;
 };
 
+// Живое видео с официального канала. До нажатия с YouTube ничего не грузится:
+// показываем градиент артиста, плеер вставляет src/js/video.js. Без JS это ссылка.
+export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w) => {
+    const v = w.video;
+    return card(T[l].video, `<a class="video" href="https://www.youtube.com/watch?v=${esc(v.id)}" data-video="${esc(v.id)}" target="_blank" rel="noopener" aria-label="${T[l].play}: ${esc(w.name)}, ${esc(v.title)} (YouTube)"${e.look ? ` style="background: ${e.look.base} url(/img/mesh/${e.look.file}.webp) 50% 0 / cover"` : ''}>
+			<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M26 20.5v23L45 32z"/></svg>
+		</a>
+		<p class="video-title">${esc(v.title)}<br><span>${esc(v.place)}</span></p>
+		<script type="module" src="/js/video.js"></script>`, 'page-video');
+}).join('\n\n\t');
+
 // Сетлист свёрнут: не все хотят знать заранее, что будет
 export const setlistCard = (e, l) => (e.live || []).filter((w) => w.setlist).map((w) => {
     const s = w.setlist;
