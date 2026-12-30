@@ -5,7 +5,7 @@
 	--days: 32px;
 }
 
-/* Строка над именами сцен: слева дни, справа ссылки. Вместе с именами остаётся наверху */
+/* Строка над именами сцен: слева дни, справа «все сцены». Вместе с именами остаётся наверху */
 .tt-bar {
 	position: sticky;
 	top: 0;
@@ -19,19 +19,13 @@
 	background: #fff;
 }
 
-.tt-days,
-.tt-links {
+.tt-days {
 	display: flex;
 	gap: 16px;
 }
 
-.tt-links {
-	margin-left: auto;
-}
-
 /* Нажимать можно на всю высоту строки */
-.tt-bar button,
-.tt-bar a {
+.tt-bar button {
 	display: block;
 	margin: 0 -8px;
 	padding: 10px 8px 8px;
@@ -41,13 +35,12 @@
 	font-family: inherit;
 	font-size: 12px; /* как имена сцен */
 	line-height: 14px;
-	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
 }
 
-.tt-links button,
-.tt-links a {
+.tt-bar .tt-all {
+	margin-left: auto;
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
 }
@@ -58,8 +51,7 @@
 
 /* Самые узкие телефоны */
 @media (max-width: 350px) {
-	.tt-days,
-	.tt-links {
+	.tt-days {
 		gap: 10px;
 	}
 }
@@ -221,8 +213,7 @@
 }
 
 @media (hover: hover) {
-	.tt-bar button:hover,
-	.tt-bar a:hover {
+	.tt-bar button:hover {
 		color: #000;
 	}
 }
