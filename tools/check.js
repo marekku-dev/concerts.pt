@@ -37,12 +37,12 @@ function due(days) {
         && x.artist.split(', ').some((n) => !dates(x).includes(((live[n] || {}).setlist || {}).date)));
     if (happened.length) console.log(`# Уже прошли, нет сетлиста того вечера (live.json)\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
     const till = plus(days);
-    // Часы по сценам фестивали выкладывают за две-шесть недель. Опубликованные потом меняются.
-    const fests = lists.PT.filter((x) => isFest(x) && last(x) >= today && dates(x)[0] <= plus(60)
+    // Часы по сценам ищем и показываем за неделю до фестиваля. Опубликованные потом меняются.
+    const fests = lists.PT.filter((x) => isFest(x) && last(x) >= today && dates(x)[0] <= plus(7)
         && Date.parse(last(x)) - Date.parse(dates(x)[0]) < 7 * 864e5); // Cooljazz — отдельные вечера, сцены ему не нужны
     const say = (title, arr) => { if (arr.length) console.log(`# ${title}\n${arr.map((x) => `${span(x)} ${name(x)} | ${(timetables[name(x)] || x).source || x.link}`).join('\n')}\n`); };
     say('Фестивали без расписания по сценам (timetables.json): не выложили ли', fests.filter((x) => !timetables[name(x)]));
-    say('Фестивали с расписанием: сверить, не изменилось ли', fests.filter((x) => timetables[name(x)] && dates(x)[0] <= plus(10)));
+    say('Фестивали с расписанием: сверить, не изменилось ли', fests.filter((x) => timetables[name(x)]));
     for (const c of ['PT', 'ES']) for (const x of upcoming(c).filter((e) => dates(e)[0] <= till)) {
         console.log([c, span(x), name(x), place(x), x.price || x.pricing || 'цены нет', x.link].join(' | '));
         if (x.ticketNote) console.log(`   ticketNote от ${x.ticketNote.checked}: ${x.ticketNote.en}`);
