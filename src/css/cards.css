@@ -294,6 +294,7 @@ a.city-link {
 
 /* Just announced: две плитки без белой подложки, вместе шириной с карточку */
 .month-group.fresh {
+	position: relative;
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 4px;
@@ -302,9 +303,12 @@ a.city-link {
 	background: none;
 }
 
+/* Заголовок стоит внизу предыдущей карточки, в её пустом поле: 4px — просвет между карточками */
 .fresh .month-heading {
-	grid-column: 1 / -1;
-	padding: 6px;
+	position: absolute;
+	bottom: calc(100% + 4px + 6px);
+	left: 0;
+	right: 0;
 }
 
 .fresh-tile {
