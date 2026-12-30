@@ -376,45 +376,56 @@ a.city-link {
     z-index: -1;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.6s ease;
 }
 
 .tinted::before {
     background: var(--base) 50% var(--row, 15%) / cover;
 }
 
-/* Картинка грузится, только когда карточку навели или раскрыли */
-.tinted:hover::before,
-.tinted.expanded::before {
+/* Классы ставит src/js/cards.js: ready — картинка загружена, lit — фон проявлен */
+.tinted.ready::before {
     background-image: var(--mesh);
 }
 
-.tinted.expanded::before {
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-
-.tinted.expanded::after {
+.tinted.ready::after {
     background: url("/img/grain.svg");
     mix-blend-mode: overlay;
+}
+
+.tinted.lit::before {
+    opacity: 1;
+}
+
+.tinted.lit::after {
     opacity: 0.5;
 }
 
-#concerts .tinted.expanded,
-#concerts .tinted.expanded :is(h3, .concert-meta p) {
+.tinted,
+.tinted :is(h3, .concert-meta p, .price, .concert-city, .support, .more-link) {
+    transition: color 0.6s ease, background-color 0.2s ease, margin 0.2s ease, transform 0.2s ease, max-height 0.25s ease, opacity 0.25s ease;
+}
+
+.tinted :is(.ticket-icon, .map-icon) {
+    transition: filter 0.6s ease, opacity 0.6s ease;
+}
+
+#concerts .tinted.lit,
+#concerts .tinted.lit :is(h3, .concert-meta p) {
     color: var(--ink);
 }
 
-#concerts .tinted.expanded :is(.price, .concert-city, .support, .more-link) {
+#concerts .tinted.lit :is(.price, .concert-city, .support, .more-link) {
     color: var(--soft);
 }
 
-#concerts .tinted.expanded :is(.ticket-icon, .map-icon) {
+#concerts .tinted.lit :is(.ticket-icon, .map-icon) {
     filter: var(--icon);
     opacity: 0.7;
 }
 
 @media (hover: hover) {
-    #concerts .tinted.expanded :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
+    #concerts .tinted.lit :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
         color: var(--ink);
     }
 }

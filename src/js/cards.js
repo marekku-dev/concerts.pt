@@ -24,6 +24,29 @@ if (rows.some((el) => !past(el))) {
     if (first) first.classList.add('expanded');
 }
 
+// Градиент артиста: сначала грузим картинку, потом плавно проявляем вместе
+// с цветом текста. Пока её нет, карточка обычная серая.
+const mesh = (card) => {
+    const img = new Image();
+    img.src = getComputedStyle(card).getPropertyValue('--mesh').replace(/^\s*url\(["']?|["']?\)\s*$/g, '');
+    return img.decode();
+};
+const light = (card) => {
+    if (!card.matches('.tinted')) return;
+    if (!card.matches('.expanded')) { card.classList.remove('lit'); return; }
+    mesh(card).then(() => {
+        card.classList.add('ready');
+        card.offsetWidth; // чтобы проявление началось с нуля
+        card.classList.toggle('lit', card.matches('.expanded'));
+    }).catch(() => {});
+};
+document.querySelectorAll('.tinted.expanded').forEach(light);
+// Навели мышь — картинка уже грузится, к клику будет готова
+document.addEventListener('pointerover', (e) => {
+    const card = e.target.closest('.tinted:not(.ready)');
+    if (card) mesh(card).then(() => card.classList.add('ready')).catch(() => {});
+});
+
 // Клик по карточке показывает детали, ссылки внутри (билеты, карта, «more»)
 // работают как обычно.
 document.addEventListener('click', (e) => {
@@ -34,4 +57,5 @@ document.addEventListener('click', (e) => {
         e.preventDefault();
     }
     card.classList.toggle('expanded');
+    light(card);
 });
