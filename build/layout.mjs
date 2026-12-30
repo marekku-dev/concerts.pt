@@ -17,7 +17,7 @@ const nav = (l, alt, home) => `<nav class="page-nav">
 		</nav>`;
 
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
-const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('/')}</div>`;
+const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('')}</div>`;
 
 export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
     const self = url(l, slugs[l]);
