@@ -369,7 +369,7 @@ a.city-link {
 /* Раскрытая карточка с градиентом артиста (data/looks.json) */
 .tinted {
     --ink: #fff;
-    --soft: rgba(255, 255, 255, 0.84);
+    --soft: rgba(255, 255, 255, 0.9);
     --icon: brightness(0) invert(1);
     position: relative;
     isolation: isolate;
@@ -399,7 +399,8 @@ a.city-link {
 
 /* Классы ставит src/js/cards.js: ready — картинка загружена, lit — фон проявлен */
 .tinted.ready::before {
-    background-image: var(--mesh);
+    /* Справа дата и цена: чуть приглушаем рисунок цветом фона, чтобы они читались */
+    background-image: radial-gradient(190px 74px at 100% 24px, color-mix(in srgb, var(--base) 40%, transparent) 35%, transparent), var(--mesh);
 }
 
 .tinted.ready::after {
