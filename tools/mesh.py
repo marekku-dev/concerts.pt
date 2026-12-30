@@ -16,6 +16,7 @@ text: white или black, base: цвет под текстом, points: пятн
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -72,7 +73,7 @@ def grid(w, h):
 
 
 for artist, look in LOOKS.items():
-    name = re.sub(r'[^a-z0-9]+', '-', artist.lower()).strip('-')
+    name = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', artist).encode('ascii', 'ignore').decode().lower()).strip('-')
     if len(sys.argv) > 1 and name not in sys.argv[1:]:
         continue
     card = ROOT / f'src/static/img/mesh/{name}.webp'

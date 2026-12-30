@@ -14,8 +14,6 @@ function addPage(e) {
     e.fact = facts.artists[e.key];
     // «Группа А, Группа Б»: у каждой своя история
     e.live = e.key.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
-    // Свой градиент с цветами тура, рисует tools/mesh.py. Нет записи — карточка белая.
-    if (looks[e.key]) e.look = { file: slugify(e.key), text: looks[e.key].text, base: looks[e.key].base };
     const where = (l) => (e.cities.length > 1 ? LAND[e.country][l] : slugify(cityName(e.city, l)));
     e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
 }
@@ -35,6 +33,9 @@ function normalize(data, country, year = YEAR) {
             pricing: x.pricing || '', lastInPortugal: x.lastInPortugal,
         };
         e.last = dates[dates.length - 1];
+        // Свой градиент с цветами тура или фестиваля, рисует tools/mesh.py. Нет записи — карточка белая.
+        const look = looks[e.key];
+        if (look) e.look = { file: slugify(e.key), text: look.text, base: look.base };
         e.cities = e.city.split(/ & |, /);
         // «Porto & Lisbon» с двумя датами: по одной дате на город
         e.stops = e.cities.length > 1 && e.cities.length === dates.length
