@@ -8,12 +8,11 @@ import { esc, url } from './util.mjs';
 // Адреса для sitemap, пополняются при записи страниц
 export const urls = [];
 
-const nav = (l, alt, home) => `<nav class="page-nav">
+const nav = (l, home) => `<nav class="page-nav">
 			${home ? '' : `<a href="${url(l)}">Portugal</a>
 			`}<a href="${url(l, AREAS.lisbon.slug[l])}">${AREAS.lisbon.name[l]}</a>
 			<a href="${url(l, AREAS.porto.slug[l])}">Porto</a>
 			<a href="${url(l, l === 'pt' ? 'espanha' : 'spain')}">${T[l].spain}</a>
-			<a href="${alt}" hreflang="${l === 'pt' ? 'en' : 'pt'}">${T[l].other}</a>
 		</nav>`;
 
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
@@ -92,7 +91,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	</section>
 
 	<footer>
-		${nav(l, alt, home)}
+		${nav(l, home)}
 		<p>${T[l].support} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a></p>
 	</footer>
 
