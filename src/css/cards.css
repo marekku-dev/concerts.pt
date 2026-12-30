@@ -16,6 +16,11 @@
 	color: #000;
 }
 
+/* Одна длительность и кривая на всё, что двигается при раскрытии карточки */
+:root {
+	--open: 0.32s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
 #concerts {
 	display: flex;
 	flex-direction: column;
@@ -27,7 +32,7 @@
 	flex-direction: column;
 	padding: 5px 0;
 	gap: 6px;
-	transition: margin-top 0.2s ease;
+	transition: margin-top var(--open);
 }
 
 /* В раскрытом виде отделяем список артистов от шапки фестиваля */
@@ -63,7 +68,7 @@
 	display: flex;
 	flex-direction: column;
 	cursor: pointer;
-	transition: background-color 0.2s ease, margin 0.2s ease, transform 0.2s ease;
+	transition: background-color 0.2s ease, margin var(--open), transform 0.2s ease;
 	/* Убираем синюю подсветку при тапе на мобильных */
 	-webkit-tap-highlight-color: transparent;
 }
@@ -162,22 +167,15 @@
     line-height: 20px;
 }
 
-/* Город как ссылка на карту: текст + иконка-стрелка.
-   В свёрнутом виде (.detail без .expanded) строка полностью скрыта —
-   display:none, чтобы не оставлять пустое место. Flex включается только
-   когда карточка раскрыта. */
+/* Город как ссылка на карту: текст + иконка-стрелка */
 a.city-link {
-    display: none;
+    display: flex;
     align-items: center;
     gap: 2px;
     text-decoration: none;
     color: #b3b3b3;
     width: fit-content;
-    transition: color 0.2s ease;
-}
-
-.expanded a.city-link {
-    display: inline-flex;
+    transition: color 0.2s ease, max-height var(--open), opacity 0.2s ease, visibility 0.32s;
 }
 
 .map-icon {
@@ -221,26 +219,42 @@ a.city-link {
     opacity: 0;
     margin-top: -4px;
     overflow: hidden;
-    transition: max-height 0.25s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    visibility: hidden;
+    transition: max-height var(--open), margin-top var(--open), opacity 0.2s ease, visibility 0.32s;
 }
 
 .expanded .festival-concert-collapsible {
-    max-height: 80px;
+    max-height: var(--h, none);
+    visibility: visible;
     opacity: 1;
     margin-top: 0;
 }
 
-/* Детали: скрыты по умолчанию, плавно раскрываются по .expanded */
+/* Детали: скрыты по умолчанию, плавно раскрываются по .expanded.
+   --h — настоящая высота строки, её перед раскрытием ставит src/js/cards.js */
 .detail {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height 0.25s ease, opacity 0.25s ease;
+    visibility: hidden;
+    transition: max-height var(--open), margin-top var(--open), opacity 0.2s ease, visibility 0.32s;
 }
 
 .expanded .detail {
-    max-height: 80px;
+    max-height: var(--h, none);
     opacity: 1;
+    visibility: visible;
+}
+
+/* Замер высоты и мгновенное закрытие того, что уже за краем экрана */
+.still, .still * {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .concert, .festival-block, .concert *, .festival-block * {
+        transition: none !important;
+    }
 }
 
 /* Подпись месяца в плоском списке (MONTH_HEADINGS). Тихий стиль, как
@@ -376,7 +390,7 @@ a.city-link {
     z-index: -1;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.6s ease;
+    transition: opacity 0.35s ease-out;
 }
 
 .tinted::before {
@@ -401,13 +415,21 @@ a.city-link {
     opacity: 0.5;
 }
 
-.tinted,
-.tinted :is(h3, .concert-meta p, .price, .concert-city, .support, .more-link) {
-    transition: color 0.6s ease, background-color 0.2s ease, margin 0.2s ease, transform 0.2s ease, max-height 0.25s ease, opacity 0.25s ease;
+/* Текст переключается быстро, пока фон ещё проступает: без долгих серых полутонов */
+.tinted {
+    transition: color 0.1s linear 0.05s, background-color 0.2s ease, margin var(--open), transform 0.2s ease;
+}
+
+.tinted :is(h3, .concert-meta p, .price, .more-link) {
+    transition: color 0.1s linear 0.05s;
+}
+
+.tinted :is(.concert-city, .support).detail {
+    transition: color 0.1s linear 0.05s, max-height var(--open), opacity 0.2s ease, visibility 0.32s;
 }
 
 .tinted :is(.ticket-icon, .map-icon) {
-    transition: filter 0.6s ease, opacity 0.6s ease;
+    transition: filter 0.1s linear 0.05s, opacity 0.1s linear 0.05s;
 }
 
 #concerts .tinted.lit,

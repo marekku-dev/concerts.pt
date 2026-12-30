@@ -47,8 +47,30 @@ document.addEventListener('pointerover', (e) => {
     if (card) mesh(card).then(() => card.classList.add('ready')).catch(() => {});
 });
 
+// Настоящая высота скрытых строк: до неё CSS плавно раскрывает карточку
+const measure = (card) => {
+    const open = card.matches('.expanded');
+    const parts = [...card.querySelectorAll('.detail, .festival-concert-collapsible')];
+    card.classList.add('still', 'expanded');
+    parts.forEach((el) => el.style.removeProperty('--h'));
+    const heights = parts.map((el) => el.getBoundingClientRect().height);
+    parts.forEach((el, i) => el.style.setProperty('--h', `${heights[i]}px`));
+    card.classList.toggle('expanded', open);
+    card.offsetWidth;
+    card.classList.remove('still');
+};
+const toggle = (card, open) => {
+    measure(card);
+    card.classList.toggle('expanded', open);
+    light(card);
+};
+// Повернули телефон: строки могли перенестись, замеры больше не годятся
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.expanded [style*="--h"]').forEach((el) => el.style.removeProperty('--h'));
+});
+
 // Клик по карточке показывает детали, ссылки внутри (билеты, карта, «more»)
-// работают как обычно.
+// работают как обычно. Раскрыта всегда одна карточка.
 document.addEventListener('click', (e) => {
     const card = e.target.closest('.concert, .festival-block');
     if (!card || e.target.closest('.ticket-link, .map-link, .more-link')) return;
@@ -56,6 +78,18 @@ document.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return; // открыть в новой вкладке
         e.preventDefault();
     }
-    card.classList.toggle('expanded');
-    light(card);
+    const open = !card.matches('.expanded');
+    if (open) {
+        document.querySelectorAll('.concert.expanded, .festival-block.expanded').forEach((el) => {
+            // Начало карточки ушло за верх экрана: закрываем сразу и держим
+            // нажатую на месте, иначе она уедет из-под пальца
+            if (el.getBoundingClientRect().top >= 0) { toggle(el, false); return; }
+            const top = card.getBoundingClientRect().top;
+            el.classList.add('still');
+            el.classList.remove('expanded', 'lit');
+            window.scrollBy({ top: card.getBoundingClientRect().top - top, behavior: 'instant' });
+            el.classList.remove('still');
+        });
+    }
+    toggle(card, open);
 });
