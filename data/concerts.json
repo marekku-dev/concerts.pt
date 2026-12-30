@@ -317,8 +317,8 @@
       "2027-05-27",
       "2027-05-28"
     ],
-    "price": "Sold out",
-    "link": "https://blueticket.meo.pt/pt/tour/144/todos-os-concertos-u2-the-greatest-show-on-earth",
+    "price": "",
+    "link": "https://blueticket.meo.pt/pt/event/16844",
     "festival": null,
     "city": "Lisbon",
     "lastInPortugal": null,
@@ -328,6 +328,15 @@
       "support": [
         "Wolf Alice"
       ]
+    },
+    "ticketNote": {
+      "checked": "2026-12-30",
+      "title": {
+        "en": "Last Tickets, Date and Venue",
+        "pt": "Últimos Bilhetes, Data e Local"
+      },
+      "en": "May 27 is sold out. For May 28 there were still restricted-view seats and VIP packages.",
+      "pt": "O dia 27 de maio está esgotado. Para 28 de maio ainda havia lugares com visibilidade restrita e pacotes VIP."
     }
   },
   {
