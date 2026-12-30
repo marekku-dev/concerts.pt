@@ -12,13 +12,13 @@
 }
 
 .subscribe-copy h2 {
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
+    font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
 }
 
 .subscribe-copy p {
-    color: #b3b3b3;
+    color: #767676;
     text-align: left;
     word-wrap: break-word;
     overflow-wrap: break-word;
