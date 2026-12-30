@@ -21,6 +21,7 @@ const plus = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const venues = json('venues.json');
 const facts = json('facts.json');
 const live = json('live.json');
+const timetables = json('timetables.json');
 const lists = { PT: json('concerts.json'), ES: json('concerts-es.json') };
 const isFest = (x) => x.type === 'festival';
 const name = (x) => x.name || x.artist;
@@ -36,6 +37,12 @@ function due(days) {
         && x.artist.split(', ').some((n) => !dates(x).includes(((live[n] || {}).setlist || {}).date)));
     if (happened.length) console.log(`# Уже прошли, нет сетлиста того вечера (live.json)\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
     const till = plus(days);
+    // Часы по сценам фестивали выкладывают за две-шесть недель. Опубликованные потом меняются.
+    const fests = lists.PT.filter((x) => isFest(x) && last(x) >= today && dates(x)[0] <= plus(60)
+        && Date.parse(last(x)) - Date.parse(dates(x)[0]) < 7 * 864e5); // Cooljazz — отдельные вечера, сцены ему не нужны
+    const say = (title, arr) => { if (arr.length) console.log(`# ${title}\n${arr.map((x) => `${span(x)} ${name(x)} | ${(timetables[name(x)] || x).source || x.link}`).join('\n')}\n`); };
+    say('Фестивали без расписания по сценам (timetables.json): не выложили ли', fests.filter((x) => !timetables[name(x)]));
+    say('Фестивали с расписанием: сверить, не изменилось ли', fests.filter((x) => timetables[name(x)] && dates(x)[0] <= plus(10)));
     for (const c of ['PT', 'ES']) for (const x of upcoming(c).filter((e) => dates(e)[0] <= till)) {
         console.log([c, span(x), name(x), place(x), x.price || x.pricing || 'цены нет', x.link].join(' | '));
         if (x.ticketNote) console.log(`   ticketNote от ${x.ticketNote.checked}: ${x.ticketNote.en}`);
@@ -130,6 +137,32 @@ function validate() {
         if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
         if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) errors.push(`live ${n}: видео неполное`);
         if (a.setlist && (!day(a.setlist.date) || !a.setlist.url || !a.setlist.songs.length)) errors.push(`live ${n}: сетлист неполный`);
+    }
+    // Расписания фестивалей
+    const mins = (t) => { const [h, m] = t.split(':').map(Number); return (h < 8 ? h + 24 : h) * 60 + m; };
+    for (const [n, t] of Object.entries(timetables)) {
+        const bad = (m) => errors.push(`timetables ${n}: ${m}`);
+        const fest = lists.PT.find((x) => isFest(x) && name(x) === n);
+        if (!fest) { bad('нет такого фестиваля в concerts.json'); continue; }
+        if (!/^https?:\/\//.test(t.source || '')) bad('нет ссылки source');
+        if (!(t.days || []).length) { bad('нет дней'); continue; }
+        t.days.forEach((d, k) => {
+            if (!day(d.date) || (k && d.date <= t.days[k - 1].date)) bad(`неверный день ${d.date}`);
+            if (!d.stages.length) bad(`${d.date}: нет сцен`);
+            for (const s of d.stages) {
+                if (!s.name || !s.sets.length) bad(`${d.date}: пустая сцена ${s.name}`);
+                s.sets.forEach(([a, b, who], i) => {
+                    const at = `${d.date}, ${s.name}, ${who}`;
+                    if (!time.test(a) || !time.test(b) || !who) bad(`${at}: неверная запись`);
+                    else if (mins(b) <= mins(a)) bad(`${at}: конец раньше начала`);
+                    else if (i && mins(a) < mins(s.sets[i - 1][1])) bad(`${at}: накладывается на предыдущего`);
+                });
+            }
+            // Имена могут отличаться написанием, поэтому только предупреждаем
+            const plays = d.stages.flatMap((s) => s.sets.map((x) => x[2].toLowerCase())).join(' | ');
+            const lost = fest.concerts.filter((c) => c.dates.includes(d.date)).flatMap((c) => [...c.artist.split(', '), ...(c.support || [])]).filter((a) => !plays.includes(a.toLowerCase()));
+            if (lost.length) console.log(`Проверь ${n}, ${d.date}: в афише есть, в расписании нет: ${lost.join(', ')}`);
+        });
     }
     for (const [n, x] of Object.entries(json('seen.json'))) if (!day(x.on) || !x.what) errors.push(`seen ${n}: нужны on и what`);
     if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

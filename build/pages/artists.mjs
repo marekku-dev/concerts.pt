@@ -8,6 +8,7 @@ import { card, festPricing, nearCard, placeLink, spainCard, thereCard, timeline 
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
+import { timetableCard } from '../timetable.mjs';
 import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
@@ -61,7 +62,7 @@ export function artistPages(l) {
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
         const body = past ? [setlistCard(e, l, true), videoCard(e, l), lineup, fact, thanks, also]
-            : [lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
+            : [e.timetable ? timetableCard(e.timetable, e.look, l) : '', lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.

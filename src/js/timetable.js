@@ -4,7 +4,7 @@ const clock = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year
 const HOUR = 60;
 // День фестиваля длится до восьми утра: 01:30 субботы — ещё пятница, минута 1530
 function festivalNow() {
-    const at = window.festivalNow || Date.now(); // festivalNow подставляет только проба на localhost
+    const at = Date.now();
     const read = (ms) => Object.fromEntries(clock.formatToParts(ms).map((p) => [p.type, p.value]));
     let t = read(at);
     const night = Number(t.hour) < 8;
@@ -33,7 +33,7 @@ document.querySelectorAll('.timetable').forEach((card) => {
         current().querySelectorAll('li').forEach((li) => {
             const name = li.firstElementChild;
             name.style.fontSize = '';
-            if (!li.clientWidth) return;
+            if (li.clientWidth < 40) return; // колонка спрятана или ещё выезжает
             for (let f = parseFloat(getComputedStyle(name).fontSize); name.scrollWidth > name.clientWidth && f > 9; f -= 0.5) name.style.fontSize = `${f - 0.5}px`;
         });
     };
@@ -82,7 +82,6 @@ document.querySelectorAll('.timetable').forEach((card) => {
         card.classList.toggle('expanded', open);
         all.setAttribute('aria-expanded', String(open));
         all.textContent = open ? all.dataset.less : all.dataset.all;
-        setTimeout(fit, 340);
     };
 
     buttons.forEach((b) => b.addEventListener('click', () => { picked = b.dataset.day; full = false; redraw(); }));
@@ -91,7 +90,8 @@ document.querySelectorAll('.timetable').forEach((card) => {
     // Свёрнутое расписание раскрывается и по клику в любом месте
     card.querySelector('.tt-scroll').addEventListener('click', () => { if (!all.hidden && !card.matches('.expanded')) expand(true); });
 
-    addEventListener('festival-time', redraw);
+    // Колонки доехали до новой ширины — подгоняем имена заново
+    days.forEach((d) => d.addEventListener('transitionend', (e) => { if (e.target === d) fit(); }));
     addEventListener('resize', redraw);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) redraw(); });
     setInterval(redraw, 30000);

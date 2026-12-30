@@ -49,6 +49,10 @@
 	margin-top: 14px;
 }
 
+.timetable .page-more {
+	margin-top: 14px;
+}
+
 .timetable [hidden] {
 	display: none;
 }
@@ -164,6 +168,11 @@
 
 	.expanded .tt-scroll {
 		overflow-x: auto;
+	}
+
+	/* Внутри прокрутки левый край обрезан */
+	.expanded .tt-now b {
+		left: 0;
 	}
 
 	.expanded .tt-day {

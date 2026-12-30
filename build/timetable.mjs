@@ -5,8 +5,8 @@ import { formatDates, parts } from '../src/shared/format.js';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Timetable', now: 'On now', all: 'show all stages', less: 'show less', earlier: 'show earlier', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
-    pt: { title: 'Horários', now: 'Agora', all: 'ver todos os palcos', less: 'ver menos', earlier: 'ver mais cedo', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
+    en: { title: 'Timetable', now: 'On now', all: 'show all stages', less: 'show less', earlier: 'show earlier', official: 'official timetable', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+    pt: { title: 'Horários', now: 'Agora', all: 'ver todos os palcos', less: 'ver menos', earlier: 'ver mais cedo', official: 'horário oficial', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
 };
 
 // Минуты от полуночи дня фестиваля: 01:00 — ещё тот же вечер, 1500
@@ -40,6 +40,7 @@ export function timetableCard(table, look, l) {
 		${table.days.map((d, i) => day(d, l, i)).join('\n\t\t')}
 		</div>
 		<button type="button" class="tt-link tt-all" data-less="${t.less}" data-all="${t.all}" aria-expanded="false" hidden>${t.all}</button>
+		<p class="page-more"><a href="${esc(table.source)}" target="_blank" rel="noopener">${t.official}</a></p>
 		<script type="module" src="/js/timetable.js"></script>
 	</section>`;
 }
