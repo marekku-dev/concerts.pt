@@ -194,32 +194,13 @@
 	color: #b3b3b3;
 }
 
-/* Прошлые приезды */
-.page-before h3 + p {
+/* Последний приезд под фактом */
+.page-know p + p {
+	margin-top: 4px;
+}
+
+.page-know span {
 	color: #b3b3b3;
-}
-
-.page-before .month-heading + p {
-	padding-top: 6px;
-}
-
-.page-before dl {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 12px;
-	margin-top: 12px;
-}
-
-.page-before dd span {
-	color: #b3b3b3;
-}
-
-.page-before h3 {
-	margin-top: 6px;
-}
-
-.page-before dl + h3 {
-	margin-top: 28px;
 }
 
 /* Сетлист, свёрнут по умолчанию */

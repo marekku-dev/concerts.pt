@@ -6,7 +6,7 @@ import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
 import { card, festPricing, row, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
-import { beforeCard, setlistCard } from '../live.mjs';
+import { lastTime, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
@@ -39,13 +39,13 @@ export function artistPages(l) {
             e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
             // Известно только начало: графику нужны хотя бы две отметки
             e.info.start && !timeline(e, l) ? cell(T[l].start, clock(e.info.start, l)) : '',
-            !(e.live || []).length && e.fact && e.fact[en ? 'lastEn' : 'lastPt'] ? cell(T[l].last, esc(e.fact[en ? 'lastEn' : 'lastPt'])) : '',
         ].filter(Boolean).join('\n\t\t\t');
         const evening = timeline(e, l);
         const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
         const button = past ? '' : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
         const lineup = e.fest ? card(T[l].lineup, e.concerts.map((c) => `<div class="page-row"><div class="concert-row"><h3>${esc(c.artist)}</h3><p class="page-date">${formatDates(c.dates, l)}</p></div>${(c.support || []).length ? `<p class="support">${c.support.map(esc).join(', ')}</p>` : ''}</div>`).join('\n\t\t')) : '';
-        const fact = e.fact ? card(T[l].know, `<p>${esc(e.fact[l])}</p>`, 'page-fact') : '';
+        const know = [e.fact && e.fact[l] ? `<p>${esc(e.fact[l])}</p>` : '', lastTime(e, l)].filter(Boolean).join('\n\t\t');
+        const fact = know ? card(T[l].know, know, 'page-fact page-know') : '';
         // Дату проверки (note.checked) и возраст (info.age) пока не выводим:
         // данные остаются в concerts.json, место на странице ещё не выбрано.
         const small = past ? [] : [
@@ -74,7 +74,7 @@ export function artistPages(l) {
 			${rows}
 		</dl>
 		${[evening, button, note, SHOW_CALENDAR && !past ? calendar(e, l) : ''].filter(Boolean).join('\n\t\t')}`,
-            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), beforeCard(e, l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
+            body: [lineup, past || abroad ? '' : spainCard(inSpain(e), l), past ? '' : setlistCard(e, l), thereCard(multi ? null : e.guide, l, true), fact, also].filter(Boolean).join('\n\n\t'),
             events: [e], index: true, image: ogImage(e, l),
         });
     }

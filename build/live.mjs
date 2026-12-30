@@ -5,30 +5,23 @@ import { MONTHS, cityName, formatDates, parts } from '../src/shared/format.js';
 import { esc } from './util.mjs';
 
 const monthYear = (iso, l) => { const { y, m } = parts(iso); return l === 'pt' ? `${MONTHS.pt[m]} de ${y}` : `${MONTHS.en[m]} ${y}`; };
-const fact = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
 
-function history(who, l, many, abroad) {
-    const visits = who.portugal;
-    const title = many ? `<h3>${esc(who.name)}</h3>\n\t\t` : '';
-    if (!visits.length) return `${title}<p>${abroad ? T[l].never : T[l].firstTime}</p>`;
-    const city = (v) => (v.festival || v.place.includes(v.city) ? '' : `, ${cityName(v.city, l)}`);
-    const show = (v) => `${esc(v.place + city(v))}<br>${monthYear(v.date, l)}`;
-    const tour = (v) => (v.tour ? `<br><span>${esc(v.tour)}</span>` : '');
-    const last = visits[visits.length - 1];
-    // total и since: приездов много, в portugal записаны только последние.
-    // Последний приезд был на фестиваль — показываем и последний собственный концерт.
-    // ownUnknown: по данным не понять, какие концерты были собственными.
-    const own = !who.ownUnknown && last.festival && visits.filter((v) => !v.festival).pop();
-    return `${title}<p>${T[l].shows(who.total || visits.length, who.since || parts(visits[0].date).y, parts(last.date).y)}</p>
-		<dl>
-			${own ? fact(T[l].lastTime, show(last) + tour(last)) + '\n\t\t\t' + fact(T[l].lastOwn, show(own) + tour(own))
-        : fact(T[l].lastTime, show(last)) + (last.tour ? '\n\t\t\t' + fact(T[l].tour, esc(last.tour)) : '')}
-		</dl>`;
+// Последний приезд одной строкой, фестиваль это или свой концерт — неважно
+function lastVisit(who, l, abroad) {
+    const v = who.portugal[who.portugal.length - 1];
+    if (!v) return abroad ? T[l].never : T[l].firstTime;
+    const city = v.festival || v.place.includes(v.city) ? '' : `, ${cityName(v.city, l)}`;
+    return `${esc(v.place + city)}, ${monthYear(v.date, l)}`;
 }
 
-export const beforeCard = (e, l) => {
+// Стоит в карточке Good to know под фактом
+export const lastTime = (e, l) => {
     const known = (e.live || []).filter((w) => w.portugal);
-    return known.length ? card(T[l].before, known.map((w) => history(w, l, known.length > 1, e.country === 'ES')).join('\n\t\t'), 'page-before') : '';
+    if (!known.length) return '';
+    const abroad = e.country === 'ES';
+    const label = `<span>${T[l].lastTime}</span><br>`;
+    if (known.length > 1) return `<p>${label}${known.map((w) => `${esc(w.name)}: ${lastVisit(w, l, abroad)}`).join('<br>')}</p>`;
+    return `<p>${known[0].portugal.length ? label : ''}${lastVisit(known[0], l, abroad)}</p>`;
 };
 
 // Сетлист свёрнут: не все хотят знать заранее, что будет
