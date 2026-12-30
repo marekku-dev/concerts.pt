@@ -310,6 +310,10 @@
 	isolation: isolate;
 	background-size: 100% 100%;
 	color: var(--ink);
+	/* Не ниже квадрата, а если текста больше, карточка растёт вниз */
+	display: flex;
+	flex-direction: column;
+	aspect-ratio: 1;
 }
 
 .page-top.mesh.black {
@@ -332,8 +336,10 @@
 	pointer-events: none;
 }
 
+/* Дата и кнопка прижаты к низу, свободное место достаётся градиенту */
 .mesh .page-facts {
-	margin-top: 96px;
+	margin-top: auto;
+	padding-top: 96px;
 }
 
 .mesh .tour,
