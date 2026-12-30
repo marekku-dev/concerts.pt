@@ -1,7 +1,6 @@
 /* Расписание фестиваля по сценам (build/timetable.mjs) */
 .timetable {
 	--px: 1.1px; /* высота минуты */
-	--hour: 28px;
 	--soft: #b3b3b3;
 }
 
@@ -41,10 +40,6 @@
 	cursor: pointer;
 }
 
-.tt-earlier {
-	margin-bottom: 12px;
-}
-
 .tt-all {
 	margin-top: 14px;
 }
@@ -57,58 +52,67 @@
 	display: none;
 }
 
-.tt-day {
-	position: relative;
+/* Колонки занимают карточку от поля до поля: зазор последней уходит за край */
+.tt-grid {
 	display: grid;
-	grid-template-columns: var(--hour) var(--four);
+	grid-template-columns: var(--four);
+	margin-right: -2px;
 	transition: grid-template-columns var(--open);
 }
 
+/* Имена сцен остаются наверху, пока листаешь расписание */
+.tt-heads {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	margin: 0 -12px;
+	padding: 6px 12px;
+	overflow: hidden;
+	background: #fff;
+}
+
 .tt-day h3 {
-	align-self: end;
 	overflow: hidden;
 }
 
 /* Отступ внутри: у спрятанной колонки ширина ноль, и от имени не должно остаться полоски */
 .tt-day h3 span {
 	display: block;
-	padding: 0 2px 8px 4px;
+	padding: 0 4px 0 5px;
 	color: #767676;
 	font-size: 12px;
 	line-height: 14px;
 }
 
-.tt-hours,
+.tt-body {
+	position: relative;
+	padding-top: 14px; /* место для первого часа */
+}
+
+.tt-scroll {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+}
+
 .tt-day ul {
 	position: relative;
-	height: calc((var(--to) - var(--from)) * var(--px) + 6px);
+	height: calc((var(--to) - var(--from)) * var(--px));
 	margin: 0;
-	list-style: none;
-}
-
-.tt-hours span {
-	position: absolute;
-	top: calc((var(--a) - var(--from)) * var(--px) - 7px);
-	color: var(--soft);
-	font-size: 11px;
-	line-height: 14px;
-}
-
-.tt-day ul {
 	overflow: hidden;
-	z-index: 1;
+	list-style: none;
 }
 
 .tt-day li {
 	position: absolute;
-	top: calc(max(var(--a) - var(--from), 0) * var(--px));
+	top: calc((var(--a) - var(--from)) * var(--px));
 	left: 0;
 	right: 2px;
-	height: calc((var(--b) - max(var(--a), var(--from))) * var(--px) - 2px);
-	padding: 4px 1px 4px 4px;
+	height: calc((var(--b) - var(--a)) * var(--px) - 2px);
+	padding: 4px 1px 4px 5px;
 	overflow: hidden;
 	border-radius: 6px;
-	background: #f4f4f4;
+	background: var(--soon);
 	color: #000;
 }
 
@@ -119,25 +123,33 @@
 }
 
 .tt-day .gone {
-	background: none;
-	color: var(--soft);
+	background: var(--past);
+	color: rgba(0, 0, 0, .4);
 }
 
-/* Кто на сцене сейчас — в цветах фестиваля */
+/* Кто на сцене сейчас — в полном цвете своей сцены */
 .tt-day .live {
-	background: var(--base) var(--mesh) 78% 12% / 420px;
+	background: var(--on);
 }
 
-.timetable.white .live {
-	color: #fff;
+/* Время справа, поверх карточек: там имена короче. Стоит над своей минутой */
+.tt-hours span {
+	position: absolute;
+	top: calc((var(--a) - var(--from)) * var(--px) + 1px);
+	right: 4px;
+	z-index: 2;
+	color: rgba(0, 0, 0, .45);
+	font-size: 11px;
+	line-height: 12px;
+	pointer-events: none;
 }
 
-/* Линия времени идёт под карточками, чтобы не зачёркивать имена */
+/* Линия идёт под карточками, чтобы не зачёркивать имена, а метка — над ними */
 .tt-now {
 	position: absolute;
+	top: calc((var(--a) - var(--from)) * var(--px) + 13px);
 	left: 0;
-	right: 2px;
-	bottom: calc((var(--to) - var(--a)) * var(--px) + 5px);
+	right: 0;
 	height: 2px;
 	background: #000;
 }
@@ -145,8 +157,8 @@
 .tt-now b {
 	position: absolute;
 	top: -9px;
-	left: -6px;
-	z-index: 2;
+	right: 0;
+	z-index: 3;
 	padding: 2px 4px;
 	border-radius: 6px;
 	background: #000;
@@ -158,26 +170,17 @@
 
 /* Телефон: влезает пять сцен. Их больше — после раскрытия листается вбок. */
 @media (max-width: 768px) {
-	.timetable {
-		padding-right: 6px;
-	}
-
-	.tt-day {
-		grid-template-columns: var(--hour) var(--five);
+	.tt-grid {
+		grid-template-columns: var(--five);
 	}
 
 	.expanded .tt-scroll {
 		overflow-x: auto;
 	}
 
-	/* Внутри прокрутки левый край обрезан */
-	.expanded .tt-now b {
-		left: 0;
-	}
-
-	.expanded .tt-day {
-		grid-template-columns: var(--hour) var(--every);
-		min-width: calc(var(--hour) + 66px * var(--stages, 5));
+	.expanded .tt-grid {
+		grid-template-columns: var(--every);
+		min-width: calc(70px * var(--stages));
 	}
 }
 
@@ -186,7 +189,6 @@
 	.timetable {
 		--wide: min(800px, 100vw - 48px);
 		width: 100%;
-		padding-right: 10px;
 		transition: width var(--open), margin-left var(--open);
 	}
 
@@ -195,8 +197,8 @@
 		margin-left: calc(50% - var(--wide) / 2);
 	}
 
-	.expanded .tt-day {
-		grid-template-columns: var(--hour) var(--every);
+	.expanded .tt-grid {
+		grid-template-columns: var(--every);
 	}
 }
 
@@ -212,7 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.timetable,
-	.tt-day {
+	.tt-grid {
 		transition: none;
 	}
 }

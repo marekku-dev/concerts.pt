@@ -38,7 +38,7 @@ function normalize(data, country, year = YEAR) {
         e.last = dates[dates.length - 1];
         // Свой градиент с цветами тура или фестиваля, рисует tools/mesh.py. Нет записи — карточка белая.
         const look = looks[e.key];
-        if (look) e.look = { file: slugify(e.key), text: look.text, base: look.base, row: look.row };
+        if (look) e.look = { file: slugify(e.key), text: look.text, base: look.base, row: look.row, palette: [...look.points.map((p) => p[2]), look.base] };
         e.cities = e.city.split(/ & |, /);
         // «Porto & Lisbon» с двумя датами: по одной дате на город
         e.stops = e.cities.length > 1 && e.cities.length === dates.length
