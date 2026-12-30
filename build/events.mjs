@@ -68,7 +68,7 @@ export function inSpain(e) {
         const plays = x.fest ? x.concerts.filter((c) => names(c.artist).some((n) => band.includes(n))) : [];
         const who = band.filter((n) => (x.fest ? plays.some((c) => names(c.artist).includes(n)) : names(x.key).includes(n)));
         if (!who.length) return [];
-        const item = { link: x.link, price: x.fest ? '' : x.price, who: who.length < band.length ? who.join(', ') : '' };
+        const item = { link: x.link, look: x.look, price: x.fest ? '' : x.price, who: who.length < band.length ? who.join(', ') : '' };
         return x.fest ? [{ ...item, festival: x.name, city: x.city, dates: [...new Set(plays.flatMap((c) => c.dates))].sort() }]
             : x.stops.map((s) => ({ ...item, city: s.city, dates: s.dates }));
     }).filter((x) => x.dates[x.dates.length - 1] >= today).sort(byDate);

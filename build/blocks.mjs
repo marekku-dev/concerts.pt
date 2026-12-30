@@ -25,14 +25,6 @@ export function row(e, l) {
 		</div>`;
 }
 
-// Даты того же артиста в Испании, по строке на город.
-const calm = (name) => name.replace(/\p{L}+/gu, (w) => w[0] + w.slice(1).toLowerCase());
-export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => {
-    const place = esc([x.who, x.festival && calm(x.festival), placeName(x.city, l)].filter(Boolean).join(', '));
-    const price = priceText(x.price, l);
-    return `<div class="concert-row"><p><a href="${esc(x.link)}" target="_blank" rel="noopener">${place}</a>${price ? ` <span>${esc(price)}</span>` : ''}</p><p class="page-date">${exactDates(x.dates, l)}</p></div>`;
-}).join('\n\t\t'), 'page-spain') : '');
-
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
@@ -42,6 +34,22 @@ const listItem = (e, l) => ({
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates, mapLink: s.guide && esc(s.guide.mapLink) })) : undefined,
 });
+
+// Карточка списка: по клику раскрывается, внутри градиент артиста
+const lastDay = (item) => allDates(item).pop();
+const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${lastDay(item)}">${cardHTML(item, l)}</div>`;
+
+// Карточка с соседними концертами на странице концерта
+export const nearCard = (list, l) => (list.length ? card(T[l].also, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
+
+// Даты того же артиста в Испании: карточка на город или фестиваль.
+// Имя артиста пишем, только если из двух групп едет одна.
+const calm = (name) => name.replace(/\p{L}+/gu, (w) => w[0] + w.slice(1).toLowerCase());
+export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => block({
+    artist: esc(x.festival ? calm(x.festival) : placeName(x.city, l)),
+    city: esc([x.who, x.festival && x.city].filter(Boolean).join(', ')),
+    dates: x.dates, price: x.price, link: esc(x.link), look: x.look,
+}, l)).join('\n\t\t'), 'cards page-spain') : '');
 
 // «Worth the trip»: свёрнутая строка в конце месяца, артисты только из Испании
 const tripsRow = (list, l) => `<details class="trips">
@@ -53,15 +61,13 @@ const tripsRow = (list, l) => `<details class="trips">
 // раскрыт сразу. data-last нужен, чтобы прошедшие исчезали сами (src/js/cards.js).
 export function monthCards(list, l, trips = []) {
     const items = groupTours(list.map((e) => listItem(e, l)));
-    const last = (item) => allDates(item).pop();
-    const first = items.find((item) => last(item) >= today);
-    const block = (item) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${last(item) < today ? ' past' : ''}${item === first ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} data-last="${last(item)}">${cardHTML(item, l)}</div>`;
+    const first = items.find((item) => lastDay(item) >= today);
     const month = (iso) => parts(iso).m;
     const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map((e) => month(e.dates[0]))])].sort((a, b) => a - b);
-    return `<div id="concerts">
+    return `<div id="concerts" class="cards">
 	${months.map((m) => {
         const away = trips.filter((e) => month(e.dates[0]) === m);
-        return card(MONTHS[l][m], [...items.filter((x) => month(allDates(x)[0]) === m).map(block), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
+        return card(MONTHS[l][m], [...items.filter((x) => month(allDates(x)[0]) === m).map((x) => block(x, l, x === first)), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
     }).join('\n\n\t')}
 	</div>`;
 }

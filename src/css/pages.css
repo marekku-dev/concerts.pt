@@ -179,21 +179,6 @@
 	text-underline-offset: 3px;
 }
 
-/* Тот же артист в Испании */
-.page-spain .concert-row {
-	padding: 6px 0;
-}
-
-.page-spain a {
-	margin-right: 4px;
-	text-decoration: underline dotted;
-	text-underline-offset: 3px;
-}
-
-.page-spain span {
-	color: #b3b3b3;
-}
-
 /* Последний приезд под фактом */
 .page-know p + p {
 	margin-top: 4px;

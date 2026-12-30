@@ -4,7 +4,7 @@
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt } from '../events.mjs';
-import { card, festPricing, row, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, nearCard, spainCard, thereCard, timeline } from '../blocks.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard } from '../live.mjs';
 import { page } from '../layout.mjs';
@@ -56,7 +56,7 @@ export function artistPages(l) {
         const t0 = Date.parse(e.dates[0]);
         const near = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0))
             .filter((x, i, all) => !abroad || all.findIndex((y) => y.key === x.key) === i).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
-        const also = card(T[l].also, near.map((x) => row(x, l)).join('\n\t\t'));
+        const also = nearCard(near, l);
         const artists = e.fest ? e.concerts.map((c) => c.artist).join(', ') : '';
         const venueEn = e.venue ? ` at ${e.venue}` : '';
         const venuePt = e.venue ? ` (${e.venue})` : '';

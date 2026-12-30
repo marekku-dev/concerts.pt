@@ -76,7 +76,8 @@ if (/^(www\.)?concerts\.pt$/.test(location.hostname)) {
         const link = e.target.closest('.ticket-link, .page-button');
         if (!link || !loaded || choice !== 'yes') return;
         const card = link.closest('.concert, .festival-block, .page-row');
-        const title = (card && card.querySelector('h3')) || document.querySelector('h1');
+        // В карточках «Also in Spain» заголовок — город, артист в заголовке страницы
+        const title = (card && !card.closest('.page-spain') && card.querySelector('h3')) || document.querySelector('h1');
         const name = title.querySelector('a') || title;
         gtag('event', 'ticket_click', {
             concert: (name.firstChild ? name.firstChild.textContent : '').trim(),

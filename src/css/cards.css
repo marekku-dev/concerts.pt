@@ -40,7 +40,7 @@
 	margin-top: 12px;
 }
 
-#concerts a {
+.cards a {
 	text-decoration: none;
 }
 
@@ -293,16 +293,16 @@ a.city-link {
 /* ===== /MONTH CARDS ===== */
 
 /* «More» в раскрытой карточке: ссылка на страницу концерта */
-#concerts .more {
+.cards .more {
     text-align: center;
 }
 
 /* Перед «more» всегда пустая строка */
-#concerts .expanded .more {
+.cards .expanded .more {
     margin-top: 20px;
 }
 
-#concerts .more-link {
+.cards .more-link {
     color: #b3b3b3;
     text-decoration: underline dotted;
     text-underline-offset: 3px;
@@ -324,7 +324,7 @@ a.city-link {
 }
 
 @media (hover: hover) {
-    #concerts .more-link:hover {
+    .cards .more-link:hover {
         color: #000;
     }
 }
@@ -433,22 +433,22 @@ a.city-link {
     transition: filter 0.1s linear 0.05s, opacity 0.1s linear 0.05s;
 }
 
-#concerts .tinted.lit,
-#concerts .tinted.lit :is(h3, .concert-meta p) {
+.cards .tinted.lit,
+.cards .tinted.lit :is(h3, .concert-meta p) {
     color: var(--ink);
 }
 
-#concerts .tinted.lit :is(.price, .concert-city, .support, .more-link) {
+.cards .tinted.lit :is(.price, .concert-city, .support, .more-link) {
     color: var(--soft);
 }
 
-#concerts .tinted.lit :is(.ticket-icon, .map-icon) {
+.cards .tinted.lit :is(.ticket-icon, .map-icon) {
     filter: var(--icon);
     opacity: 0.7;
 }
 
 @media (hover: hover) {
-    #concerts .tinted.lit :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
+    .cards .tinted.lit :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
         color: var(--ink);
     }
 }
