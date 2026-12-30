@@ -20,7 +20,7 @@ if (rows.some((el) => !past(el))) {
     });
     // Первый предстоящий концерт раскрыт всегда
     const list = document.getElementById('concerts');
-    const first = list && !list.querySelector('.expanded') && list.querySelector('.concert, .festival-block');
+    const first = list && !list.querySelector('.expanded') && list.querySelector(':is(.concert, .festival-block):not(.trips *)');
     if (first) first.classList.add('expanded');
 }
 

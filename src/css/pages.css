@@ -34,18 +34,9 @@
 	padding: 8px 0;
 }
 
-.page-row h3 a,
-.page-row .ticket-link {
-	text-decoration: none;
-}
-
 .page-date {
 	flex-shrink: 0;
 	white-space: nowrap;
-}
-
-.page-row .ticket-link {
-	flex-shrink: 0;
 }
 
 /* Страница концерта: заголовок, дата, время и билеты в одной карточке */
@@ -354,11 +345,6 @@
 	.page-setlist summary:hover,
 	.page-more a:hover {
 		color: #000;
-	}
-
-	.page-row h3 a:hover {
-		text-decoration: underline dotted;
-		text-underline-offset: 3px;
 	}
 
 	a.page-button:hover {

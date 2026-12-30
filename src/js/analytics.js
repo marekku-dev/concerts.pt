@@ -75,7 +75,7 @@ if (/^(www\.)?concerts\.pt$/.test(location.hostname)) {
     document.addEventListener('click', (e) => {
         const link = e.target.closest('.ticket-link, .page-button');
         if (!link || !loaded || choice !== 'yes') return;
-        const card = link.closest('.concert, .festival-block, .page-row');
+        const card = link.closest('.concert, .festival-block');
         // В карточках «Also in Spain» заголовок — город, артист в заголовке страницы
         const title = (card && !card.closest('.page-spain') && card.querySelector('h3')) || document.querySelector('h1');
         const name = title.querySelector('a') || title;

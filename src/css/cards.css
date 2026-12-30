@@ -355,9 +355,19 @@ a.city-link {
     display: none;
 }
 
-.trips .page-row {
-    padding: 8px 0;
+/* Карточки внутри встают вровень с остальными в списке */
+.trips .concert {
+    margin-left: -10px;
+    margin-right: -10px;
     color: #000;
+}
+
+.trips summary + .concert {
+    margin-top: 4px;
+}
+
+.trips summary + .concert.expanded {
+    margin-top: 8px;
 }
 
 @media (hover: hover) {

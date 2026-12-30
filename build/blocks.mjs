@@ -1,7 +1,7 @@
 // Повторяющиеся куски страниц
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
-import { MONTHS, exactDates, formatDates, parts, placeName, priceText } from '../src/shared/format.js';
+import { MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML } from '../src/shared/card.js';
 import { allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, url } from './util.mjs';
@@ -11,19 +11,6 @@ export const card = (title, body, cls = '') => `<section class="month-group${cls
 		<h2 class="month-heading">${title}</h2>
 		${body}
 	</section>`;
-
-// Строка списка: артист, дата, город, цена
-export function row(e, l) {
-    const name = e.slug ? `<a href="${url(l, e.slug[l])}">${esc(e.name)}</a>` : esc(e.name);
-    const price = priceText(e.price, l);
-    const city = esc(placeName(e.city, l));
-    const lineup = e.fest ? `<p class="support">${e.concerts.map((c) => esc(c.artist)).join(', ')}</p>` : '';
-    return `<div class="page-row${e.last < today ? ' past' : ''}" data-last="${e.last}">
-			<div class="concert-row"><h3>${name}</h3><p class="page-date">${(e.fest ? formatDates : exactDates)(e.dates, l)}</p></div>
-			<div class="concert-row"><p class="concert-city">${city}</p>${price ? `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${esc(price)}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>` : `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="price-wrapper ticket-link"><span class="price">${l === 'pt' ? 'Bilhetes' : 'Tickets'}</span><img src="/img/ticket.svg" alt="" class="ticket-icon"></a>`}</div>
-			${lineup}
-		</div>`;
-}
 
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
@@ -54,7 +41,7 @@ export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.m
 // «Worth the trip»: свёрнутая строка в конце месяца, артисты только из Испании
 const tripsRow = (list, l) => `<details class="trips">
 		<summary><span class="trips-label">${T[l].trip}</span><span class="trips-names">: ${list.map((e) => esc(e.name)).join(', ')}</span></summary>
-		${list.map((e) => row(e, l)).join('\n\t\t')}
+		${groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t')}
 	</details>`;
 
 // Концерты карточками по месяцам: по клику раскрываются, первый предстоящий
