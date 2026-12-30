@@ -63,7 +63,7 @@ export function artistPages(l) {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
             title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
                 : `${short}${sold || past ? '' : en ? ' – Tickets' : ' – Bilhetes'}`,
-            social: short, desc: description(e, l),
+            social: short, desc: description(e, l), socialDesc: description(e, l, true),
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
