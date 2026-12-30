@@ -5,8 +5,8 @@ import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Getting home', map: 'Map of the lines home from the festival' },
-    pt: { title: 'Regresso', map: 'Mapa das linhas de regresso do festival' },
+    en: { title: 'Getting home', map: 'Map of the lines home from the festival', exit: 'Map from the festival exit to the stops' },
+    pt: { title: 'Regresso', map: 'Mapa das linhas de regresso do festival', exit: 'Mapa da saída do festival até às paragens' },
 };
 
 // Скругление-сквиркл: угол линии заменяем дугой суперэллипса. Кривизна у неё нарастает
@@ -39,14 +39,31 @@ function squircle(d) {
     return `M${out.map(([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`).join('L')}`;
 }
 
-export function homeCard(home, look, l) {
+// Карта выхода: первые минуты пути от ворот до остановок. Обведена по OpenStreetMap,
+// поэтому под карточкой обязательна подпись с источником.
+function exitMap(home, paints, say, label) {
+    const m = home.exit;
+    const text = (x) => `<text x="${(x.label || x.at)[0]}" y="${(x.label || x.at)[1]}"${x.end ? ' text-anchor="end"' : ''}${x.soft ? ' class="soft"' : ''}>${say(x.text)}</text>`;
+    const [cx, cy, rx, ry] = m.round;
+    return `<svg class="home-map home-exit" viewBox="${m.box.join(' ')}" role="img" aria-label="${label}">
+			<defs>${m.walks.map((w) => (w.arrow ? `<marker id="to-${w.line}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${paints[w.line].on}"/></marker>` : '')).join('')}</defs>
+			<path class="beach" d="${m.beach}"/><path class="sea" d="${m.sea}"/><path class="park" d="${m.park}"/>
+			${m.roads.map((d) => `<path class="road" d="${d}"/>`).join('')}<ellipse class="road" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>
+			${m.walks.map((w) => `<path class="line" d="${w.d}" stroke="${paints[w.line].on}"${w.arrow ? ` marker-end="url(#to-${w.line})"` : ''}/>`).join('')}
+			${m.stops.map((s) => `<circle cx="${s.at[0]}" cy="${s.at[1]}" r="6.5" style="fill: ${paints[s.line].on}"/>${text(s)}`).join('')}
+			<circle class="gate" cx="${m.gate[0]}" cy="${m.gate[1]}" r="6"/>
+			${m.labels.map(text).join('')}
+		</svg>`;
+}
+
+export function homeCard(home, look, l, routes = false) {
     const t = W[l];
     const say = (x) => esc(typeof x === 'string' ? x : x[l]);
     const paints = stageColors(look ? look.palette : [], home.lines.length);
     const { box, park, start, labels } = home.map;
     const text = ([x, y], s, end, soft) => `<text x="${x}" y="${y}"${end ? ' text-anchor="end"' : ''}${soft ? ' class="soft"' : ''}>${s}</text>`;
     const dot = ([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`;
-    const map = `<svg class="home-map" viewBox="${box.join(' ')}" role="img" aria-label="${t.map}">
+    const map = home.exit && !routes ? exitMap(home, paints, say, t.exit) : `<svg class="home-map" viewBox="${box.join(' ')}" role="img" aria-label="${t.map}">
 			<rect class="park" x="${park[0]}" y="${park[1]}" width="${park[2]}" height="${park[3]}" rx="6"/>
 			${home.lines.map((x, i) => `<path class="line line-${i}" d="${squircle(x.path)}" stroke="${paints[i].on}"/>`).join('')}
 			${home.lines.map((x) => (x.board ? dot(x.board.at) + text(x.board.label, esc(x.board.name), false, true) : '') + dot(x.stop) + (x.label ? text(x.label, say(x.to), x.end) : '')).join('')}
@@ -61,5 +78,5 @@ export function homeCard(home, look, l) {
 			${rows}
 		</ul>
 		<ul class="home-fares">${fares}</ul>
-		<p class="home-note">${say(home.note)}</p>`, 'home-card');
+		<p class="home-note">${say(home.note)}${home.exit && !routes ? `<br>${say(home.exit.credit)} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : ''}</p>`, 'home-card');
 }
