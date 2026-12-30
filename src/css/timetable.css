@@ -97,7 +97,9 @@
 
 .tt-body {
 	position: relative;
-	padding-top: 14px; /* место для первого часа */
+	padding: 14px 0 1px; /* сверху место для первого часа, снизу для последней линии */
+	/* Линия на каждый час, под карточками */
+	background: linear-gradient(#efefef 1px, transparent 1px) 0 14px / 100% calc(60 * var(--px));
 }
 
 .tt-scroll {
@@ -123,7 +125,7 @@
 	padding: 4px 1px 4px 5px;
 	overflow: hidden;
 	border-radius: 6px;
-	background: var(--soon);
+	background: linear-gradient(var(--soon), var(--soon)) #fff; /* белый снизу, чтобы линии часов не шли сквозь имена */
 	color: #000;
 }
 
@@ -134,7 +136,7 @@
 }
 
 .tt-day .gone {
-	background: var(--past);
+	background-image: linear-gradient(var(--past), var(--past));
 	color: rgba(0, 0, 0, .4);
 }
 
