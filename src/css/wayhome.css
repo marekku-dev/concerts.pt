@@ -1,12 +1,8 @@
 /* Как уехать с фестиваля (build/wayhome.mjs) */
 .home-map {
 	display: block;
-	width: calc(100% + 24px);
-	margin: 8px -12px 0;
-}
-
-.home-map .water {
-	fill: #eef4f7;
+	width: 100%;
+	margin: 10px 0 4px;
 }
 
 .home-map .park {
@@ -75,7 +71,6 @@
 }
 
 .home-lines span,
-.home-fares span,
 .home-note {
 	color: #767676;
 	font-size: 12px;
@@ -95,8 +90,11 @@
 
 .home-fares li {
 	display: grid;
-	grid-template-columns: 52px 1fr;
-	align-items: baseline;
+	grid-template-columns: 56px 1fr;
+}
+
+.home-fares span {
+	color: #767676;
 }
 
 .home-note {

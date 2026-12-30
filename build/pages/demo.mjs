@@ -18,9 +18,9 @@ export function demoPage() {
             title: 'Primavera Sound Porto', desc: '', h1: 'Primavera Sound Porto', look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
             facts: `<dl><div class="fact"><dt>${en ? 'Dates' : 'Datas'}</dt><dd>${en ? 'June 11–14, 2026' : '11–14 de junho de 2026'}</dd></div><div class="fact"><dt>${en ? 'Where' : 'Local'}</dt><dd><a href="${e.map || '#'}">Parque da Cidade, Porto</a></dd></div></dl>`,
             body: `<script>Date.now = () => Date.parse('2026-06-12T23:30:00+01:00');</script>
-	${timetableCard(table, e.look, l)}
-
 	${thereCard([guide], l)}
+
+	${timetableCard(table, e.look, l)}
 
 	${homeCard(home, e.look, l)}`,
         });

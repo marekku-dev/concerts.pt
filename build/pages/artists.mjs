@@ -61,8 +61,9 @@ export function artistPages(l) {
         const also = nearCard(near, l, past ? T[l].comingUp : undefined);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
+        const there = thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l);
         const body = past ? [setlistCard(e, l, true), videoCard(e, l), lineup, fact, thanks, also]
-            : [e.timetable ? timetableCard(e.timetable, e.look, l) : '', lineup, fact, thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
+            : [...(e.timetable ? [there, timetableCard(e.timetable, e.look, l), lineup, fact] : [lineup, fact, there]), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
