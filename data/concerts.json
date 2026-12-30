@@ -508,6 +508,7 @@
   },
   {
     "artist": "Jennifer Lopez",
+    "tour": "Space Angel Summer Tour",
     "dates": [
       "2027-06-30"
     ],
@@ -809,6 +810,7 @@
   },
   {
     "artist": "Bruno Mars",
+    "tour": "The Romantic Tour",
     "dates": [
       "2027-08-14",
       "2027-08-15"
@@ -870,6 +872,7 @@
   },
   {
     "artist": "Nick Cave",
+    "tour": { "en": "With Colin Greenwood", "pt": "Com Colin Greenwood" },
     "dates": [
       "2027-09-08",
       "2027-09-09",

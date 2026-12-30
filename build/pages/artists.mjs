@@ -69,7 +69,7 @@ export function artistPages(l) {
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
-            intro: past ? T[l].past : '', tour: e.tour, look: e.look,
+            intro: past ? T[l].past : '', tour: e.tour[l] || e.tour, look: e.look,
             facts: `<dl>
 			${rows}
 		</dl>
