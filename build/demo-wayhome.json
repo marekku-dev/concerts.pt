@@ -327,11 +327,7 @@
           },
           "soft": true
         }
-      ],
-      "credit": {
-        "en": "Map data",
-        "pt": "Dados do mapa"
-      }
+      ]
     }
   }
 }

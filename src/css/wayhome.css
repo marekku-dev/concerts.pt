@@ -135,10 +135,3 @@
 .home-note {
 	padding-top: 10px;
 }
-
-.home-note a {
-	color: inherit;
-	font-size: inherit;
-	text-decoration: underline dotted;
-	text-underline-offset: 3px;
-}

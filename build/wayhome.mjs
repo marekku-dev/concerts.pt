@@ -39,9 +39,8 @@ function squircle(d) {
     return `M${out.map(([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`).join('L')}`;
 }
 
-// Карта выхода: первые минуты пути от ворот до остановок. Положение улиц и остановок — по
-// OpenStreetMap (поэтому под карточкой обязательна подпись), рисунок упрощён по правилам схем метро:
-// все дуги вокруг центра площади, остальное под 90° и 45°, зазоры между линиями равные.
+// Карта выхода: первые минуты пути от ворот до остановок. Это схема, а не обводка карты:
+// верны стороны и порядок, координаты придуманы по сетке. Правила как у схем метро: все дуги вокруг центра площади, остальное под 90° и 45°, зазоры между линиями равные.
 function exitMap(home, paints, say, label) {
     const m = home.exit;
     const text = (x) => `<text x="${x.at[0]}" y="${x.at[1]}"${x.end ? ' text-anchor="end"' : ''}${x.soft ? ' class="soft"' : ''}>${say(x.text)}</text>`;
@@ -79,5 +78,5 @@ export function homeCard(home, look, l, routes = false) {
 			${rows}
 		</ul>
 		<ul class="home-fares">${fares}</ul>
-		<p class="home-note">${say(home.note)}${home.exit && !routes ? `<br>${say(home.exit.credit)} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` : ''}</p>`, 'home-card');
+		<p class="home-note">${say(home.note)}</p>`, 'home-card');
 }
