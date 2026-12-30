@@ -17,7 +17,6 @@ document.querySelectorAll('.timetable').forEach((card) => {
     const days = [...card.querySelectorAll('.tt-day')];
     const buttons = [...card.querySelectorAll('[data-day]')];
     const all = card.querySelector('.tt-all');
-    const heading = card.querySelector('.month-heading');
     const phone = matchMedia('(max-width: 768px)');
     let picked; // день, который выбрал человек; пока не выбрал, показываем сегодняшний
 
@@ -71,16 +70,13 @@ document.querySelectorAll('.timetable').forEach((card) => {
         days.forEach((d) => { d.hidden = d !== day; });
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === day.dataset.date)));
 
-        let playing = 0;
         day.querySelectorAll('li').forEach((li) => {
             const a = Number(li.dataset.a);
             const b = Number(li.dataset.b);
             const on = live && a <= minute && minute < b;
-            if (on) playing += 1;
             li.classList.toggle('live', on);
             li.classList.toggle('gone', b <= minute && isToday || day.dataset.date < date);
         });
-        heading.textContent = playing ? card.dataset.on : card.dataset.title;
 
         const line = day.querySelector('.tt-now');
         line.hidden = !live;

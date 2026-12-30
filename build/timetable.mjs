@@ -6,8 +6,8 @@ import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Timetable', now: 'On now', all: 'show all stages', less: 'show less', official: 'official timetable', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
-    pt: { title: 'Horários', now: 'Agora', all: 'ver todos os palcos', less: 'ver menos', official: 'horário oficial', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
+    en: { title: 'Timetable', all: 'show all stages', less: 'show less', official: 'official timetable', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+    pt: { title: 'Horários', all: 'ver todos os palcos', less: 'ver menos', official: 'horário oficial', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
 };
 
 // Минуты от полуночи дня фестиваля: 01:00 — ещё тот же вечер, 1500
@@ -41,8 +41,7 @@ export function timetableCard(table, look, l) {
     const paints = stageColors(look ? look.palette : [], names.length);
     const colors = new Map(names.map((n, i) => [n, paints[i]]));
     const label = (iso) => { const { y, m, d } = parts(iso); return `${t.days[new Date(Date.UTC(y, m, d)).getUTCDay()]} ${d}`; };
-    return `<section class="month-group timetable" data-title="${t.title}" data-on="${t.now}">
-		<h2 class="month-heading">${t.title}</h2>
+    return `<section class="month-group timetable" aria-label="${t.title}">
 		${table.days.length > 1 ? `<div class="tt-days">${table.days.map((d, i) => `<button type="button" data-day="${d.date}" aria-pressed="${!i}" aria-label="${formatDates([d.date], l, { long: true })}">${label(d.date)}</button>`).join('')}</div>` : ''}
 		${table.days.map((d, i) => day(d, colors, i)).join('\n\t\t')}
 		<button type="button" class="tt-link tt-all" data-less="${t.less}" data-all="${t.all}" aria-expanded="false" hidden>${t.all}</button>
