@@ -39,19 +39,20 @@ function squircle(d) {
     return `M${out.map(([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`).join('L')}`;
 }
 
-// Карта выхода: первые минуты пути от ворот до остановок. Обведена по OpenStreetMap,
-// поэтому под карточкой обязательна подпись с источником.
+// Карта выхода: первые минуты пути от ворот до остановок. Положение улиц и остановок — по
+// OpenStreetMap (поэтому под карточкой обязательна подпись), рисунок упрощён по правилам схем метро:
+// все дуги вокруг центра площади, остальное под 90° и 45°, зазоры между линиями равные.
 function exitMap(home, paints, say, label) {
     const m = home.exit;
-    const text = (x) => `<text x="${(x.label || x.at)[0]}" y="${(x.label || x.at)[1]}"${x.end ? ' text-anchor="end"' : ''}${x.soft ? ' class="soft"' : ''}>${say(x.text)}</text>`;
-    const [cx, cy, rx, ry] = m.round;
+    const text = (x) => `<text x="${x.at[0]}" y="${x.at[1]}"${x.end ? ' text-anchor="end"' : ''}${x.soft ? ' class="soft"' : ''}>${say(x.text)}</text>`;
+    const [cx, cy, r] = m.round;
     return `<svg class="home-map home-exit" viewBox="${m.box.join(' ')}" role="img" aria-label="${label}">
-			<defs>${m.walks.map((w) => (w.arrow ? `<marker id="to-${w.line}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${paints[w.line].on}"/></marker>` : '')).join('')}</defs>
 			<path class="beach" d="${m.beach}"/><path class="sea" d="${m.sea}"/><path class="park" d="${m.park}"/>
-			${m.roads.map((d) => `<path class="road" d="${d}"/>`).join('')}<ellipse class="road" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>
-			${m.walks.map((w) => `<path class="line" d="${w.d}" stroke="${paints[w.line].on}"${w.arrow ? ` marker-end="url(#to-${w.line})"` : ''}/>`).join('')}
-			${m.stops.map((s) => `<circle cx="${s.at[0]}" cy="${s.at[1]}" r="6.5" style="fill: ${paints[s.line].on}"/>${text(s)}`).join('')}
-			<circle class="gate" cx="${m.gate[0]}" cy="${m.gate[1]}" r="6"/>
+			${m.roads.map((d) => `<path class="road" d="${d.includes('L') ? squircle(d) : d}"/>`).join('')}<circle class="road" cx="${cx}" cy="${cy}" r="${r}"/>
+			${m.walks.map((w) => `<path class="line" d="${w.d}" stroke="${paints[w.line].on}"/>${w.arrow ? `<path d="M${w.arrow[0] - 8} ${w.arrow[1] + 8}l8 -8l8 8" class="line" stroke="${paints[w.line].on}"/>` : ''}`).join('')}
+			${m.stops.map(([x, y, w, h]) => `<rect class="stop" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/>`).join('')}
+			<circle class="gate" cx="${m.gate[0]}" cy="${m.gate[1]}" r="10"/>
+			${m.badges.map((b) => `<rect x="${b.at[0]}" y="${b.at[1]}" width="${b.width}" height="18" rx="6" fill="${paints[b.line].on}"/><text x="${b.at[0] + b.width / 2}" y="${b.at[1] + 13}" text-anchor="middle">${say(b.text)}</text>`).join('')}
 			${m.labels.map(text).join('')}
 		</svg>`;
 }

@@ -16,6 +16,12 @@
 	stroke-linecap: round;
 }
 
+.home-map circle {
+	fill: #fff;
+	stroke: #000;
+	stroke-width: 2;
+}
+
 /* Карта выхода: тихая подложка от края до края карточки, цвет только у пути */
 .home-exit {
 	width: calc(100% + 24px);
@@ -33,24 +39,30 @@
 .home-exit .road {
 	fill: none;
 	stroke: #ebebeb;
-	stroke-width: 11;
-	stroke-linecap: round;
+	stroke-width: 12;
 	stroke-linejoin: round;
 }
 
 .home-exit .line {
-	stroke-width: 4;
+	stroke-width: 5;
 }
 
-.home-map circle {
+.home-exit .stop {
 	fill: #fff;
 	stroke: #000;
-	stroke-width: 2;
+	stroke-width: 2.5;
+}
+
+.home-exit circle.road {
+	fill: #fff;
+	stroke: #ebebeb;
+	stroke-width: 12;
 }
 
 .home-map .start,
 .home-map .gate {
 	fill: #000;
+	stroke: none;
 }
 
 .home-map text {
