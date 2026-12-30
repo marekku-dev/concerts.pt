@@ -6,7 +6,8 @@
       "park": [54, 72, 24, 22],
       "start": [20, 74, 28, 8],
       "labels": [
-        { "at": [102, 100], "text": { "en": "Parque da Cidade", "pt": "Parque da Cidade" }, "soft": true }
+        { "at": [100, 87], "text": "Parque da", "soft": true },
+        { "at": [100, 101], "text": "Cidade", "soft": true }
       ]
     },
     "from": { "en": "Buses leave from Praça Cidade Salvador, the roundabout by the entrance.", "pt": "Os autocarros partem da Praça Cidade Salvador, a rotunda junto à entrada." },
