@@ -53,7 +53,8 @@ function week() {
     const say = (title, arr) => console.log(`\n# ${title}\n${arr.map((x) => `${dates(x)[0]} ${name(x)} | ${x.link}`).join('\n') || 'всё заполнено'}`);
     say('Нет времени начала (ближайшие 3 месяца)', soon.filter((x) => !x.info || !x.info.start));
     say('Есть время, но нет ожидаемого конца (setlist.fm)', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
-    say('Нет истории приездов (live.json)', pt.filter((x) => facts.artists[x.artist] && x.artist.split(', ').some((n) => !live[n])));
+    say('Нет живого видео (live.json)', pt.filter((x) => x.artist && x.artist.split(', ').some((n) => !(live[n] || {}).video)));
+    say('Нет истории приездов (live.json)', pt.filter((x) => facts.artists[x.artist] && x.artist.split(', ').some((n) => !(live[n] || {}).portugal)));
     say('Нет цены', pt.filter((x) => !x.price));
     const here = new Set(upcoming('PT').flatMap((x) => (isFest(x) ? x.concerts.flatMap((a) => [a.artist, ...(a.support || [])]) : x.artist.split(', '))));
     const trips = upcoming('ES').filter((x) => !isFest(x) && !here.has(x.artist));
@@ -121,6 +122,7 @@ function validate() {
         const visits = a.portugal || [];
         if (visits.some((v, k) => !day(v.date) || !v.place || !v.city || (k && v.date < visits[k - 1].date))) errors.push(`live ${n}: приезды с ошибкой или не по порядку`);
         if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
+        if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) errors.push(`live ${n}: видео неполное`);
         if (a.setlist && (!day(a.setlist.date) || !a.setlist.url || !a.setlist.songs.length)) errors.push(`live ${n}: сетлист неполный`);
     }
     for (const [n, x] of Object.entries(json('seen.json'))) if (!day(x.on) || !x.what) errors.push(`seen ${n}: нужны on и what`);

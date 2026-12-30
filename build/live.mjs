@@ -26,12 +26,12 @@ export const lastTime = (e, l) => {
 
 // Живое видео с официального канала. До нажатия с YouTube ничего не грузится:
 // показываем градиент артиста, плеер вставляет src/js/video.js. Без JS это ссылка.
-export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w) => {
+export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w, k, all) => {
     const v = w.video;
     return `<section class="month-group page-video">
-		<a class="video" href="https://www.youtube.com/watch?v=${esc(v.id)}" data-video="${esc(v.id)}" target="_blank" rel="noopener" aria-label="${T[l].play}: ${esc(w.name)}, ${esc(v.title)} (YouTube)"${e.look ? ` style="background: ${e.look.base} url(/img/mesh/${e.look.file}.webp) 50% 0 / cover"` : ''}>
-			<h2 class="month-heading">${T[l].video}</h2>
-			<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><path d="M26 20.5v23L45 32z"/></svg>
+		<a class="video${e.look && e.look.text === 'black' ? ' black' : ''}" href="https://www.youtube.com/watch?v=${esc(v.id)}" data-video="${esc(v.id)}" target="_blank" rel="noopener" aria-label="${T[l].play}: ${esc(w.name)}, ${esc(v.title)} (YouTube)"${e.look ? ` style="background: ${e.look.base} url(/img/mesh/${e.look.file}.webp) 50% 0 / cover"` : ''}>
+			<h2 class="month-heading">${all.length > 1 ? `${esc(w.name)} ${T[l].live}` : T[l].video}</h2>
+			<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 20.5v23L45 32z"/></svg>
 		</a>
 		<script type="module" src="/js/video.js"></script>
 	</section>`;

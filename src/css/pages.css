@@ -241,6 +241,22 @@
 	color: #fff;
 }
 
+.video.black .month-heading {
+	color: #000;
+}
+
+.video circle {
+	fill: #fff;
+}
+
+.video.black circle {
+	fill: #000;
+}
+
+.video.black path {
+	fill: #fff;
+}
+
 .video svg {
 	transition: transform 0.2s ease;
 }

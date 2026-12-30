@@ -62,12 +62,22 @@
   },
   "Bullet For My Valentine": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "o62WPqf7K1w",
+      "title": "Tears Don't Fall",
+      "place": "O2 Academy Birmingham, 2013"
+    },
     "portugal": [
       { "date": "2023-02-18", "place": "Sala Tejo", "city": "Lisbon", "tour": "UK & Europe 2023" },
       { "date": "2025-02-26", "place": "Sagres Campo Pequeno", "city": "Lisbon", "tour": "The Poisoned Ascendancy Tour" }
     ]
   },
   "Pendulum": {
+    "video": {
+      "id": "C5wlU7RQHAU",
+      "title": "Propane Nightmares",
+      "place": "Brixton Academy, London"
+    },
     "ownUnknown": true,
     "checked": "2026-12-29",
     "portugal": [
@@ -79,6 +89,11 @@
   },
   "Royal Blood": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "GSQo5zlAe2w",
+      "title": "Figure It Out",
+      "place": "Glastonbury 2023"
+    },
     "portugal": [
       { "date": "2015-04-02", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Royal Blood" },
       { "date": "2017-07-06", "place": "NOS Alive", "city": "Oeiras", "tour": "How Did We Get So Dark?", "festival": true },
@@ -118,6 +133,11 @@
   },
   "Mastodon": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "kAw7w1AOwS8",
+      "title": "Blood and Thunder",
+      "place": "Resurrection Fest 2022"
+    },
     "portugal": [
       { "date": "2003-04-09", "place": "Super Bock Super Rock", "city": "Vila Nova de Gaia", "tour": "Remission", "festival": true },
       { "date": "2003-04-10", "place": "Super Bock Super Rock", "city": "Lisbon", "tour": "Remission", "festival": true },
@@ -161,6 +181,11 @@
   },
   "Damien Rice": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "dBCOiUqvq5o",
+      "title": "The Blower's Daughter",
+      "place": "Best Kept Secret 2013"
+    },
     "portugal": [
       { "date": "2003-12-19", "place": "Pavilhão Atlântico", "city": "Lisbon" },
       { "date": "2015-06-06", "place": "NOS Primavera Sound", "city": "Porto", "tour": "My Favorite Faded Fantasy 2015", "festival": true },
@@ -170,6 +195,11 @@
   },
   "Simple Minds": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "6IWhDcHjkl4",
+      "title": "Don't You (Forget About Me)",
+      "place": "Edinburgh, 2015"
+    },
     "portugal": [
       { "date": "1980-10-06", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Empire and Dance Tour" },
       { "date": "1980-10-07", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Empire and Dance Tour" },
@@ -195,6 +225,11 @@
   },
   "Thirty Seconds to Mars": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "f1aZrWhuVe0",
+      "title": "The Kill",
+      "place": "Reading Festival 2011"
+    },
     "portugal": [
       { "date": "2008-02-15", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "2008 European Tour" },
       { "date": "2008-05-03", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "2008 European Tour" },
@@ -211,6 +246,11 @@
   },
   "Megadeth": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "HNVMKNBzqRc",
+      "title": "Wake Up Dead",
+      "place": "Athens, 2026"
+    },
     "portugal": [
       { "date": "1995-04-15", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais", "tour": "Youth in Europe" },
       { "date": "1997-07-03", "place": "Imperial ao Vivo", "city": "Porto", "tour": "Cryptic Writings Tour", "festival": true },
@@ -228,6 +268,11 @@
   },
   "Kula Shaker": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "UY9d1-4KllA",
+      "title": "Govinda",
+      "place": "KEXP studio, 2025"
+    },
     "portugal": [
       { "date": "2026-04-14", "place": "Casa da Música", "city": "Porto", "tour": "Wormslayer Tour" },
       { "date": "2026-08-20", "place": "Vilar de Mouros", "city": "Caminha", "tour": "Wormslayer Tour", "festival": true }
@@ -235,6 +280,11 @@
   },
   "Sabaton": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "L4-7UGdEqfE",
+      "title": "To Hell and Back",
+      "place": "Rock am Ring 2026"
+    },
     "portugal": [
       { "date": "2006-02-10", "place": "Hard Club", "city": "Porto", "tour": "Primo Victoria European Tour" },
       { "date": "2011-03-08", "place": "Cine-Teatro de Corroios", "city": "Corroios", "tour": "World War Tour" },
@@ -246,12 +296,22 @@
   },
   "The Calling": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "0bDlYv0ZVh8",
+      "title": "Wherever You Will Go",
+      "place": "Brookhaven Cherry Blossom Festival 2025"
+    },
     "portugal": [
       { "date": "2004-10-23", "place": "Paradise Garage", "city": "Lisbon" }
     ]
   },
   "Benjamin Clementine": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "S117l98dwU0",
+      "title": "Cornerstone",
+      "place": "Later... with Jools Holland, 2013"
+    },
     "total": 26,
     "since": 2015,
     "portugal": [
@@ -265,6 +325,11 @@
   },
   "Karol G": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "ckPbVDXw9Gc",
+      "title": "BbY WOW",
+      "place": "MetLife Stadium, Tropitour 2026"
+    },
     "portugal": [
       { "date": "2024-07-07", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" },
       { "date": "2024-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" }
@@ -272,6 +337,11 @@
   },
   "Jennifer Lopez": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "8qwNyRDl-UY",
+      "title": "On the Floor",
+      "place": "Stade de France, 2026"
+    },
     "portugal": [
       { "date": "2007-07-07", "place": "Estádio da Luz", "city": "Lisbon" },
       { "date": "2012-10-04", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dance Again World Tour" },
@@ -280,6 +350,11 @@
   },
   "Bruno Mars": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "aFbueod4reQ",
+      "title": "Risk It All",
+      "place": "The Romantic Tour, 2026"
+    },
     "portugal": [
       { "date": "2013-11-16", "place": "MEO Arena", "city": "Lisbon", "tour": "The Moonshine Jungle Tour" },
       { "date": "2017-04-04", "place": "MEO Arena", "city": "Lisbon", "tour": "24K Magic World Tour" },
@@ -288,6 +363,11 @@
   },
   "Nick Cave": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "HZY3gfcSNqU",
+      "title": "Into My Arms",
+      "place": "Copenhagen"
+    },
     "total": 18,
     "since": 1988,
     "portugal": [
@@ -300,6 +380,11 @@
   },
   "The Teskey Brothers": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "86DAAATkTUA",
+      "title": "Hold Me",
+      "place": "The Forum"
+    },
     "portugal": [
       { "date": "2023-04-08", "place": "Centro Cultural de Belém", "city": "Lisbon", "tour": "EU/UK Tour 2023" },
       { "date": "2025-07-11", "place": "NOS Alive", "city": "Oeiras", "festival": true }
@@ -307,6 +392,11 @@
   },
   "Mika": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "WaVrf-i4w94",
+      "title": "Grace Kelly",
+      "place": "Sinfonia Pop"
+    },
     "portugal": [
       { "date": "2008-07-10", "place": "Super Bock Super Rock", "city": "Lisbon", "festival": true },
       { "date": "2010-05-11", "place": "Campo Pequeno", "city": "Lisbon", "tour": "The Boy Who Knew Too Much Tour" },
@@ -321,6 +411,11 @@
   },
   "Dream Theater": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "f4En-2FfOgA",
+      "title": "Overture 1928 / Strange Déjà Vu",
+      "place": "Paris, 40th anniversary tour"
+    },
     "total": 16,
     "since": 2000,
     "portugal": [
@@ -334,6 +429,11 @@
   },
   "U2": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "_Ye8GLPUVsM",
+      "title": "With or Without You",
+      "place": "Boston, 2001"
+    },
     "portugal": [
       { "date": "1982-08-03", "place": "Vilar de Mouros", "city": "Caminha", "tour": "October Tour", "festival": true },
       { "date": "1993-05-15", "place": "Estádio José Alvalade", "city": "Lisbon", "tour": "Zoo TV Tour" },
@@ -347,6 +447,11 @@
   },
   "Patti Smith": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "2n6Ncrv9Kyg",
+      "title": "Because the Night",
+      "place": "Rock & Roll Hall of Fame, 2007"
+    },
     "portugal": [
       { "date": "2001-12-01", "place": "Pavilhão Carlos Lopes", "city": "Lisbon" },
       { "date": "2007-10-28", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Twelve Tour" },
@@ -361,6 +466,11 @@
   },
   "Simply Red": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "oKbsiNd4Q-Y",
+      "title": "Holding Back the Years",
+      "place": "Santiago"
+    },
     "portugal": [
       { "date": "1988-11-10", "place": "Pavilhão do Dramático de Cascais", "city": "Cascais" },
       { "date": "2000-03-25", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "The Spirit of Life Tour" },
@@ -372,14 +482,29 @@
   },
   "Toto": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "_yyrIXrj0Lc",
+      "title": "Africa",
+      "place": "Night of the Proms 2023"
+    },
     "portugal": []
   },
   "Alex Warren": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "mPZeR7_h8Lw",
+      "title": "Ordinary",
+      "place": "BRIT Awards 2026"
+    },
     "portugal": []
   },
   "James Blunt": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "bDkjs1rdj_4",
+      "title": "You're Beautiful",
+      "place": "Hits Radio Live Manchester 2026"
+    },
     "portugal": [
       { "date": "2006-06-16", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Back to Bedlam World Tour" },
       { "date": "2006-06-18", "place": "Algarve Summer Festival", "city": "Almancil", "tour": "Back to Bedlam World Tour", "festival": true },
@@ -391,12 +516,22 @@
   },
   "Motionless In White": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "tIJalo9XYTc",
+      "title": "R.I.P.",
+      "place": "LA Forum & Red Rocks"
+    },
     "portugal": [
       { "date": "2026-03-07", "place": "Sala Tejo", "city": "Lisbon", "tour": "The Afraid of the Dark Tour" }
     ]
   },
   "The Flaming Lips": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "douPPqRdFCA",
+      "title": "Do You Realize??",
+      "place": "Glastonbury 2017"
+    },
     "portugal": [
       { "date": "2000-08-13", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true },
       { "date": "2001-08-05", "place": "Festival do Sudoeste", "city": "Zambujeira do Mar", "festival": true },
@@ -407,6 +542,11 @@
   },
   "Epica": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "9nFlPviWyf8",
+      "title": "Cry for the Moon",
+      "place": "The Symphonic Synergy"
+    },
     "total": 17,
     "since": 2004,
     "portugal": [
@@ -419,6 +559,11 @@
   },
   "Meshuggah": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "FE7AuXNi2rU",
+      "title": "Do Not Look Down",
+      "place": "The Ophidian Trek"
+    },
     "portugal": [
       { "date": "2010-08-06", "place": "Vagos Open Air", "city": "Vagos", "tour": "2010 European Summer Tour", "festival": true },
       { "date": "2012-11-27", "place": "Hard Club", "city": "Porto", "tour": "The Ophidian Trek" },
@@ -428,6 +573,11 @@
   },
   "Till Lindemann": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "CNAf1h4QEkY",
+      "title": "Steh auf",
+      "place": "Moscow"
+    },
     "portugal": [
       { "date": "2025-06-28", "place": "Evil Live", "city": "Lisbon", "festival": true },
       { "date": "2025-11-17", "place": "MEO Arena", "city": "Lisbon", "tour": "Meine Welt Tour" }
@@ -448,6 +598,11 @@
   },
   "Within Temptation": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "iwMLcfjQ3TU",
+      "title": "Mother Earth",
+      "place": "Rock am Ring 2026"
+    },
     "total": 16,
     "since": 2003,
     "portugal": [
@@ -461,6 +616,11 @@
   },
   "Heilung": {
     "checked": "2026-12-29",
+    "video": {
+      "id": "QRg_8NNPTD8",
+      "title": "Krigsgaldr",
+      "place": "Castlefest 2017"
+    },
     "portugal": [
       { "date": "2018-08-23", "place": "Extramuralhas", "city": "Leiria", "festival": true }
     ]
@@ -562,5 +722,13 @@
   "Fall Out Boy": {
     "checked": "2026-12-29",
     "portugal": []
+  },
+  "Don Omar": {
+    "checked": "2026-12-30",
+    "video": {
+      "id": "B99TtWlFIYg",
+      "title": "Medley with Danza Kuduro",
+      "place": "Premio Lo Nuestro 2024"
+    }
   }
 }
