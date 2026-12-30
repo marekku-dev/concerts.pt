@@ -1,0 +1,64 @@
+{
+  "PRIMAVERA PORTO 2026": {
+    "source": "https://www.primaverasound.com/pt/porto/how-to-arrive-primavera-sound-oporto",
+    "map": {
+      "size": [336, 226],
+      "water": "M0 0 H12 V148 L60 196 H178 L194 212 H336 V226 H0 Z",
+      "park": [54, 74, 22, 24],
+      "start": [20, 74, 28, 8],
+      "labels": [
+        { "at": [97, 104], "text": { "en": "Parque da Cidade", "pt": "Parque da Cidade" }, "soft": true }
+      ]
+    },
+    "from": { "en": "Buses leave from Praça Cidade Salvador, the roundabout by the entrance.", "pt": "Os autocarros partem da Praça Cidade Salvador, a rotunda junto à entrada." },
+    "lines": [
+      {
+        "to": "Aliados",
+        "by": { "en": "shuttle every 10 min", "pt": "autocarro especial a cada 10 min" },
+        "from": { "en": "from the park side", "pt": "do lado do parque" },
+        "hours": "23:30–04:00",
+        "last": "20:00–00:00",
+        "path": "M34 78 V102 L56 124 H196 L236 164 V172",
+        "stop": [236, 172],
+        "label": [246, 176]
+      },
+      {
+        "to": "Campanhã",
+        "by": { "en": "shuttle every 22 min", "pt": "autocarro especial a cada 22 min" },
+        "from": { "en": "from the sea side", "pt": "do lado do mar" },
+        "hours": "00:30–04:00",
+        "last": { "en": "bus 205", "pt": "autocarro 205" },
+        "path": "M42 78 V98 L50 106 H76 L90 92 V80 L104 66 H286 L312 92 V192",
+        "stop": [312, 192],
+        "label": [302, 196],
+        "end": true
+      },
+      {
+        "to": { "en": "Aliados by the river", "pt": "Aliados pela marginal" },
+        "by": { "en": "bus 1M every 15 min", "pt": "autocarro 1M a cada 15 min" },
+        "from": { "en": "from the sea side", "pt": "do lado do mar" },
+        "hours": { "en": "all night", "pt": "toda a noite" },
+        "path": "M26 78 V138 L46 158 H168 L194 184 H224 L236 172",
+        "stop": [236, 172]
+      },
+      {
+        "to": "Trindade",
+        "by": { "en": "metro, line A", "pt": "metro, linha A" },
+        "from": { "en": "Matosinhos Sul, 10 min on foot", "pt": "Matosinhos Sul, 10 min a pé" },
+        "hours": { "en": "until 02:30", "pt": "até às 02:30" },
+        "last": { "en": "until 01:00", "pt": "até à 01:00" },
+        "path": "M44 46 V34 L58 20 H132 L236 124 V146",
+        "stop": [236, 146],
+        "label": [246, 150],
+        "board": { "at": [44, 46], "label": [54, 50], "name": "Matosinhos Sul" }
+      }
+    ],
+    "lastDay": { "en": "Sunday", "pt": "Domingo" },
+    "fares": [
+      { "price": "€2.50", "what": { "en": "one trip, sold by the bus stops", "pt": "uma viagem, à venda junto às paragens" } },
+      { "price": "€3.60", "what": { "en": "two trips on an Andante card, card not included", "pt": "duas viagens no cartão Andante, sem o custo do cartão" } },
+      { "price": "€16", "what": { "en": "Andante Tour, 72 hours", "pt": "Andante Tour, 72 horas" } }
+    ],
+    "note": { "en": "The Andante shop inside the festival closes at midnight.", "pt": "A loja Andante no recinto fecha à meia-noite." }
+  }
+}

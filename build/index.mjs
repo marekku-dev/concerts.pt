@@ -27,7 +27,7 @@ function copy(from, to) {
 }
 copy('src/static', '.');
 // Стили склеиваем в один файл, порядок важен
-write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages', 'timetable'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
+write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages', 'timetable', 'wayhome'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
 copy('src/js', 'js');
 
 for (const l of ['en', 'pt']) {

@@ -1,0 +1,104 @@
+/* Как уехать с фестиваля (build/wayhome.mjs) */
+.home-map {
+	display: block;
+	width: calc(100% + 24px);
+	margin: 8px -12px 0;
+}
+
+.home-map .water {
+	fill: #eef4f7;
+}
+
+.home-map .park {
+	fill: #e6f0dc;
+}
+
+.home-map .line {
+	fill: none;
+	stroke-width: 5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.home-map circle {
+	fill: #fff;
+	stroke: #000;
+	stroke-width: 2;
+}
+
+.home-map .start {
+	fill: #000;
+}
+
+.home-map text {
+	font-size: 12px;
+}
+
+.home-map .soft {
+	fill: #767676;
+}
+
+.home-card ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.home-card b {
+	font-weight: 400;
+}
+
+.home-lines {
+	display: grid;
+	gap: 12px;
+	padding-top: 12px !important;
+}
+
+.home-lines li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 12px;
+	padding-left: 14px;
+}
+
+/* Полоска цвета линии на схеме */
+.home-lines li::before {
+	content: '';
+	position: absolute;
+	top: 3px;
+	bottom: 2px;
+	left: 0;
+	width: 5px;
+	border-radius: 3px;
+	background: var(--line);
+}
+
+.home-lines span,
+.home-fares span,
+.home-note {
+	color: #767676;
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.home-lines b:nth-child(2),
+.home-lines span:last-child {
+	text-align: right;
+}
+
+.home-fares {
+	display: grid;
+	gap: 4px;
+	margin-top: 18px !important;
+}
+
+.home-fares li {
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	align-items: baseline;
+}
+
+.home-note {
+	padding-top: 10px;
+}
