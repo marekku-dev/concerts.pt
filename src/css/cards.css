@@ -292,6 +292,66 @@ a.city-link {
 
 /* ===== /MONTH CARDS ===== */
 
+/* Just announced: две плитки без белой подложки, вместе шириной с карточку */
+.month-group.fresh {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px;
+	margin-bottom: 0;
+	padding: 0;
+	background: none;
+}
+
+.fresh .month-heading {
+	grid-column: 1 / -1;
+	padding: 6px;
+}
+
+.fresh-tile {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+	aspect-ratio: 1;
+	padding: 12px;
+	color: #fff;
+	text-decoration: none;
+}
+
+.fresh-tile.black {
+	color: #000;
+}
+
+/* Осталась одна новость — плитка во всю ширину */
+.fresh .month-heading + .fresh-tile:last-child {
+	grid-column: 1 / -1;
+	aspect-ratio: 2;
+}
+
+.fresh-tile h3 {
+	font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
+	letter-spacing: -0.02em;
+	overflow-wrap: break-word;
+}
+
+@media (hover: hover) {
+	.fresh-tile::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: #fff;
+		opacity: 0;
+		transition: opacity 0.2s ease;
+	}
+
+	.fresh-tile:hover::after {
+		opacity: 0.1;
+	}
+}
+
 /* «More» в раскрытой карточке: ссылка на страницу концерта */
 .cards .more {
     text-align: center;

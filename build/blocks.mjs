@@ -1,7 +1,7 @@
 // Повторяющиеся куски страниц
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
-import { MONTHS, parts, placeName } from '../src/shared/format.js';
+import { formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML } from '../src/shared/card.js';
 import { allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, url } from './util.mjs';
@@ -30,10 +30,21 @@ const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'fest
 // Карточка с соседними концертами на странице концерта
 export const nearCard = (list, l) => (list.length ? card(T[l].also, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
 
-// Недавно объявленные концерты над списком. data-last у них — день, когда новость устареет.
+// Недавно объявленные концерты над списком: две плитки в градиентах артистов, ведут на страницу концерта.
+// data-last у них — день, когда новость устареет (src/js/cards.js).
 export const freshCard = (list, l) => {
-    const items = groupTours(list.map((e) => listItem(e, l))).slice(0, 4);
-    return items.length ? card(T[l].fresh, items.map((x) => block(x, l)).join('\n\t\t'), 'cards') : '';
+    const items = groupTours(list.filter((e) => e.slug && e.look).map((e) => listItem(e, l))).slice(0, 2);
+    const tile = (x) => {
+        const stops = x.stops || [x];
+        return `<a class="fresh-tile mesh ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="background: ${x.look.base} url(/img/mesh/${x.look.file}.webp) 50% 0 / cover">
+			<h3>${x.artist}</h3>
+			<p>${[...new Set(stops.map((s) => placeName(s.city, l)))].join(', ')}<br>${formatDates(x.dates, l)}</p>
+		</a>`;
+    };
+    return items.length ? `<section class="month-group fresh">
+		<h2 class="month-heading">${T[l].fresh}</h2>
+		${items.map(tile).join('\n\t\t')}
+	</section>` : '';
 };
 
 // Даты того же артиста в Испании: карточка на город или фестиваль.
