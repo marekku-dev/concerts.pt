@@ -439,6 +439,18 @@ a.city-link {
     text-underline-offset: 3px;
 }
 
+/* Флаг Испании перед подписью */
+.trips summary::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: linear-gradient(#c60b1e 25%, #ffc400 25% 75%, #c60b1e 75%);
+    vertical-align: -1px;
+}
+
 .trips[open] .trips-names {
     display: none;
 }

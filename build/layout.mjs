@@ -18,12 +18,13 @@ const nav = (l, home) => `<nav class="page-nav">
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
 const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('')}</div>`;
 
-// Переключатель городов на главной и на страницах городов. Обычные ссылки: у каждого города свой адрес
+// Переключатель на главной, на страницах городов и Испании. Обычные ссылки: у каждой страницы свой адрес
 const cities = (l, city) => `<nav class="cities" aria-label="${l === 'pt' ? 'Cidade' : 'City'}">${[
     ['all', l === 'pt' ? 'Todos' : 'All', url(l)], ['porto', AREAS.porto.name[l], url(l, AREAS.porto.slug[l])], ['lisbon', AREAS.lisbon.name[l], url(l, AREAS.lisbon.slug[l])],
+    ['spain', T[l].spain, url(l, l === 'pt' ? 'espanha' : 'spain')],
 ].map(([id, name, href]) => (id === city ? `<span aria-current="page">${name}</span>` : `<a href="${href}">${name}</a>`)).join('')}</nav>`;
 
-export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture, cls = '', city }) {
+export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture, city }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -62,7 +63,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<script defer src="/js/analytics.js"></script>
 </head>
 
-<body${home || cls ? ` class="${home ? 'home' : cls}"` : ''}>
+<body${home || facts ? ` class="${home ? 'home' : 'event'}"` : ''}>
 
 <div class="wrapper">
 

@@ -8,6 +8,7 @@ export function spainPage(l) {
     const en = l === 'en';
     const esUp = es.filter((e) => e.last >= today);
     page(l, { en: 'spain', pt: 'espanha' }, {
+        city: 'spain',
         title: en ? `Concerts in Spain ${YEAR}: Madrid, Barcelona and Beyond` : `Concertos em Espanha ${YEAR}: Madrid, Barcelona e Mais`,
         desc: en ? `Major international artists and festivals in Spain in ${YEAR}: Madrid, Barcelona, Valencia, Sevilla, Bilbao. Dates and ticket links in one place.`
             : `Grandes artistas internacionais e festivais em Espanha em ${YEAR}: Madrid, Barcelona, Valência, Sevilha, Bilbau. Datas e bilhetes num só sítio.`,
