@@ -1,6 +1,8 @@
 // Данные → события, из которых собираются все страницы, и их разметка для Google
 import { SITE, YEAR, readJSON, today } from './config.mjs';
 import { cityName, festivalPrice } from '../src/shared/format.js';
+import { saleEnds, saleOf } from './sale-data.mjs';
+import { BIG_TOUR } from '../src/shared/tours.js';
 import { fullDates, slugify, url } from './util.mjs';
 
 export const venues = readJSON('venues.json');
@@ -31,7 +33,7 @@ function normalize(data, country, year = YEAR) {
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '', lastInPortugal: x.lastInPortugal, announced: x.announced || '', added: x.added || '',
+            pricing: x.pricing || '', soldOut: x.soldOut || [], sale: saleOf(x.sale, x.link) || null, lastInPortugal: x.lastInPortugal, announced: x.announced || '', added: x.added || '',
             // Громкий концерт: арена или стадион. Поле big у концерта важнее площадки.
             big: !fest && (x.big ?? Boolean(v.big && !(x.info && x.info.hall))),
         };
@@ -55,6 +57,15 @@ function normalize(data, country, year = YEAR) {
 export const pt = normalize(readJSON('concerts.json'), 'PT');
 export const es = normalize(readJSON('concerts-es.json'), 'ES');
 export const lastYear = { pt: normalize(readJSON('archive/2026.json'), 'PT', '2026'), es: normalize(readJSON('archive/2026-es.json'), 'ES', '2026') };
+
+// Большой тур по стране: пять городов и больше. У него своя страница с календарём
+// (pages/tours.mjs), а на главной короткая карточка (src/shared/card.js).
+export const tours = [...new Set(pt.map((e) => e.key))].map((key) => pt.filter((e) => e.key === key && e.slug)).filter((stops) => stops.length >= BIG_TOUR).map((stops) => {
+    const dates = stops.flatMap((e) => e.dates).sort();
+    const slug = `${slugify(stops[0].name)}-portugal-${YEAR}`;
+    const { key, name, tour, look, fact, live: history, country } = stops[0];
+    return { key, name, tour, look, fact, live: history, country, stops, dates, last: dates[dates.length - 1], slug: { en: slug, pt: slug } };
+});
 
 // Одна остановка тура как отдельное событие: со своим городом и датой
 const atStop = (e, s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] });
@@ -90,9 +101,12 @@ trips.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPa
 // «Just announced»: объявленные за последние полтора месяца, свежие сверху. Распроданные не дразним.
 const FRESH_DAYS = 45;
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
-export const fresh = pt.filter((e) => e.announced && e.price !== 'Sold out' && e.last >= today && addDays(e.announced, FRESH_DAYS) >= today)
-    .map((e) => ({ ...e, until: [e.last, addDays(e.announced, FRESH_DAYS)].sort()[0] }))
-    .sort((a, b) => (a.announced < b.announced ? 1 : a.announced > b.announced ? -1 : 0));
+// Пока билеты не продаются и в первые дни продажи плитка держится дольше и стоит первой.
+export const selling = (e) => Boolean(e.sale && saleEnds(e.sale) > Date.now());
+const freshUntil = (e) => [e.last, [addDays(e.announced, FRESH_DAYS), selling(e) ? new Date(saleEnds(e.sale)).toISOString().slice(0, 10) : ''].sort()[1]].sort()[0];
+export const fresh = pt.filter((e) => e.announced && e.price !== 'Sold out' && freshUntil(e) >= today)
+    .map((e) => ({ ...e, until: freshUntil(e) }))
+    .sort((a, b) => selling(b) - selling(a) || (a.announced < b.announced ? 1 : a.announced > b.announced ? -1 : 0));
 
 // Три громких имени для описания страницы: сначала те, у кого есть своя страница
 export const topNames = (list, n = 3) => list.filter((e) => e.last >= today).slice(0, 40)

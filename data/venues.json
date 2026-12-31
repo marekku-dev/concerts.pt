@@ -351,67 +351,110 @@
   "forum-braga": {
     "name": "Forum Braga",
     "city": "Braga",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Forum+Braga"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Forum+Braga",
+    "getThere": {
+      "en": "Trains run from Porto São Bento and Campanhã to Braga.",
+      "pt": "Há comboios de Porto São Bento e Campanhã para Braga."
+    }
   },
   "centro-cultural-viana": {
     "name": "Centro Cultural de Viana do Castelo",
     "city": "Viana do Castelo",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Centro+Cultural+de+Viana+do+Castelo"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Centro+Cultural+de+Viana+do+Castelo",
+    "getThere": {
+      "en": "Trains run from Porto Campanhã to Viana do Castelo.",
+      "pt": "Há comboios de Porto Campanhã para Viana do Castelo."
+    }
   },
   "teatro-braganca": {
     "name": "Teatro Municipal de Bragança",
     "city": "Bragança",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Bragan%C3%A7a"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Bragan%C3%A7a",
+    "getThere": {
+      "en": "There is no train to Bragança. Buses run from Porto.",
+      "pt": "Não há comboio para Bragança. Há autocarros a partir do Porto."
+    }
   },
   "cnema-santarem": {
     "name": "CNEMA",
     "city": "Santarém",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=CNEMA+Santar%C3%A9m"
-  },
-  "coliseu-micaelense": {
-    "name": "Coliseu Micaelense",
-    "city": "Ponta Delgada",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Micaelense+Ponta+Delgada"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=CNEMA+Santar%C3%A9m",
+    "getThere": {
+      "en": "Trains between Lisbon and Porto stop at Santarém. The station is down by the river, below the city.",
+      "pt": "Os comboios entre Lisboa e Porto param em Santarém. A estação fica junto ao rio, abaixo da cidade."
+    }
   },
   "teatro-cine-gouveia": {
     "name": "Teatro Cine de Gouveia",
     "city": "Gouveia",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Cine+de+Gouveia"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Cine+de+Gouveia",
+    "getThere": {
+      "en": "Gouveia is in the Serra da Estrela and its train station is outside the town, so a car is easiest.",
+      "pt": "Gouveia fica na Serra da Estrela e a estação está fora da cidade: o mais fácil é ir de carro."
+    }
   },
   "teatro-montijo": {
     "name": "Cinema-Teatro Joaquim de Almeida",
     "city": "Montijo",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cinema-Teatro+Joaquim+de+Almeida+Montijo"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cinema-Teatro+Joaquim+de+Almeida+Montijo",
+    "getThere": {
+      "en": "From Lisbon, take the ferry from Cais do Sodré to Montijo. Check the time of the last boat back.",
+      "pt": "De Lisboa, há barco do Cais do Sodré para o Montijo. Veja a hora do último barco de volta."
+    }
   },
   "teatro-leiria": {
     "name": "Teatro José Lúcio da Silva",
     "city": "Leiria",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Jos%C3%A9+L%C3%BAcio+da+Silva+Leiria"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Jos%C3%A9+L%C3%BAcio+da+Silva+Leiria",
+    "getThere": {
+      "en": "Leiria's train station is outside the centre. Buses from Lisbon and Porto are easier.",
+      "pt": "A estação de comboios de Leiria fica fora do centro. É mais fácil ir de autocarro, a partir de Lisboa ou do Porto."
+    }
   },
   "teatro-das-figuras": {
     "name": "Teatro das Figuras",
     "city": "Faro",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+das+Figuras+Faro"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+das+Figuras+Faro",
+    "getThere": {
+      "en": "Trains run from Lisbon to Faro.",
+      "pt": "Há comboios de Lisboa para Faro."
+    }
   },
   "teatro-aveirense": {
     "name": "Teatro Aveirense",
     "city": "Aveiro",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Aveirense+Aveiro"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Aveirense+Aveiro",
+    "getThere": {
+      "en": "Trains between Lisbon and Porto stop at Aveiro.",
+      "pt": "Os comboios entre Lisboa e Porto param em Aveiro."
+    }
   },
   "convento-sao-francisco": {
     "name": "Convento São Francisco",
     "city": "Coimbra",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Convento+S%C3%A3o+Francisco+Coimbra"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Convento+S%C3%A3o+Francisco+Coimbra",
+    "getThere": {
+      "en": "Fast trains between Lisbon and Porto stop at Coimbra-B. The convent is across the river from the centre.",
+      "pt": "Os comboios rápidos entre Lisboa e Porto param em Coimbra-B. O convento fica do outro lado do rio, em frente ao centro."
+    }
   },
   "europarque": {
     "name": "Europarque",
     "city": "Santa Maria da Feira",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Europarque+Santa+Maria+da+Feira"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Europarque+Santa+Maria+da+Feira",
+    "getThere": {
+      "en": "Easiest by car: Europarque is close to the A1 motorway, south of Porto.",
+      "pt": "O mais fácil é ir de carro: o Europarque fica perto da A1, a sul do Porto."
+    }
   },
   "teatro-vila-real": {
     "name": "Teatro Municipal de Vila Real",
     "city": "Vila Real",
-    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Vila+Real"
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Vila+Real",
+    "getThere": {
+      "en": "There is no train to Vila Real. Buses run from Porto.",
+      "pt": "Não há comboio para Vila Real. Há autocarros a partir do Porto."
+    }
   },
   "povoa-arena": {
     "name": "Póvoa Arena",
@@ -420,6 +463,33 @@
     "getThere": {
       "en": "From Porto, take metro line B to Póvoa de Varzim.",
       "pt": "A partir do Porto, metro linha B até à Póvoa de Varzim."
+    }
+  },
+  "teatro-micaelense": {
+    "name": "Teatro Micaelense",
+    "city": "Ponta Delgada",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Micaelense+Ponta+Delgada",
+    "getThere": {
+      "en": "The theatre is in the centre of Ponta Delgada, on São Miguel island in the Azores. From the mainland you fly.",
+      "pt": "O teatro fica no centro de Ponta Delgada, em São Miguel, nos Açores. Do continente, só de avião."
+    }
+  },
+  "theatro-circo": {
+    "name": "Theatro Circo",
+    "city": "Braga",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Theatro+Circo+Braga",
+    "getThere": {
+      "en": "Trains run from Porto São Bento and Campanhã to Braga. The theatre is in the centre.",
+      "pt": "Há comboios de Porto São Bento e Campanhã para Braga. O teatro fica no centro."
+    }
+  },
+  "parque-santiago-viseu": {
+    "name": "Parque Urbano de Santiago",
+    "city": "Viseu",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+Urbano+de+Santiago+Viseu",
+    "getThere": {
+      "en": "There is no train to Viseu. Buses run from Lisbon and Porto.",
+      "pt": "Não há comboio para Viseu. Há autocarros a partir de Lisboa e do Porto."
     }
   }
 }

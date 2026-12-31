@@ -127,6 +127,10 @@ function validate() {
                     if (twice.length) bad(`повтор в афише: ${twice.join(', ')}`);
                 }
             }
+            if ((x.soldOut || []).some((d) => !x.dates.includes(d))) bad('soldOut: нет такой даты');
+            if (x.soldOut && x.soldOut.length === x.dates.length) bad('распродано всё: поставь price Sold out');
+            if (x.sale && !x.sale.stages && !/^\d{4}-\d\d-\d\dT\d\d:\d\d[+-]\d\d:\d\d$/.test(x.sale.on || '')) bad('sale.on: нужен вид 2027-02-05T10:00+00:00');
+            if (x.sale && x.sale.stages && x.sale.stages.some((s) => !s.to || !s.tile || !s.button)) bad('sale.stages: нужны to, tile и button');
             if (x.ticketNote && (!x.ticketNote.en || !x.ticketNote.pt)) bad('ticketNote неполный');
         }
     }

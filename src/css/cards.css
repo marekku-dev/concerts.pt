@@ -386,6 +386,32 @@
     gap: 6px;
 }
 
+/* Большой тур: два города крупно, остальные строкой */
+.expanded .tour-main {
+    margin-top: 14px;
+}
+
+.tour-link {
+    color: inherit;
+    font: 600 22px/24px "Funnel Display", Arial, Helvetica, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.tour-main p,
+.tour-rest {
+    color: #b3b3b3;
+    transition: color 0.1s linear 0.05s;
+}
+
+.tour-main .price-wrapper {
+    height: 24px;
+}
+
+.expanded .tour-rest {
+    margin-top: 16px;
+    line-height: 25px;
+}
+
 @media (hover: hover) {
     .cards .more-link:hover {
         color: #000;
@@ -523,7 +549,7 @@
     color: var(--ink);
 }
 
-.cards .tinted.lit :is(.price, .concert-city, .support, .more-link) {
+.cards .tinted.lit :is(.price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
     color: var(--soft);
 }
 

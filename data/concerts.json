@@ -194,7 +194,7 @@
     "dates": [
       "2027-04-03"
     ],
-    "price": "",
+    "price": "€30...55",
     "link": "https://set.bol.pt/Comprar/Bilhetes/189487-benjamin_clementine_back_to_basics_viana_do_castelo-sons_em_transito",
     "festival": null,
     "city": "Viana do Castelo",
@@ -203,7 +203,8 @@
     "announced": "2026-11-25",
     "venue": "centro-cultural-viana",
     "info": {
-      "start": "21:30"
+      "start": "21:30",
+      "doors": "20:30"
     }
   },
   {
@@ -273,7 +274,7 @@
       "2027-04-08"
     ],
     "price": "",
-    "link": "https://www.benjaminclementine.com/performances",
+    "link": "https://www.ticketline.pt/evento/benjamin-clementine-back-to-basics-109997",
     "festival": null,
     "city": "Bragança",
     "lastInPortugal": null,
@@ -290,7 +291,7 @@
     "dates": [
       "2027-04-10"
     ],
-    "price": "",
+    "price": "€40...50",
     "link": "https://www.ticketline.pt/evento/110184",
     "festival": null,
     "city": "Santarém",
@@ -299,7 +300,8 @@
     "announced": "2026-11-25",
     "venue": "cnema-santarem",
     "info": {
-      "start": "21:30"
+      "start": "21:30",
+      "doors": "20:30"
     }
   },
   {
@@ -366,14 +368,14 @@
     "dates": [
       "2027-04-14"
     ],
-    "price": "",
-    "link": "https://www.benjaminclementine.com/performances",
+    "price": "€35...40",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/190531-benjamin_clementine-teatro_micaelense/",
     "festival": null,
     "city": "Ponta Delgada",
     "lastInPortugal": null,
     "added": "2026-12-31",
     "announced": "2026-11-25",
-    "venue": "coliseu-micaelense",
+    "venue": "teatro-micaelense",
     "info": {
       "start": "21:30"
     }
@@ -407,8 +409,8 @@
     "dates": [
       "2027-04-17"
     ],
-    "price": "",
-    "link": "https://www.benjaminclementine.com/performances",
+    "price": "Sold out",
+    "link": "https://teatrocinegouveia.pt/",
     "festival": null,
     "city": "Gouveia",
     "lastInPortugal": null,
@@ -426,7 +428,7 @@
       "2027-04-18"
     ],
     "price": "",
-    "link": "https://www.benjaminclementine.com/performances",
+    "link": "https://www.ticketline.pt/evento/benjamin-clementine-back-to-basics-110828",
     "festival": null,
     "city": "Montijo",
     "lastInPortugal": null,
@@ -446,7 +448,7 @@
       "2027-04-22"
     ],
     "price": "€40...50",
-    "link": "https://www.benjaminclementine.com/performances",
+    "link": "https://www.teatrojlsilva.pt/evento/benjamin-clementine",
     "festival": null,
     "city": "Leiria",
     "lastInPortugal": null,
@@ -460,7 +462,11 @@
       "checked": "2026-12-31",
       "en": "April 20 and 22 are sold out.",
       "pt": "Os dias 20 e 22 de abril estão esgotados."
-    }
+    },
+    "soldOut": [
+      "2027-04-20",
+      "2027-04-22"
+    ]
   },
   {
     "artist": "The Calling",
@@ -490,7 +496,7 @@
       "2027-04-23",
       "2027-04-24"
     ],
-    "price": "",
+    "price": "Sold out",
     "link": "https://teatrodasfiguras.bol.pt/Comprar/Bilhetes/189771-benjamin_clementine_back_to_basics-tmf_servicos_municipalizados_de_faro/Sessoes",
     "festival": null,
     "city": "Faro",
@@ -531,7 +537,7 @@
       "2027-04-27",
       "2027-04-28"
     ],
-    "price": "",
+    "price": "Sold out",
     "link": "https://www.ticketline.pt/pt/evento/110109",
     "festival": null,
     "city": "Aveiro",
@@ -541,11 +547,6 @@
     "venue": "teatro-aveirense",
     "info": {
       "start": "21:30"
-    },
-    "ticketNote": {
-      "checked": "2026-12-31",
-      "en": "April 28 is sold out.",
-      "pt": "O dia 28 de abril está esgotado."
     }
   },
   {
@@ -569,9 +570,13 @@
     },
     "ticketNote": {
       "checked": "2026-12-31",
-      "en": "April 30 is sold out.",
-      "pt": "O dia 30 de abril está esgotado."
-    }
+      "en": "April 30 and May 1 are sold out.",
+      "pt": "Os dias 30 de abril e 1 de maio estão esgotados."
+    },
+    "soldOut": [
+      "2027-04-30",
+      "2027-05-01"
+    ]
   },
   {
     "artist": "Benjamin Clementine",
@@ -579,7 +584,7 @@
     "dates": [
       "2027-05-21"
     ],
-    "price": "",
+    "price": "€40...50",
     "link": "https://set.bol.pt/Comprar/Bilhetes/189494-benjamin_clementine_back_to_basic-sons_em_transito",
     "festival": null,
     "city": "Santa Maria da Feira",
@@ -862,6 +867,26 @@
       "checked": "2026-12-29",
       "en": "Part of the Douro & Porto Wine Festival, July 2 & 3. Natalie Imbruglia is on the bill too.",
       "pt": "Integrado no Douro & Porto Wine Festival, 2 e 3 de julho. Natalie Imbruglia também está no cartaz."
+    }
+  },
+  {
+    "artist": "Dropkick Murphys",
+    "tour": null,
+    "dates": [
+      "2027-07-02"
+    ],
+    "price": "€37",
+    "link": "https://www.masqueticket.com/en/entradas/dropkick-murphys-tour-lisboa-portugal-2027",
+    "festival": null,
+    "city": "Lisbon",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-12-18",
+    "venue": "lav-lisboa-ao-vivo",
+    "info": {
+      "doors": "19:30",
+      "start": "20:00",
+      "age": 6
     }
   },
   {
@@ -1194,6 +1219,21 @@
     "venue": "coliseu-lisboa"
   },
   {
+    "artist": "The Cardigans",
+    "tour": "Rock & Dão",
+    "dates": [
+      "2027-09-18"
+    ],
+    "price": "€35",
+    "link": "https://rockedao.bol.pt/",
+    "festival": null,
+    "city": "Viseu",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "parque-santiago-viseu"
+  },
+  {
     "artist": "The Flaming Lips",
     "tour": "The Teardrop Throbs",
     "dates": [
@@ -1263,6 +1303,25 @@
         "Periphery",
         "Vildhjarta"
       ],
+      "age": 6
+    }
+  },
+  {
+    "artist": "Agnes Obel",
+    "tour": "The Meaning of Flowers",
+    "dates": [
+      "2027-10-23"
+    ],
+    "price": "€20...25",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/189960-agnes_obel-theatro_circo/",
+    "festival": null,
+    "city": "Braga",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "venue": "theatro-circo",
+    "info": {
+      "doors": "21:00",
+      "start": "21:30",
       "age": 6
     }
   },

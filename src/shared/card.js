@@ -1,10 +1,11 @@
 // Карточка концерта и фестиваля в списках: одна и та же на главной (браузер)
 // и на страницах городов, площадок и Испании (сборка).
 import { exactDates, festivalPrice, formatDates, inCity, placeName, priceText } from './format.js';
+import { BIG_TOUR } from './tours.js';
 
 export const CARD = {
-    en: { more: 'more', since: 'since', tickets: 'Tickets' },
-    pt: { more: 'mais', since: 'desde', tickets: 'Bilhetes' },
+    en: { more: 'more', since: 'since', tickets: 'Tickets', also: 'Also' },
+    pt: { more: 'mais', since: 'desde', tickets: 'Bilhetes', also: 'E ainda' },
 };
 
 // Ссылка на страницу концерта, видна в раскрытой карточке
@@ -39,6 +40,23 @@ function stopsHTML(stops, artist, l) {
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
                         </a>
                     </div>`).join('');
+}
+
+// Большой тур: Лиссабон и Порту крупно, остальные города строкой ссылок.
+// Все даты с ценами — в календаре на странице тура.
+function bigTourHTML(item, l) {
+    const main = ['Lisbon', 'Porto'].flatMap((c) => item.stops.filter((s) => s.city === c));
+    const rest = item.stops.filter((s) => !main.includes(s));
+    return `${main.map((s) => `
+            <div class="concert-row tour-main detail">
+                <div><a href="${s.page}" class="tour-link">${placeName(s.city, l)}</a><p>${exactDates(s.dates, l)}</p></div>
+                <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
+                    <span class="price">${priceText(s.price, l) || CARD[l].tickets}</span>
+                    <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
+                </a>
+            </div>`).join('')}
+            <p class="detail tour-rest"><span>${main.length ? CARD[l].also : ''}</span> ${rest.map((s) => `<a href="${s.page}" class="more-link">${placeName(s.city, l)}</a>`).join(', ')}</p>
+            ${moreHTML({ page: item.tourPage, artist: item.artist }, l)}`;
 }
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
@@ -121,7 +139,7 @@ export function cardHTML(item, l) {
                 <h3>${nameHTML(item)}${lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
-            ${stopsHTML(item.stops, item.artist, l)}
+            ${item.tourPage && item.stops.length >= BIG_TOUR ? bigTourHTML(item, l) : stopsHTML(item.stops, item.artist, l)}
         `;
         }
 

@@ -171,6 +171,33 @@
       ]
     }
   },
+  "Dropkick Murphys": {
+    "checked": "2026-12-31",
+    "video": {
+      "id": "Eq-P-1Z4Xxc",
+      "title": "The Big Man",
+      "place": "Warped Tour, Long Beach 2025"
+    },
+    "portugal": [
+      { "date": "2026-08-19", "place": "Vilar de Mouros", "city": "Vilar de Mouros", "festival": true }
+    ]
+  },
+  "The Cardigans": {
+    "checked": "2026-12-31",
+    "video": {
+      "id": "vl9taaH69lE",
+      "title": "Live at Rosendal Garden Party",
+      "place": "Stockholm 2024"
+    }
+  },
+  "Agnes Obel": {
+    "checked": "2026-12-31",
+    "video": {
+      "id": "G2bpm8bkVLo",
+      "title": "Myopia",
+      "place": "National Sawdust, New York"
+    }
+  },
   "Mastodon": {
     "checked": "2026-12-29",
     "video": {

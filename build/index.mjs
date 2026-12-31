@@ -12,6 +12,7 @@ import { venuePages } from './pages/venues.mjs';
 import { cityPages } from './pages/cities.mjs';
 import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
+import { tourPages } from './pages/tours.mjs';
 import { mailEvents } from './mail.mjs';
 import { demoPage } from './pages/demo.mjs';
 import { salePages } from './pages/demo-sale.mjs';
@@ -37,6 +38,7 @@ for (const l of ['en', 'pt']) {
     cityPages(l);
     spainPage(l);
     artistPages(l);
+    tourPages(l);
     archivePage(l);
 }
 // Черновик Primavera есть всегда, остальные демо только с DEMO: localhost (npm run dev)

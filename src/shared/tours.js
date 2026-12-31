@@ -8,15 +8,18 @@ export const allDates = (item) => (item.type === 'festival' ? item.concerts.flat
 // Один тур, несколько городов: в данных это отдельные записи (у каждой своя
 // страница и билеты), а в списке — одна строка с общими датами. Города видны
 // в раскрытой карточке. Склеиваем записи одного артиста, если между датами
-// не больше двух недель.
+// не больше двух недель. У большого тура перерывы бывают длиннее.
+// Тур, где городов столько и больше, показываем по-своему: коротко, со своей страницей
+export const BIG_TOUR = 5;
+
 export function groupTours(data) {
     const out = [];
     data.forEach(item => {
         const same = item.type !== 'festival' && out.find(o => o.type !== 'festival' && o.artist === item.artist
-            && Math.abs(parseDay(item.dates[0]) - parseDay(o.dates[o.dates.length - 1])) <= 14 * 864e5);
+            && Math.abs(parseDay(item.dates[0]) - parseDay(o.dates[o.dates.length - 1])) <= (item.tourPage ? 90 : 14) * 864e5);
         if (!same) { out.push(item); return; }
         out[out.indexOf(same)] = {
-            artist: item.artist, look: same.look,
+            artist: item.artist, look: same.look, tourPage: item.tourPage,
             dates: [...same.dates, ...item.dates].sort(),
             lastInPortugal: same.lastInPortugal || item.lastInPortugal,
             stops: [...(same.stops || [same]), item],
