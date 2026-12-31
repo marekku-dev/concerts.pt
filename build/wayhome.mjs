@@ -1,5 +1,6 @@
-// Как уехать с фестиваля: своя схема линий, часы и цены. Данные приходят вместе с расписанием
+// Как уехать с фестиваля: своя схема линий, часы и цена каждого пути. Данные приходят вместе с расписанием
 // фестиваля, схема нарисована в них же. Цвета линий — из палитры обложки, вид — src/css/wayhome.css.
+import { readFileSync } from 'node:fs';
 import { card } from './blocks.mjs';
 import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
@@ -62,17 +63,24 @@ function wayMap(m, paints, say, label) {
 		</svg>`;
 }
 
+// Значки транспорта лежат файлами в build/transport: чтобы сменить рисунок, достаточно заменить .svg
+const icons = {};
+const icon = (mode) => (icons[mode] ||= readFileSync(new URL(`./transport/${mode}.svg`, import.meta.url), 'utf8').replace(/<\?xml[^>]*>/, '').trim().replace('<svg ', '<svg aria-hidden="true" '));
+
 export function homeCard(home, look, l) {
     const t = W[l];
     const say = (x) => esc(String(x !== null && typeof x === 'object' ? x[l] : x));
     const paints = stageColors(look ? look.palette : [], home.lines.length);
-    const rows = home.lines.map((x, i) => `<li style="--line: ${paints[i].on}"><b>${say(x.to)}</b><b>${say(x.hours)}</b><span>${say(x.by)}<br>${say(x.from)}</span><span>${x.last ? `${say(home.lastDay)}<br>${say(x.last)}` : ''}</span></li>`).join('\n\t\t\t');
-    const fares = (home.fares || []).map((f) => `<li><b>${f.price}</b><span>${say(f.what)}</span></li>`).join('');
+    const row = (left, right) => `<div><span>${left}</span><span>${right}</span></div>`;
+    const rows = home.lines.map((x, i) => `<li style="--line: ${paints[i].on}">${icon(x.mode)}
+				<div class="home-to"><b>${say(x.to)}</b><b>${say(x.price)}</b></div>
+				${row(say(x.by), `<b>${say(x.hours)}</b>`)}
+				${row(say(x.from), x.last ? `${say(home.lastDay)} ${say(x.last)}` : '')}
+			</li>`).join('\n\t\t\t');
     return card(t.title, `${wayMap(home.map, paints, say, t.map)}
 		<p class="home-note">${say(home.from)}</p>
 		<ul class="home-lines">
 			${rows}
 		</ul>
-		${fares ? `<ul class="home-fares">${fares}</ul>` : ''}
 		<p class="home-note">${say(home.note)}</p>`, 'home-card');
 }

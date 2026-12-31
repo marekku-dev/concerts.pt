@@ -8,6 +8,8 @@
     "lines": [
       {
         "to": "Aliados",
+        "mode": "bus",
+        "price": "€2.50",
         "by": {
           "en": "city centre, shuttle every 10 min",
           "pt": "centro, autocarro especial a cada 10 min"
@@ -21,6 +23,8 @@
       },
       {
         "to": "Campanhã",
+        "mode": "bus",
+        "price": "€2.50",
         "by": {
           "en": "train station, shuttle every 22 min",
           "pt": "comboios, autocarro especial a cada 22 min"
@@ -40,6 +44,8 @@
           "en": "Aliados by the river",
           "pt": "Aliados pela marginal"
         },
+        "mode": "bus",
+        "price": "€2.50",
         "by": {
           "en": "bus 1M every 15 min",
           "pt": "autocarro 1M a cada 15 min"
@@ -55,6 +61,8 @@
       },
       {
         "to": "Trindade",
+        "mode": "metro",
+        "price": "€1.85",
         "by": {
           "en": "city centre, metro line A",
           "pt": "centro, metro, linha A"
@@ -77,32 +85,9 @@
       "en": "Sunday",
       "pt": "Domingo"
     },
-    "fares": [
-      {
-        "price": "€2.50",
-        "what": {
-          "en": "One trip, sold by the stops",
-          "pt": "Uma viagem, à venda nas paragens"
-        }
-      },
-      {
-        "price": "€3.60",
-        "what": {
-          "en": "Two trips, plus the Andante card",
-          "pt": "Duas viagens, mais o cartão Andante"
-        }
-      },
-      {
-        "price": "€16",
-        "what": {
-          "en": "Andante Tour, 72 hours",
-          "pt": "Andante Tour, 72 horas"
-        }
-      }
-    ],
     "note": {
-      "en": "The Andante shop inside the festival closes at midnight.",
-      "pt": "A loja Andante no recinto fecha à meia-noite."
+      "en": "Bus tickets are sold by the stops. For the metro you also need an Andante card, €0.60; the Andante shop inside the festival closes at midnight.",
+      "pt": "Os bilhetes de autocarro vendem-se junto às paragens. Para o metro é preciso também o cartão Andante, €0.60; a loja Andante no recinto fecha à meia-noite."
     },
     "map": {
       "box": [
@@ -268,6 +253,8 @@
     "lines": [
       {
         "to": "Cais do Sodré",
+        "mode": "train",
+        "price": "€1.50",
         "by": {
           "en": "city centre, train",
           "pt": "centro, comboio"
@@ -283,6 +270,11 @@
       },
       {
         "to": "Cascais",
+        "mode": "train",
+        "price": {
+          "en": "up to €2.55",
+          "pt": "até €2.55"
+        },
         "by": {
           "en": "train, all stops on the way",
           "pt": "comboio, com todas as paragens"
@@ -298,6 +290,8 @@
       },
       {
         "to": "Santa Apolónia",
+        "mode": "bus",
+        "price": "€2.30",
         "by": {
           "en": "shuttle J",
           "pt": "autocarro especial J"
@@ -311,6 +305,8 @@
       },
       {
         "to": "Marquês de Pombal",
+        "mode": "bus",
+        "price": "€2.30",
         "by": {
           "en": "shuttle K",
           "pt": "autocarro especial K"
@@ -327,6 +323,8 @@
       },
       {
         "to": "Oriente",
+        "mode": "bus",
+        "price": "€2.30",
         "by": {
           "en": "shuttle L",
           "pt": "autocarro especial L"
@@ -343,25 +341,9 @@
       "en": "Thursday",
       "pt": "Quinta"
     },
-    "fares": [
-      {
-        "price": "€5",
-        "what": {
-          "en": "All day on Carris and the Cascais line",
-          "pt": "Um dia na Carris e na linha de Cascais"
-        }
-      },
-      {
-        "price": "€6.30",
-        "what": {
-          "en": "Return with the Cacilhas ferry",
-          "pt": "Ida e volta com o barco de Cacilhas"
-        }
-      }
-    ],
     "note": {
-      "en": "Any Carris ticket or pass works on the shuttles, or pay on board by card. Ferries from Cais do Sodré to Cacilhas also leave at 03:00 and 04:00.",
-      "pt": "Nos autocarros especiais serve qualquer bilhete ou passe da Carris, ou paga-se a bordo com cartão. Há também barcos do Cais do Sodré para Cacilhas às 03:00 e às 04:00."
+      "en": "On the shuttles you pay on board by card, or use any Carris ticket or pass. A €5 day ticket covers Carris and the Cascais line. Ferries from Cais do Sodré to Cacilhas also leave at 03:00 and 04:00.",
+      "pt": "Nos autocarros especiais paga-se a bordo com cartão, ou serve qualquer bilhete ou passe da Carris. Um bilhete diário de €5 vale na Carris e na linha de Cascais. Há também barcos do Cais do Sodré para Cacilhas às 03:00 e às 04:00."
     },
     "map": {
       "box": [
@@ -536,6 +518,8 @@
           "en": "Lisbon",
           "pt": "Lisboa"
         },
+        "mode": "bus",
+        "price": "€2.55",
         "by": {
           "en": "bus instead of the night train",
           "pt": "autocarro em vez do comboio da noite"
@@ -684,6 +668,11 @@
     "lines": [
       {
         "to": "Aliados",
+        "mode": "bus",
+        "price": {
+          "en": "Free",
+          "pt": "Grátis"
+        },
         "by": {
           "en": "city centre, every 8 min from midnight",
           "pt": "centro, a cada 8 min a partir da meia-noite"
@@ -699,6 +688,11 @@
           "en": "Car parks",
           "pt": "Parques"
         },
+        "mode": "bus",
+        "price": {
+          "en": "Free",
+          "pt": "Grátis"
+        },
         "by": {
           "en": "every 8 min",
           "pt": "a cada 8 min"
@@ -711,6 +705,11 @@
       },
       {
         "to": "MAR Shopping",
+        "mode": "bus",
+        "price": {
+          "en": "Free",
+          "pt": "Grátis"
+        },
         "by": {
           "en": "every 7 min",
           "pt": "a cada 7 min"
@@ -937,6 +936,11 @@
           "en": "Town",
           "pt": "Vila"
         },
+        "mode": "bus",
+        "price": {
+          "en": "Free",
+          "pt": "Grátis"
+        },
         "by": {
           "en": "free shuttle, or 900 m on foot",
           "pt": "autocarro gratuito, ou 900 m a pé"
@@ -954,6 +958,11 @@
         "to": {
           "en": "Campsite",
           "pt": "Campismo"
+        },
+        "mode": "bus",
+        "price": {
+          "en": "Free",
+          "pt": "Grátis"
         },
         "by": {
           "en": "next to the festival",

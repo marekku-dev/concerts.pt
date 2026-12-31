@@ -86,51 +86,52 @@
 
 .home-lines {
 	display: grid;
-	gap: 12px;
-	padding-top: 12px !important;
+	gap: 16px;
+	padding-top: 14px !important;
 }
 
 .home-lines li {
 	position: relative;
-	display: grid;
-	grid-template-columns: 1fr auto;
-	column-gap: 12px;
-	padding-left: 14px;
+	padding-left: 46px;
 }
 
-/* Полоска цвета линии на схеме */
-.home-lines li::before {
-	content: '';
+.home-lines li > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.home-lines li > .home-to {
+	line-height: 20px;
+}
+
+.home-lines div > :last-child {
+	flex: none;
+}
+
+/* Значок на плашке цвета линии со схемы */
+.home-lines svg {
 	position: absolute;
 	top: 3px;
-	bottom: 2px;
 	left: 0;
-	width: 5px;
-	border-radius: 3px;
+	box-sizing: border-box;
+	width: 34px;
+	height: 34px;
+	padding: 6px;
+	border-radius: 9px;
 	background: var(--line);
 }
 
 .home-lines span,
+.home-lines span b,
 .home-note {
 	color: #767676;
 	font-size: 12px;
 	line-height: 16px;
 }
 
-.home-lines b:nth-child(2),
-.home-lines span:last-child {
-	text-align: right;
-}
-
-.home-fares {
-	display: grid;
-	gap: 4px;
-	margin-top: 18px !important;
-}
-
-.home-fares li {
-	display: grid;
-	grid-template-columns: 56px 1fr;
+.home-lines span b {
+	color: #000;
 }
 
 .home-note {
