@@ -16,8 +16,12 @@ export const cityName = (city, l) => (l === 'pt' && CITY_PT[city]) || city;
 export const placeName = (cities, l) => cities.split(/( & |, )/)
     .map((p) => (p === ' & ' ? (l === 'pt' ? ' e ' : p) : cityName(p, l))).join('');
 
+// Предлог перед городом по-португальски: no Porto, na Figueira da Foz, em Lisboa
+const PREP = { Porto: 'no', Montijo: 'no', 'Figueira da Foz': 'na' };
+export const prepPt = (city) => PREP[city] || 'em';
+
 // «в Лиссабоне»: in Lisbon, em Lisboa, no Porto
-export const inCity = (city, l) => `${l === 'pt' ? (city === 'Porto' ? 'no' : 'em') : 'in'} ${cityName(city, l)}`;
+export const inCity = (city, l) => `${l === 'pt' ? prepPt(city) : 'in'} ${cityName(city, l)}`;
 
 const SOLD_OUT = { en: 'Sold out', pt: 'Esgotado' };
 export const priceText = (price, l) => (price === 'Sold out' ? SOLD_OUT[l] : price || '');

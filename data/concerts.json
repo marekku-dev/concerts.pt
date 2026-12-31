@@ -136,6 +136,25 @@
     "artist": "Benjamin Clementine",
     "tour": "Back to Basics",
     "dates": [
+      "2027-03-31",
+      "2027-04-01"
+    ],
+    "price": "€40...50",
+    "link": "https://blueticket.meo.pt/pt/event/16926",
+    "festival": null,
+    "city": "Braga",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "forum-braga",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
       "2027-04-02",
       "2027-04-04"
     ],
@@ -147,6 +166,24 @@
     "added": "2026-12-29",
     "announced": "2026-11-25",
     "venue": "coliseu-porto"
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-03"
+    ],
+    "price": "",
+    "link": "https://set.bol.pt/Comprar/Bilhetes/189487-benjamin_clementine_back_to_basics_viana_do_castelo-sons_em_transito",
+    "festival": null,
+    "city": "Viana do Castelo",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "centro-cultural-viana",
+    "info": {
+      "start": "21:30"
+    }
   },
   {
     "artist": "Simple Minds",
@@ -209,6 +246,42 @@
     "venue": "coliseu-lisboa"
   },
   {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-08"
+    ],
+    "price": "",
+    "link": "https://www.benjaminclementine.com/performances",
+    "festival": null,
+    "city": "Bragança",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-braganca",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-10"
+    ],
+    "price": "",
+    "link": "https://www.ticketline.pt/evento/110184",
+    "festival": null,
+    "city": "Santarém",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "cnema-santarem",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
     "artist": "Megadeth",
     "tour": "Breakout: Hibernation of the Nations",
     "dates": [
@@ -267,6 +340,24 @@
     "venue": "casa-da-musica"
   },
   {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-14"
+    ],
+    "price": "",
+    "link": "https://www.benjaminclementine.com/performances",
+    "festival": null,
+    "city": "Ponta Delgada",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "coliseu-micaelense",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
     "artist": "Sabaton",
     "tour": "The Legendary Tour",
     "dates": [
@@ -287,6 +378,67 @@
         "The Legendary Orchestra"
       ],
       "age": 6
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-17"
+    ],
+    "price": "",
+    "link": "https://www.benjaminclementine.com/performances",
+    "festival": null,
+    "city": "Gouveia",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-cine-gouveia",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-18"
+    ],
+    "price": "",
+    "link": "https://www.benjaminclementine.com/performances",
+    "festival": null,
+    "city": "Montijo",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-montijo",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-19",
+      "2027-04-20",
+      "2027-04-22"
+    ],
+    "price": "€40...50",
+    "link": "https://www.benjaminclementine.com/performances",
+    "festival": null,
+    "city": "Leiria",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-leiria",
+    "info": {
+      "start": "21:30"
+    },
+    "ticketNote": {
+      "checked": "2026-12-31",
+      "en": "April 20 and 22 are sold out.",
+      "pt": "Os dias 20 e 22 de abril estão esgotados."
     }
   },
   {
@@ -311,6 +463,25 @@
     }
   },
   {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-23",
+      "2027-04-24"
+    ],
+    "price": "",
+    "link": "https://teatrodasfiguras.bol.pt/Comprar/Bilhetes/189771-benjamin_clementine_back_to_basics-tmf_servicos_municipalizados_de_faro/Sessoes",
+    "festival": null,
+    "city": "Faro",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-das-figuras",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
     "artist": "The Calling",
     "dates": [
       "2027-04-24"
@@ -330,6 +501,91 @@
       "expected": {
         "end": "22:20"
       }
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-27",
+      "2027-04-28"
+    ],
+    "price": "",
+    "link": "https://www.ticketline.pt/pt/evento/110109",
+    "festival": null,
+    "city": "Aveiro",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-aveirense",
+    "info": {
+      "start": "21:30"
+    },
+    "ticketNote": {
+      "checked": "2026-12-31",
+      "en": "April 28 is sold out.",
+      "pt": "O dia 28 de abril está esgotado."
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-04-30",
+      "2027-05-01",
+      "2027-05-02"
+    ],
+    "price": "€40...50",
+    "link": "https://www.ticketline.pt/pt/evento/109958",
+    "festival": null,
+    "city": "Coimbra",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "convento-sao-francisco",
+    "info": {
+      "start": "21:30"
+    },
+    "ticketNote": {
+      "checked": "2026-12-31",
+      "en": "April 30 is sold out.",
+      "pt": "O dia 30 de abril está esgotado."
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-05-21"
+    ],
+    "price": "",
+    "link": "https://set.bol.pt/Comprar/Bilhetes/189494-benjamin_clementine_back_to_basic-sons_em_transito",
+    "festival": null,
+    "city": "Santa Maria da Feira",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "europarque",
+    "info": {
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Benjamin Clementine",
+    "tour": "Back to Basics",
+    "dates": [
+      "2027-05-22"
+    ],
+    "price": "Sold out",
+    "link": "https://www.ticketline.pt/evento/110079",
+    "festival": null,
+    "city": "Vila Real",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-11-25",
+    "venue": "teatro-vila-real",
+    "info": {
+      "start": "21:30"
     }
   },
   {

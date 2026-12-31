@@ -11,7 +11,7 @@ import { page } from '../layout.mjs';
 import { timetableCard } from '../timetable.mjs';
 import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
-import { cityName, formatDates, placeName, priceText } from '../../src/shared/format.js';
+import { cityName, formatDates, placeName, prepPt, priceText } from '../../src/shared/format.js';
 import { areaOf, clock, esc, fullDates, fullExactDates, url } from '../util.mjs';
 
 export function artistPages(l) {
@@ -23,7 +23,7 @@ export function artistPages(l) {
         const place = placeName(e.city, l);
         const multi = e.stops.length > 1;
         const area = areaOf(e.city);
-        const inn = e.city === 'Porto' ? 'no' : e.city === 'Figueira da Foz' ? 'na' : 'em';
+        const inn = prepPt(e.city);
         const where = multi ? land : place;
         // Пригород ищут по большому городу: в названии страницы «Lisbon (Oeiras)»
         const suburb = !multi && area && cityName(e.city, l) !== area.name[l];
@@ -56,8 +56,10 @@ export function artistPages(l) {
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
         const t0 = Date.parse(e.dates[0]);
-        const near = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0))
-            .filter((x, i, all) => !abroad || all.findIndex((y) => y.key === x.key) === i).slice(0, 4).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+        // Четыре ближайших по дате артиста. Тур по разным городам — один артист, одна строка
+        const rest = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0));
+        const who = [...new Set(rest.map((x) => x.key))].slice(0, 4);
+        const near = rest.filter((x, i) => who.includes(x.key) && (!abroad || rest.findIndex((y) => y.key === x.key) === i)).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
         const also = nearCard(near, l, past ? T[l].comingUp : undefined);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');

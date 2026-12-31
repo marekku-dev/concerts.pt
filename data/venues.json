@@ -347,5 +347,70 @@
     "name": "Plaza de España",
     "city": "Sevilla",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Plaza+de+Espa%C3%B1a%2C+Sevilla"
+  },
+  "forum-braga": {
+    "name": "Forum Braga",
+    "city": "Braga",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Forum+Braga"
+  },
+  "centro-cultural-viana": {
+    "name": "Centro Cultural de Viana do Castelo",
+    "city": "Viana do Castelo",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Centro+Cultural+de+Viana+do+Castelo"
+  },
+  "teatro-braganca": {
+    "name": "Teatro Municipal de Bragança",
+    "city": "Bragança",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Bragan%C3%A7a"
+  },
+  "cnema-santarem": {
+    "name": "CNEMA",
+    "city": "Santarém",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=CNEMA+Santar%C3%A9m"
+  },
+  "coliseu-micaelense": {
+    "name": "Coliseu Micaelense",
+    "city": "Ponta Delgada",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Micaelense+Ponta+Delgada"
+  },
+  "teatro-cine-gouveia": {
+    "name": "Teatro Cine de Gouveia",
+    "city": "Gouveia",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Cine+de+Gouveia"
+  },
+  "teatro-montijo": {
+    "name": "Cinema-Teatro Joaquim de Almeida",
+    "city": "Montijo",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cinema-Teatro+Joaquim+de+Almeida+Montijo"
+  },
+  "teatro-leiria": {
+    "name": "Teatro José Lúcio da Silva",
+    "city": "Leiria",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Jos%C3%A9+L%C3%BAcio+da+Silva+Leiria"
+  },
+  "teatro-das-figuras": {
+    "name": "Teatro das Figuras",
+    "city": "Faro",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+das+Figuras+Faro"
+  },
+  "teatro-aveirense": {
+    "name": "Teatro Aveirense",
+    "city": "Aveiro",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Aveirense+Aveiro"
+  },
+  "convento-sao-francisco": {
+    "name": "Convento São Francisco",
+    "city": "Coimbra",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Convento+S%C3%A3o+Francisco+Coimbra"
+  },
+  "europarque": {
+    "name": "Europarque",
+    "city": "Santa Maria da Feira",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Europarque+Santa+Maria+da+Feira"
+  },
+  "teatro-vila-real": {
+    "name": "Teatro Municipal de Vila Real",
+    "city": "Vila Real",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Vila+Real"
   }
 }
