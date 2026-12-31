@@ -59,28 +59,31 @@
 
 /* Город: стоит на одном месте на главной и на страницах городов, поэтому высота карточки общая */
 .with-cities {
-	display: flex;
-	flex-direction: column;
-	min-height: 220px;
-	padding-bottom: 14px;
+	min-height: 178px;
+	padding-bottom: 12px;
 }
 
+/* Продолжает вводную карточку, а при прокрутке прилипает к верху.
+   Серая полоса снизу — тот же промежуток, что между карточками */
 .cities {
+	position: sticky;
+	top: 0;
+	z-index: 10;
 	display: flex;
-	gap: 18px;
-	margin-top: auto;
-	padding-top: 24px;
+	margin-top: -4px;
+	padding: 0 4px;
+	background: #fff;
+	box-shadow: 0 4px 0 #f5f5f5;
 }
 
+/* Поля вокруг слов большие, чтобы легко попасть пальцем */
 .cities > * {
-	font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
+	padding: 12px 5px 12px 8px;
+	font: 600 18px/20px "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
 }
 
-/* Поля невидимые, чтобы легко попасть пальцем */
 .cities a {
-	margin: -12px -9px;
-	padding: 12px 9px;
 	color: #b3b3b3;
 	text-decoration: none;
 }
