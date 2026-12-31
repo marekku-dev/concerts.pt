@@ -167,18 +167,21 @@
     line-height: 20px;
 }
 
-/* Подписи NEW и SINCE 2004: маленький индекс у верхнего края имени, как ™.
-   Пробела перед ним нет, поэтому от последнего слова он не отрывается */
+/* Подписи NEW и SINCE 2004: плашка в цветах артиста (build/blocks.mjs), стоит как ™.
+   Пробела перед ней нет, поэтому от последнего слова она не отрывается */
 .last-in-pt {
-    margin-left: 3px;
-    color: #999;
-    font-size: 9px;
+    margin-left: 4px;
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: var(--tag, #000);
+    color: var(--tag-ink, #fff);
+    font-size: 8px;
+    font-weight: 700;
     line-height: 0;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     white-space: nowrap;
     vertical-align: 5px;
-    transition: color 0.1s linear 0.05s;
 }
 
 /* Фестивальные строки, скрытые до раскрытия (только featured видны свёрнутыми) */
@@ -548,8 +551,14 @@
     color: var(--ink);
 }
 
-.cards .tinted.lit :is(.last-in-pt, .price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
+.cards .tinted.lit :is(.price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
     color: var(--soft);
+}
+
+/* На градиенте цветная плашка потерялась бы */
+.cards .tinted.lit .last-in-pt {
+    background: var(--ink);
+    color: var(--base);
 }
 
 .cards .tinted.lit .ticket-icon {

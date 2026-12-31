@@ -30,9 +30,20 @@ const listItem = (e, l) => ({
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates })) : undefined,
 });
 
+// Плашка NEW в цветах артиста: два самых ярких цвета обложки, буквы белые или чёрные, что читается лучше
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const vivid = (hex) => { const c = rgb(hex); return (Math.max(...c) - Math.min(...c)) * (0.4 + Math.max(...c)); };
+const light = (hex) => rgb(hex).reduce((sum, v, i) => sum + (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][i], 0);
+const ink = (hex) => (light(hex) > 0.3 ? '#000' : '#fff');
+function tag(palette) {
+    const colors = [...new Set(palette)].sort((a, b) => vivid(b) - vivid(a));
+    const second = colors.slice(1, 4).find((c) => ink(c) === ink(colors[0]) && vivid(c) > vivid(colors[0]) * 0.5) || colors[0];
+    return `--tag: linear-gradient(100deg, ${colors[0]}, ${second}); --tag-ink: ${ink(colors[0])}`;
+}
+
 // Карточка списка: по клику раскрывается, внутри градиент артиста
 const lastDay = (item) => allDates(item).pop();
-const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} ${item.id || item.stops ? `data-id="${(item.stops || [item]).map((s) => s.id).join(' ')}" ` : ''}data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
+const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}; ${tag(item.look.palette)}"` : ''} ${item.id || item.stops ? `data-id="${(item.stops || [item]).map((s) => s.id).join(' ')}" ` : ''}data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
 
 // Карточка с соседними концертами на странице концерта
 export const nearCard = (list, l, title = T[l].also) => (list.length ? card(title, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
