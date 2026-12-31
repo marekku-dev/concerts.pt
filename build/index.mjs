@@ -14,6 +14,7 @@ import { spainPage } from './pages/spain.mjs';
 import { artistPages } from './pages/artists.mjs';
 import { mailEvents } from './mail.mjs';
 import { demoPage } from './pages/demo.mjs';
+import { salePages } from './pages/demo-sale.mjs';
 import { archivePage } from './pages/archive.mjs';
 
 // Повторы нужны, когда рядом работает npm run dev и собирает ту же папку
@@ -27,7 +28,7 @@ function copy(from, to) {
 }
 copy('src/static', '.');
 // Стили склеиваем в один файл, порядок важен
-write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages', 'timetable', 'wayhome'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
+write('css/site.css', ['base', 'cards', 'subscribe', 'cookies', 'pages', 'timetable', 'wayhome', 'sale'].map((f) => fs.readFileSync(path.join(ROOT, `src/css/${f}.css`), 'utf8')).join('\n'));
 copy('src/js', 'js');
 
 for (const l of ['en', 'pt']) {
@@ -41,6 +42,7 @@ for (const l of ['en', 'pt']) {
 // Черновик Primavera есть всегда, остальные демо только с DEMO: localhost (npm run dev)
 // и адреса веток в Netlify. Там от поисковиков закрыто всё.
 demoPage();
+salePages();
 if (process.env.DEMO) {
     write('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
 }

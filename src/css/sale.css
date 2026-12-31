@@ -1,0 +1,100 @@
+/* Билеты ещё не продаются: шаги, цены (build/sale.mjs) */
+.steps {
+	padding-top: 10px;
+	list-style: none;
+}
+
+.steps li {
+	position: relative;
+	padding: 0 0 26px 24px;
+}
+
+.steps li:last-child {
+	padding-bottom: 6px;
+}
+
+/* Линия с отметками, как у графика вечера, только сверху вниз */
+.steps li::before {
+	content: "";
+	position: absolute;
+	top: 6px;
+	bottom: -6px;
+	left: 3px;
+	width: 2px;
+	background: #e5e5e5;
+}
+
+.steps li:last-child::before {
+	display: none;
+}
+
+.steps li::after {
+	content: "";
+	position: absolute;
+	top: 6px;
+	left: 0;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ccc;
+}
+
+.steps .past::before,
+.steps .past::after,
+.steps .now::after {
+	background: #000;
+}
+
+.steps .now::after {
+	box-shadow: 0 0 0 4px #e5e5e5;
+}
+
+.step-name {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.step-name > :last-child {
+	flex: none;
+}
+
+.steps li > p {
+	margin-top: 6px;
+	color: #767676;
+}
+
+.steps .now > p {
+	color: #000;
+}
+
+.steps .past,
+.steps .past > p {
+	color: #b3b3b3;
+}
+
+.steps .now h3::after {
+	content: "now";
+	margin-left: 8px;
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: #000;
+	color: #fff;
+	font-size: 13px;
+	line-height: 16px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+html[lang^="pt"] .steps .now h3::after {
+	content: "agora";
+}
+
+.sale-prices .step-name {
+	padding: 4px 0;
+}
+
+.sale-note {
+	padding: 8px 0 6px;
+	color: #767676;
+}

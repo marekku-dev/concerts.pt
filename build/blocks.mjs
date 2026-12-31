@@ -33,8 +33,8 @@ export const nearCard = (list, l, title = T[l].also) => (list.length ? card(titl
 // Недавно объявленные концерты над списком: две белые плитки, ведут на страницу концерта.
 // Градиент артиста проступает по наведению.
 // data-last у них — день, когда новость устареет (src/js/cards.js).
-export const freshCard = (list, l) => {
-    const items = groupTours(list.filter((e) => e.slug && e.look).map((e) => listItem(e, l))).slice(0, 2);
+export const freshCard = (list, l, first = '') => {
+    const items = groupTours(list.filter((e) => e.slug && e.look).map((e) => listItem(e, l))).slice(0, first ? 1 : 2);
     const tile = (x) => {
         const stops = x.stops || [x];
         return `<a class="fresh-tile ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="--base: ${x.look.base}; --mesh: url(/img/mesh/${x.look.file}.webp)">
@@ -45,8 +45,8 @@ export const freshCard = (list, l) => {
 			<p>${[...new Set(stops.map((s) => placeName(s.city, l)))].join(', ')}<br>${formatDates(x.dates, l)}</p>
 		</a>`;
     };
-    return items.length ? `<section class="month-group fresh">
-		${items.map(tile).join('\n\t\t')}
+    return items.length || first ? `<section class="month-group fresh">
+		${first}${items.map(tile).join('\n\t\t')}
 	</section>` : '';
 };
 

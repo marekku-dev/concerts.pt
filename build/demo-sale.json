@@ -1,0 +1,53 @@
+{
+ "Radiohead": {
+  "source": "https://www.radiox.co.uk/artists/radiohead/2025-dates-how-to-buy-tickets/",
+  "link": "https://www.radiohead.com",
+  "stages": [
+   { "to": "2025-09-05T11:00+02:00",
+     "tile": { "en": "Register from Sep 5", "pt": "Registo a 5 set" },
+     "button": { "en": "Registration opens Sep 5, 11 am", "pt": "O registo abre a 5 set, 11h00" },
+     "note": { "en": "Tickets go only to people who register first.", "pt": "Só quem se registar pode comprar bilhete." } },
+   { "from": "2025-09-05T11:00+02:00", "to": "2025-09-07T23:00+02:00", "open": true,
+     "tile": { "en": "Register by Sep 7", "pt": "Registo até 7 set" },
+     "button": { "en": "Register", "pt": "Fazer o registo" },
+     "note": { "en": "Open until Sunday, September 7, 11 pm. Without it you can't buy a ticket.", "pt": "Aberto até domingo, 7 de setembro, 23h00. Sem registo não há bilhete." } },
+   { "from": "2025-09-07T23:00+02:00", "to": "2025-09-12T11:00+02:00",
+     "tile": { "en": "Tickets Sep 12", "pt": "Bilhetes a 12 set" },
+     "button": { "en": "Tickets on sale Sep 12, 11 am", "pt": "Bilhetes à venda a 12 set, 11h00" },
+     "note": { "en": "Registration is closed. You need the code from the email.", "pt": "O registo já fechou. É preciso o código do email." } },
+   { "from": "2025-09-12T11:00+02:00", "to": "2025-09-12T18:00+02:00", "open": true,
+     "tile": { "en": "On sale now", "pt": "À venda agora" },
+     "button": { "en": "Get tickets", "pt": "Comprar bilhetes" },
+     "note": { "en": "Until 6 pm, only with the code from the email.", "pt": "Até às 18h00, só com o código do email." } }
+  ],
+  "steps": [
+   { "from": "2025-09-05T11:00+02:00", "to": "2025-09-07T23:00+02:00",
+     "name": { "en": "Register", "pt": "Faça o registo" },
+     "when": { "en": "Sep 5–7", "pt": "5–7 set" },
+     "text": { "en": ["Go to radiohead.com and leave your name, email, phone and city. It takes one form, once per person.", "Tick every city you could travel to. The one closest to you gives the best chance.", "There is no rush: the first hour and the last hour count the same."],
+               "pt": ["Em radiohead.com, deixe nome, email, telefone e cidade. É um formulário, uma vez por pessoa.", "Escolha todas as cidades a que pode ir. A mais próxima de si dá mais hipóteses.", "Não há pressa: a primeira hora e a última valem o mesmo."] } },
+   { "from": "2025-09-07T23:00+02:00", "to": "2025-09-10T23:00+02:00",
+     "name": { "en": "Wait for the code", "pt": "Espere pelo código" },
+     "when": { "en": "by Sep 10, 11 pm", "pt": "até 10 set, 23h00" },
+     "text": { "en": ["The code comes by email and works for one of your cities. Check the spam folder too.", "No code? You are on the waiting list already. If tickets are left, you hear at least a day before the next sale."],
+               "pt": ["O código chega por email e vale para uma das suas cidades. Veja também o spam.", "Sem código? Já está na lista de espera. Se sobrarem bilhetes, avisam pelo menos um dia antes da próxima venda."] } },
+   { "from": "2025-09-12T10:30+02:00", "to": "2025-09-12T11:00+02:00",
+     "name": { "en": "Join the queue", "pt": "Entre na fila" },
+     "when": { "en": "Sep 12, 10:30 am", "pt": "12 set, 10h30" },
+     "text": { "en": ["Open the link from the email half an hour early. One device, one tab, and don't refresh the page.", "You may be asked for a second code, sent to the same email. That one only checks it's you."],
+               "pt": ["Abra o link do email meia hora antes. Um só aparelho, um só separador, e não atualize a página.", "Podem pedir um segundo código, enviado para o mesmo email. Serve só para confirmar que é você."] } },
+   { "from": "2025-09-12T11:00+02:00", "to": "2025-09-12T18:00+02:00",
+     "name": { "en": "Buy", "pt": "Compre" },
+     "when": { "en": "Sep 12, 11 am – 6 pm", "pt": "12 set, 11h00–18h00" },
+     "text": { "en": ["When your turn comes, enter the code, pick one night and up to 4 tickets. Buy for two nights and the order can be cancelled.", "A code doesn't guarantee a ticket, so have a second choice of night and seats, and your card at hand."],
+               "pt": ["Quando chegar a sua vez, introduza o código, escolha uma noite e até 4 bilhetes. Se comprar para duas noites, podem cancelar a compra.", "O código não garante bilhete: tenha uma segunda opção de noite e de lugar, e o cartão à mão."] } }
+  ],
+  "prices": [
+   { "what": { "en": "Standing", "pt": "Plateia em pé" }, "price": "€97" },
+   { "what": { "en": "Seats", "pt": "Bancada" }, "price": "€55, 84, 90, 98, 135" },
+   { "what": { "en": "VIP", "pt": "VIP" }, "price": "€253" }
+  ],
+  "priceNote": { "en": "Plus booking fees. The prices are fixed and won't go up while you queue.", "pt": "Mais taxas de reserva. Os preços são fixos e não sobem enquanto espera na fila." },
+  "miss": { "en": "Later, fans can pass tickets on at the original price, only on the official site. It opens closer to the concert. Tickets bought elsewhere can be cancelled, and some venues check the name.", "pt": "Mais tarde, os fãs poderão revender bilhetes ao preço original, só no site oficial. Abre mais perto do concerto. Os bilhetes comprados noutros sites podem ser cancelados e algumas salas verificam o nome." }
+ }
+}

@@ -6,6 +6,7 @@
 /* Ссылки назад в сером поле над карточкой */
 .page-back {
 	display: flex;
+	min-height: 20px;
 	justify-content: space-between;
 	gap: 14px;
 	position: absolute;
@@ -33,9 +34,18 @@
 /* Язык: текущий чёрный, второй серый. Поля невидимые, чтобы легко попасть пальцем */
 .langs {
 	display: flex;
+	align-self: center;
 	gap: 6px;
-	text-transform: uppercase;
 	margin-left: auto;
+	margin-right: -1px;
+}
+
+/* Как подписи месяцев */
+.langs > * {
+	font-size: 13px;
+	line-height: 16px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 .langs span {

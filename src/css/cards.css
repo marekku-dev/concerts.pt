@@ -322,7 +322,8 @@ a.city-link {
 	--ink: #000;
 }
 
-.fresh-tile div p {
+.fresh-tile div p,
+.fresh-tile div p span {
 	font-size: 13px;
 	line-height: 16px;
 	letter-spacing: 1px;
