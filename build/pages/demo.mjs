@@ -68,11 +68,11 @@ export function demoPage() {
 		<p class="page-note">${esc(festPricing(old.pricing, l))}.</p>` : ''}`,
                 body: [
                     main ? "<script>{ const Real = Date, stop = Real.parse('2026-06-12T23:30:00+01:00'); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(stop); } static now() { return stop; } }; }</script>" : '',
+                    main ? lineupCard(table, old.concerts, l) : '',
                     thereCard([guide], l),
                     main ? timetableCard(table, e.look, l) : '',
                     homeCard(homes[d.key], e.look, l),
                     ...(main ? [
-                        lineupCard(table, old.concerts, l),
                         card(T[l].know, `<p>${esc(FACT[l])}</p>`, 'page-fact page-know'),
                         videoCard({ fest: true, look: e.look, live: [VIDEO] }, l),
                         nearCard(around(old), l).replace(/(class="[a-z-]+) past/g, '$1'), // в июне 2026 они ещё впереди
