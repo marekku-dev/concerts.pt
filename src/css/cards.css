@@ -167,19 +167,18 @@
     line-height: 20px;
 }
 
+/* Подписи NEW и SINCE 2004: маленький индекс у верхнего края имени, как ™.
+   Пробела перед ним нет, поэтому от последнего слова он не отрывается */
 .last-in-pt {
-    color: #fff;
-    background: #ccc;
-    font-size: 13px;
-    line-height: 16px;
+    margin-left: 3px;
+    color: #999;
+    font-size: 9px;
+    line-height: 0;
+    letter-spacing: 0.4px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-left: 8px;
-    padding: 2px 4px;
-    border-radius: 4px;
     white-space: nowrap;
-    transform: translateY(-1px);
-    display: inline-block;
+    vertical-align: 5px;
+    transition: color 0.1s linear 0.05s;
 }
 
 /* Фестивальные строки, скрытые до раскрытия (только featured видны свёрнутыми) */
@@ -549,7 +548,7 @@
     color: var(--ink);
 }
 
-.cards .tinted.lit :is(.price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
+.cards .tinted.lit :is(.last-in-pt, .price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
     color: var(--soft);
 }
 
