@@ -134,12 +134,13 @@ export function cardHTML(item, l) {
 
 
         if (item.stops) {
+            const big = item.tourPage && item.stops.length >= BIG_TOUR;
             return `
             <div class="concert-row">
-                <h3>${nameHTML(item)}${lastInPtLabel}</h3>
+                <h3>${nameHTML(item)}${big ? '<span class="last-in-pt">tour</span>' : lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
-            ${item.tourPage && item.stops.length >= BIG_TOUR ? bigTourHTML(item, l) : stopsHTML(item.stops, item.artist, l)}
+            ${big ? bigTourHTML(item, l) : stopsHTML(item.stops, item.artist, l)}
         `;
         }
 

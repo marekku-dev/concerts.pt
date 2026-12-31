@@ -38,6 +38,7 @@ if (seen) {
     const back = Date.now() - seen.at > 6 * 36e5;
     const fresh = home ? [...new Set([...(back ? [] : seen.fresh), ...unseen])] : seen.fresh;
     listed.filter((el) => ids(el).some((id) => fresh.includes(id))).forEach((el) => {
+        if (el.querySelector('.tour-rest')) return; // у большого тура своя плашка TOUR
         el.querySelector('h3').insertAdjacentHTML('beforeend', `<span class="last-in-pt">${UI.isNew}</span>`);
     });
     if (home) save('seen', { at: Date.now(), fresh, ids: listed.flatMap(ids) });
