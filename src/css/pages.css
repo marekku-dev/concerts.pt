@@ -664,3 +664,9 @@
 		background: color-mix(in srgb, var(--ink) 30%, transparent);
 	}
 }
+
+[data-last-visit] a {
+	color: inherit;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}

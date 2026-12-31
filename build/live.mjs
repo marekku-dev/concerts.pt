@@ -1,8 +1,8 @@
-// Прошлые приезды в Португалию и сетлист текущего тура. Данные: data/live.json
+// Прошлые приезды в Португалию, видео (data/live.json) и сетлист (setlist.fm)
 import { T } from './strings.mjs';
 import { card } from './blocks.mjs';
 import { MONTHS, cityName, formatDates, parts } from '../src/shared/format.js';
-import { esc } from './util.mjs';
+import { esc, slugify } from './util.mjs';
 
 const monthYear = (iso, l) => { const { y, m } = parts(iso); return l === 'pt' ? `${MONTHS.pt[m]} de ${y}` : `${MONTHS.en[m]} ${y}`; };
 
@@ -17,7 +17,8 @@ function lastVisit(who, l, abroad) {
 // Стоит в карточке Good to know под фактом
 export const lastTime = (e, l) => {
     const known = (e.live || []).filter((w) => w.portugal);
-    if (!known.length) return '';
+    // Приезд ещё не записан: спросим setlist.fm, как и про сетлист
+    if (!known.length) return e.fest || e.key.includes(', ') ? '' : `<p data-last-visit="${slugify(e.key)}" hidden><span>${T[l].lastTime}</span><br><a target="_blank" rel="noopener"></a></p>`;
     const abroad = e.country === 'ES';
     const label = `<span>${T[l].lastTime}</span><br>`;
     if (known.length > 1) return `<p>${label}${known.map((w) => `${esc(w.name)}: ${lastVisit(w, l, abroad)}`).join('<br>')}</p>`;
@@ -37,19 +38,26 @@ export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w,
 	</section>`;
 }).join('\n\n\t');
 
-// Сетлист свёрнут: не все хотят знать заранее, что будет.
-// После концерта (past) — только сетлист того самого вечера, сразу раскрытый.
-export const setlistCard = (e, l, past) => (e.live || []).filter((w) => w.setlist && (!past || e.dates.includes(w.setlist.date))).map((w, k, all) => {
-    const s = w.setlist;
-    const list = (songs, from = 1) => `<ol start="${from}">${songs.map((n) => `<li>${esc(n)}</li>`).join('')}</ol>`;
-    const songs = `${list(s.songs)}${s.encore ? `
-			<p>${T[l].encore}</p>
-			${list(s.encore, s.songs.length + 1)}` : ''}`;
-    if (past) return card(`${T[l].played}${all.length > 1 ? `: ${esc(w.name)}` : ''}`, `<div class="setlist-songs">${songs}</div>
-		<p class="page-more"><a href="${esc(s.url)}" target="_blank" rel="noopener">setlist.fm</a></p>`, 'page-setlist');
-    return card(T[l].setlist, `<p class="setlist-from">${esc(s.tour)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.city)}, ${formatDates([s.date], l, { long: true })}</a></p>
+// Сетлист берёт из setlist.fm функция netlify/functions/setlist.js, вставляет src/js/setlist.js:
+// хранить его у себя по их условиям нельзя. Пока данных нет, карточка скрыта.
+// Обычно он свёрнут: не все хотят знать заранее, что будет.
+// После концерта (past) — сетлист того самого вечера, сразу раскрытый.
+const source = (cls) => `<p class="${cls}"><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>`;
+export const setlistCard = (e, l, past) => (e.fest ? [] : e.key.split(', ')).map((name, k, all) => {
+    const title = `${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}`;
+    const songs = `<ol data-songs></ol>
+			<p data-encore hidden>${T[l].encore}</p>
+			<ol data-encore-songs></ol>`;
+    const inside = past ? `<div class="setlist-songs">${songs}</div>
+		${source('page-more')}` : `<p class="setlist-from"><span data-tour></span><br><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>
 		<details>
 			<summary><span class="closed">${T[l].showSongs}</span><span class="opened">${T[l].hideSongs}</span></summary>
 			${songs}
-		</details>`, 'page-setlist');
+			${source('page-more')}
+		</details>`;
+    return `<section class="month-group page-setlist" data-setlist="${slugify(name)}"${past ? ` data-dates="${e.dates.join(' ')}"` : ''} hidden>
+		<h2 class="month-heading">${title}</h2>
+		${inside}
+		<script type="module" src="/js/setlist.js"></script>
+	</section>`;
 }).join('\n\n\t');

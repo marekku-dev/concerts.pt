@@ -25,7 +25,14 @@ for (const dir of ['data', 'src', 'build']) {
     fs.watch(path.join(ROOT, dir), { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(build, 150); });
 }
 
-http.createServer((req, res) => {
+http.createServer(async (req, res) => {
+    // Функции Netlify локально не работают: сетлисты берём у опубликованной
+    if (req.url.startsWith('/api/setlist?')) {
+        const live = await fetch(`https://concerts.pt${req.url}`).catch(() => null);
+        res.writeHead(live ? live.status : 502, { 'Content-Type': TYPES['.json'], 'Cache-Control': 'no-store' });
+        res.end(live ? await live.text() : '{}');
+        return;
+    }
     let file = path.join(DIST, path.normalize(decodeURIComponent(req.url.split('?')[0])));
     if (!file.startsWith(DIST)) { res.writeHead(403); res.end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {

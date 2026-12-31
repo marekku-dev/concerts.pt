@@ -41,11 +41,9 @@ export function description(e, l, chat = false) {
     const times = [doors && w.doors(clock(doors, l)), expected.set ? w.on(e.name, clock(expected.set, l)) : start && w.start(clock(start, l)), expected.end && w.end(clock(expected.end, l))].filter(Boolean).join(', ');
     const first = `${place}${times && !chat ? `: ${times}` : ''}.`;
     const g = e.guide || {};
-    const live = e.live || [];
     const when = expected.set ? w.stage : start && expected.end ? w.full : start && doors ? w.open : (starts || []).some(Boolean) ? w.begins : start && w.begin;
     const extras = [
         chat && when,
-        live.some((x) => x.setlist) && w.setlist,
         e.stops.length > 1 ? (e.stops.every((s) => s.guide && s.guide.getThere) ? w.there : w.maps) : g.getThere ? (g.getHome ? w.back : w.there) : w.map,
         !expected.set && (e.info.support || []).length > 0 && w.opener,
     ].filter(Boolean);

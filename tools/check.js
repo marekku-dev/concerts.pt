@@ -32,10 +32,10 @@ const span = (x) => { const d = [...new Set(dates(x))]; return d.length > 2 ? `$
 const upcoming = (c) => lists[c].filter((x) => last(x) >= today);
 
 function due(days) {
-    // Назавтра после концерта на странице должен появиться сетлист того вечера
+    // Назавтра после концерта нужна новая сборка: страница станет страницей прошедшего
     const happened = lists.PT.filter((x) => !isFest(x) && facts.artists[x.artist] && last(x) < today && last(x) >= plus(-7)
-        && x.artist.split(', ').some((n) => !dates(x).includes(((live[n] || {}).setlist || {}).date)));
-    if (happened.length) console.log(`# Уже прошли, нет сетлиста того вечера (live.json)\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
+        && x.artist.split(', ').some((n) => !((live[n] || {}).portugal || []).some((v) => v.date === last(x))));
+    if (happened.length) console.log(`# Уже прошли: дописать приезд (live.json, portugal) и опубликовать\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
     const till = plus(days);
     // Часы по сценам ищем и показываем за неделю до фестиваля. Опубликованные потом меняются.
     const fests = lists.PT.filter((x) => isFest(x) && last(x) >= today && dates(x)[0] <= plus(7)
@@ -63,7 +63,7 @@ function week() {
     const soon = pt.filter((x) => dates(x)[0] <= plus(92));
     const say = (title, arr) => console.log(`\n# ${title}\n${arr.map((x) => `${dates(x)[0]} ${name(x)} | ${x.link}`).join('\n') || 'всё заполнено'}`);
     say('Нет времени начала (ближайшие 3 месяца)', soon.filter((x) => !x.info || !x.info.start));
-    say('Есть время, но нет ожидаемого конца (setlist.fm)', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
+    say('Есть время, но нет ожидаемого конца', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
     say('Нет живого видео (live.json)', pt.filter((x) => x.artist && x.artist.split(', ').some((n) => !(live[n] || {}).video)));
     say('Нет истории приездов (live.json)', pt.filter((x) => facts.artists[x.artist] && x.artist.split(', ').some((n) => !(live[n] || {}).portugal)));
     say('Нет цены', pt.filter((x) => !x.price));
@@ -140,7 +140,6 @@ function validate() {
         if (visits.some((v, k) => !day(v.date) || !v.place || !v.city || (k && v.date < visits[k - 1].date))) errors.push(`live ${n}: приезды с ошибкой или не по порядку`);
         if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
         if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) errors.push(`live ${n}: видео неполное`);
-        if (a.setlist && (!day(a.setlist.date) || !a.setlist.url || !a.setlist.songs.length)) errors.push(`live ${n}: сетлист неполный`);
     }
     // Расписания фестивалей
     const mins = (t) => { const [h, m] = t.split(':').map(Number); return (h < 8 ? h + 24 : h) * 60 + m; };
