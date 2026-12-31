@@ -7,6 +7,11 @@
   # Папка с serverless-функциями (subscribe.js и т.п.).
   functions = "netlify/functions"
 
+# Черновики: у каждой ветки свой адрес вида ветка--имя-сайта.netlify.app,
+# чтобы смотреть правки с телефона до публикации. DEMO включает демо-страницы и noindex.
+[context.branch-deploy.environment]
+  DEMO = "1"
+
 # Необязательный короткий путь: /api/subscribe → функция subscribe.
 # Удобнее, чем длинный /.netlify/functions/subscribe. Можно использовать любой.
 [[redirects]]

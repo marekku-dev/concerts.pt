@@ -1,4 +1,4 @@
-// Демо, только на localhost: карточки фестиваля на данных 2026 года.
+// Демо, на localhost и в черновиках Netlify: карточки фестиваля на данных 2026 года.
 // festival-demo — Primavera Sound Porto с расписанием, пятница, время застыло на 23:30.
 // У остальных пока только дорога домой: festival-demo-nos-alive и другие.
 import fs from 'node:fs';

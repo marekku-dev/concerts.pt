@@ -38,8 +38,12 @@ for (const l of ['en', 'pt']) {
     artistPages(l);
     archivePage(l);
 }
-// Демо фестиваля: только на localhost (npm run dev)
-if (process.env.DEMO) demoPage();
+// Черновики: localhost (npm run dev) и адреса веток в Netlify. Там есть демо-страницы,
+// и от поисковиков всё закрыто. В публикации на concerts.pt этого нет.
+if (process.env.DEMO) {
+    demoPage();
+    write('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
+}
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
