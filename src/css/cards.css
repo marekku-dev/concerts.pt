@@ -175,7 +175,7 @@
     border-radius: 3px;
     background: var(--tag, #000);
     color: var(--tag-ink, #fff);
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     line-height: 0;
     letter-spacing: 0.5px;
