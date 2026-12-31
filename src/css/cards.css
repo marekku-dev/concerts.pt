@@ -167,14 +167,14 @@
     line-height: 20px;
 }
 
-/* Подписи NEW и SINCE 2004: плашка в цветах артиста (build/blocks.mjs), стоит как ™.
+/* Подписи NEW и SINCE 2004: тёмная плашка, стоит как ™.
    Пробела перед ней нет, поэтому от последнего слова она не отрывается */
 .last-in-pt {
     margin-left: 4px;
     padding: 1px 3px;
     border-radius: 3px;
-    background: var(--tag, #000);
-    color: var(--tag-ink, #fff);
+    background: #000;
+    color: #fff;
     font-size: 10px;
     font-weight: 700;
     line-height: 0;
@@ -182,6 +182,7 @@
     text-transform: uppercase;
     white-space: nowrap;
     vertical-align: 5px;
+    transition: color 0.1s linear 0.05s, background-color 0.1s linear 0.05s;
 }
 
 /* Фестивальные строки, скрытые до раскрытия (только featured видны свёрнутыми) */
@@ -555,10 +556,10 @@
     color: var(--soft);
 }
 
-/* На градиенте цветная плашка потерялась бы */
+/* На градиенте плашка белая */
 .cards .tinted.lit .last-in-pt {
-    background: var(--ink);
-    color: var(--base);
+    background: #fff;
+    color: #000;
 }
 
 .cards .tinted.lit .ticket-icon {
