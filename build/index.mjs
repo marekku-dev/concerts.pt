@@ -38,10 +38,10 @@ for (const l of ['en', 'pt']) {
     artistPages(l);
     archivePage(l);
 }
-// Черновики: localhost (npm run dev) и адреса веток в Netlify. Там есть демо-страницы,
-// и от поисковиков всё закрыто. В публикации на concerts.pt этого нет.
+// Черновик Primavera есть всегда, остальные демо только с DEMO: localhost (npm run dev)
+// и адреса веток в Netlify. Там от поисковиков закрыто всё.
+demoPage();
 if (process.env.DEMO) {
-    demoPage();
     write('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
 }
 

@@ -1,6 +1,8 @@
 // Cloudflare Web Analytics: считает просмотры без cookies, поэтому работает сразу,
 // не дожидаясь ответа в баннере. Только на самом сайте, локальные просмотры не считаем.
-const ON_SITE = /^(www\.)?concerts\.pt$/.test(location.hostname);
+// Черновики (/draft/…) не считаем и на самом сайте.
+const IS_DRAFT = /^\/(pt\/)?draft\//.test(location.pathname);
+const ON_SITE = /^(www\.)?concerts\.pt$/.test(location.hostname) && !IS_DRAFT;
 if (ON_SITE) {
     const s = document.createElement('script');
     s.type = 'module';
@@ -97,5 +99,5 @@ if (ON_SITE) {
     }
 
     if (choice === 'yes') load();
-    else if (choice !== 'no') showBanner();
+    else if (choice !== 'no' && !IS_DRAFT) showBanner();
 })();

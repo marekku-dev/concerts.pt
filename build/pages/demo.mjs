@@ -1,4 +1,7 @@
-// Демо, на localhost и в черновиках Netlify: карточки фестиваля на данных 2026 года.
+// Карточки фестиваля на данных 2026 года.
+// draft/primavera-porto публикуется и на concerts.pt: открыть её можно только по ссылке,
+// noindex, не в карте сайта, счётчики на /draft/ не работают (src/js/analytics.js).
+// Остальное только на localhost и в черновиках Netlify (DEMO).
 // festival-demo — Primavera Sound Porto с расписанием, пятница, время застыло на 23:30.
 // У остальных пока только дорога домой: festival-demo-nos-alive и другие.
 import fs from 'node:fs';
@@ -11,6 +14,7 @@ import { timetableCard } from '../timetable.mjs';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}`, import.meta.url)));
 const DEMOS = [
+    { key: 'PRIMAVERA PORTO', slug: 'draft/primavera-porto', live: true, en: 'June 11–14, 2026', pt: '11–14 de junho de 2026' },
     { key: 'PRIMAVERA PORTO', slug: 'festival-demo', en: 'June 11–14, 2026', pt: '11–14 de junho de 2026' },
     { key: 'NOS ALIVE', slug: 'festival-demo-nos-alive', en: 'July 9–11, 2026', pt: '9–11 de julho de 2026' },
     { key: 'Ageas Cooljazz', slug: 'festival-demo-cooljazz', en: 'July 8–31, 2026', pt: '8–31 de julho de 2026' },
@@ -21,10 +25,10 @@ const DEMOS = [
 export function demoPage() {
     const table = read('demo-timetable.json')['PRIMAVERA PORTO 2026'];
     const homes = read('demo-wayhome.json');
-    for (const d of DEMOS) {
+    for (const d of DEMOS.filter((x) => x.live || process.env.DEMO)) {
         const e = pt.find((x) => x.key === d.key);
         const { getHome, ...guide } = e.guide; // дорога домой теперь в своей карточке
-        const main = d.slug === 'festival-demo';
+        const main = d.key === 'PRIMAVERA PORTO';
         for (const l of ['en', 'pt']) {
             page(l, { en: d.slug, pt: d.slug }, {
                 title: e.name, desc: '', h1: e.name, look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
