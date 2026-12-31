@@ -22,7 +22,7 @@ export function homePage(l) {
         title: en ? `Concerts in Portugal ${YEAR} — Lisbon, Porto & Beyond` : `Concertos em Portugal ${YEAR}: Lisboa, Porto e Mais`,
         desc: en ? `A hand-picked list of major international artists touring Portugal in ${YEAR} — Lisbon, Porto, Faro and beyond. Dates, venues, prices and ticket links, all in one place.`
             : `Lista escolhida à mão dos grandes artistas internacionais em Portugal em ${YEAR}: Lisboa, Porto e mais. Datas, salas, preços e bilhetes num só sítio.`,
-        h1: T[l].home, intro: T[l].homeIntro,
+        h1: T[l].home, intro: T[l].homeIntro, city: 'all',
         body: [freshCard(fresh, l), monthCards(upcoming, l, trips)].filter(Boolean).join('\n\n\t'), events: [], graph: graph(upcoming, l),
     });
 }

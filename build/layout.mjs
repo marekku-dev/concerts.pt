@@ -18,7 +18,12 @@ const nav = (l, home) => `<nav class="page-nav">
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
 const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('')}</div>`;
 
-export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture, cls = '' }) {
+// Переключатель городов на главной и на страницах городов. Обычные ссылки: у каждого города свой адрес
+const cities = (l, city) => `<nav class="cities" aria-label="${l === 'pt' ? 'Cidade' : 'City'}">${[
+    ['all', l === 'pt' ? 'Todos' : 'All', url(l)], ['porto', AREAS.porto.name[l], url(l, AREAS.porto.slug[l])], ['lisbon', AREAS.lisbon.name[l], url(l, AREAS.lisbon.slug[l])],
+].map(([id, name, href]) => (id === city ? `<span aria-current="page">${name}</span>` : `<a href="${href}">${name}</a>`)).join('')}</nav>`;
+
+export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture, cls = '', city }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -66,10 +71,11 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 		`}${langs(l, alt)}
 	</nav>
 
-	<div class="intro-card${facts ? ' page-top' : home ? '' : ' page-intro'}${look ? ` mesh ${look.text}" style="background-color: ${look.base}; background-image: url(/img/mesh/${look.file}.webp)` : ''}">
+	<div class="intro-card${facts ? ' page-top' : city ? ' with-cities' : ' page-intro'}${look ? ` mesh ${look.text}" style="background-color: ${look.base}; background-image: url(/img/mesh/${look.file}.webp)` : ''}">
 		<h1>${esc(h1)}</h1>${tour ? `
 		<p class="tour">${esc(tour)}</p>` : ''}${intro ? `
-		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
+		<p class="intro">${esc(intro)}</p>` : ''}${city ? `
+		${cities(l, city)}` : ''}${facts ? `
 		<div class="page-facts">
 		${facts}
 		</div>` : ''}

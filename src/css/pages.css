@@ -46,6 +46,40 @@
 	padding: 10px;
 }
 
+/* Город: стоит на одном месте на главной и на страницах городов, поэтому высота карточки общая */
+.with-cities {
+	display: flex;
+	flex-direction: column;
+	min-height: 220px;
+	padding-bottom: 14px;
+}
+
+.cities {
+	display: flex;
+	gap: 18px;
+	margin-top: auto;
+	padding-top: 24px;
+}
+
+.cities > * {
+	font: 600 20px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
+	letter-spacing: -0.02em;
+}
+
+/* Поля невидимые, чтобы легко попасть пальцем */
+.cities a {
+	margin: -12px -9px;
+	padding: 12px 9px;
+	color: #b3b3b3;
+	text-decoration: none;
+}
+
+@media (hover: hover) {
+	.cities a:hover {
+		color: #000;
+	}
+}
+
 .page-row {
 	padding: 8px 0;
 }

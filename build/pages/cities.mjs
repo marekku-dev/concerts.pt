@@ -12,7 +12,7 @@ const areaMonthSlug = (a, l, m) => `${a.slug[l]}/${slugify(MONTHS[l][m])}-${YEAR
 
 export function cityPages(l) {
     const en = l === 'en';
-    for (const area of Object.values(AREAS)) {
+    for (const [id, area] of Object.entries(AREAS)) {
         const all = inArea(area);
         const upcoming = all.filter((e) => e.last >= today);
         const name = area.name[l];
@@ -23,6 +23,7 @@ export function cityPages(l) {
         const monthNav = live.length ? card(T[l].byMonth, `<p>${live.map(([m]) => `<a href="${url(l, areaMonthSlug(area, l, m))}">${cap(MONTHS[l][m])}</a>`).join(' ')}</p>`, 'page-links') : '';
 
         page(l, area.slug, {
+            city: id,
             title: en ? `Concerts in ${name} ${YEAR}: Dates, Prices and Tickets` : `Concertos ${name === 'Porto' ? 'no' : 'em'} ${name} ${YEAR}: Datas, Preços e Bilhetes`,
             desc: en ? `Major international artists playing ${name} in ${YEAR}: ${topNames(upcoming)} and more. Dates, venues, prices and ticket links.`
                 : `Grandes artistas internacionais ${name === 'Porto' ? 'no' : 'em'} ${name} em ${YEAR}: ${topNames(upcoming)} e mais. Datas, salas, preços e bilhetes.`,
