@@ -23,7 +23,7 @@ function lastInPtLabelHTML(year, l) {
     if (!year) return '';
     const currentYear = new Date().getFullYear();
     if (currentYear - year <= 10) return '';
-    return `<span class="last-in-pt">${CARD[l].since} ${year}</span>`;
+    return `<span class="last-in-pt since">${CARD[l].since} ${year}</span>`;
 }
 
 // Город. extraCls — доп. классы (напр. 'detail', чтобы скрывать до раскрытия).
@@ -137,7 +137,7 @@ export function cardHTML(item, l) {
             const big = item.tourPage && item.stops.length >= BIG_TOUR;
             return `
             <div class="concert-row">
-                <h3>${nameHTML(item)}${big ? '<span class="last-in-pt">tour</span>' : lastInPtLabel}</h3>
+                <h3>${nameHTML(item)}${big ? '<span class="last-in-pt tour-tag">tour</span>' : lastInPtLabel}</h3>
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
             ${big ? bigTourHTML(item, l) : stopsHTML(item.stops, item.artist, l)}

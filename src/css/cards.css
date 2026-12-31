@@ -167,13 +167,14 @@
     line-height: 20px;
 }
 
-/* Подписи NEW, TOUR и SINCE 2004: тёмная плашка, стоит как ™.
+/* Подписи NEW, TOUR и SINCE 2004: плашка своего цвета, стоит как ™.
    Пробела перед ней нет, поэтому от последнего слова она не отрывается */
 .last-in-pt {
+    --tag: #e8340c; /* NEW */
     margin-left: 4px;
     padding: 1px 3px;
     border-radius: 3px;
-    background: #000;
+    background: var(--tag);
     color: #fff;
     font-size: 10px;
     font-weight: 700;
@@ -556,10 +557,18 @@
     color: var(--soft);
 }
 
-/* На градиенте плашка белая */
+.last-in-pt.tour-tag {
+    --tag: #2447f5;
+}
+
+.last-in-pt.since {
+    --tag: #0a7d4f;
+}
+
+/* На градиенте плашка белая, буквы её цвета */
 .cards .tinted.lit .last-in-pt {
     background: #fff;
-    color: #000;
+    color: var(--tag);
 }
 
 .cards .tinted.lit .ticket-icon {
