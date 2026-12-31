@@ -1,44 +1,6 @@
 {
-  "PRIMAVERA PORTO 2026": {
+  "PRIMAVERA PORTO": {
     "source": "https://www.primaverasound.com/pt/porto/how-to-arrive-primavera-sound-oporto",
-    "map": {
-      "box": [
-        18,
-        14,
-        302,
-        186
-      ],
-      "park": [
-        54,
-        72,
-        24,
-        22
-      ],
-      "start": [
-        20,
-        74,
-        28,
-        8
-      ],
-      "labels": [
-        {
-          "at": [
-            100,
-            87
-          ],
-          "text": "Parque da",
-          "soft": true
-        },
-        {
-          "at": [
-            100,
-            101
-          ],
-          "text": "Cidade",
-          "soft": true
-        }
-      ]
-    },
     "from": {
       "en": "Buses leave from Praça Cidade Salvador, the roundabout by the entrance.",
       "pt": "Os autocarros partem da Praça Cidade Salvador, a rotunda junto à entrada."
@@ -55,16 +17,7 @@
           "pt": "do lado do parque"
         },
         "hours": "23:30–04:00",
-        "last": "20:00–00:00",
-        "path": "M34 78 V124 H220 V172",
-        "stop": [
-          220,
-          172
-        ],
-        "label": [
-          230,
-          176
-        ]
+        "last": "20:00–00:00"
       },
       {
         "to": "Campanhã",
@@ -80,17 +33,7 @@
         "last": {
           "en": "bus 205",
           "pt": "autocarro 205"
-        },
-        "path": "M42 78 V106 H90 V66 H312 V192",
-        "stop": [
-          312,
-          192
-        ],
-        "label": [
-          302,
-          196
-        ],
-        "end": true
+        }
       },
       {
         "to": {
@@ -108,12 +51,7 @@
         "hours": {
           "en": "all night",
           "pt": "toda a noite"
-        },
-        "path": "M26 78 V172 H220",
-        "stop": [
-          220,
-          172
-        ]
+        }
       },
       {
         "to": "Trindade",
@@ -132,26 +70,6 @@
         "last": {
           "en": "until 01:00",
           "pt": "até à 01:00"
-        },
-        "path": "M44 46 V20 H248 V146",
-        "stop": [
-          248,
-          146
-        ],
-        "label": [
-          257,
-          150
-        ],
-        "board": {
-          "at": [
-            44,
-            46
-          ],
-          "label": [
-            54,
-            50
-          ],
-          "name": "Matosinhos Sul"
         }
       }
     ],
@@ -186,16 +104,27 @@
       "en": "The Andante shop inside the festival closes at midnight.",
       "pt": "A loja Andante no recinto fecha à meia-noite."
     },
-    "exit": {
+    "map": {
       "box": [
         0,
         0,
         360,
         256
       ],
-      "beach": "M0 0H116V120A80 80 0 0 0 139.4 176.6L218.9 256H0Z",
-      "sea": "M0 0H32V120A164 164 0 0 0 80.0 236.0L100.1 256H0Z",
-      "park": "M360 140H294A24 24 0 0 0 270 164V256H360Z",
+      "areas": [
+        {
+          "kind": "beach",
+          "d": "M0 0H116V120A80 80 0 0 0 139.4 176.6L218.9 256H0Z"
+        },
+        {
+          "kind": "sea",
+          "d": "M0 0H32V120A164 164 0 0 0 80.0 236.0L100.1 256H0Z"
+        },
+        {
+          "kind": "park",
+          "d": "M360 140H294A24 24 0 0 0 270 164V256H360Z"
+        }
+      ],
       "round": [
         196,
         120,
@@ -207,7 +136,7 @@
         "M224.3 148.3L236 160V266",
         "M167.7 91.7L156 80V-10"
       ],
-      "walks": [
+      "lines": [
         {
           "line": 3,
           "d": "M256 180V23",
@@ -326,6 +255,818 @@
             "pt": "Oceano"
           },
           "soft": true
+        }
+      ]
+    }
+  },
+  "NOS ALIVE": {
+    "source": "https://nosalive.com/en/how-to-get/",
+    "from": {
+      "en": "Trains leave from Algés station, the shuttles from the Docapesca car park by the exit.",
+      "pt": "Os comboios saem da estação de Algés, os autocarros especiais do parque da Docapesca, junto à saída."
+    },
+    "lines": [
+      {
+        "to": "Cais do Sodré",
+        "by": {
+          "en": "city centre, train",
+          "pt": "centro, comboio"
+        },
+        "from": {
+          "en": "01:45, 02:15, 02:30, then every 30 min",
+          "pt": "01:45, 02:15, 02:30, depois a cada 30 min"
+        },
+        "hours": {
+          "en": "until 04:00",
+          "pt": "até às 04:00"
+        }
+      },
+      {
+        "to": "Cascais",
+        "by": {
+          "en": "train, all stops on the way",
+          "pt": "comboio, com todas as paragens"
+        },
+        "from": {
+          "en": "02:00, 02:15, 02:30, then every 30 min",
+          "pt": "02:00, 02:15, 02:30, depois a cada 30 min"
+        },
+        "hours": {
+          "en": "until 04:00",
+          "pt": "até às 04:00"
+        }
+      },
+      {
+        "to": "Santa Apolónia",
+        "by": {
+          "en": "shuttle J",
+          "pt": "autocarro especial J"
+        },
+        "from": "Belém, Alcântara, Santos, Cais do Sodré",
+        "hours": "00:00–04:00",
+        "last": {
+          "en": "until 03:00",
+          "pt": "até às 03:00"
+        }
+      },
+      {
+        "to": "Marquês de Pombal",
+        "by": {
+          "en": "shuttle K",
+          "pt": "autocarro especial K"
+        },
+        "from": {
+          "en": "via Amoreiras",
+          "pt": "pelas Amoreiras"
+        },
+        "hours": "00:00–04:00",
+        "last": {
+          "en": "until 03:00",
+          "pt": "até às 03:00"
+        }
+      },
+      {
+        "to": "Oriente",
+        "by": {
+          "en": "shuttle L",
+          "pt": "autocarro especial L"
+        },
+        "from": "Benfica, Campo Grande",
+        "hours": "00:00–04:00",
+        "last": {
+          "en": "until 03:00",
+          "pt": "até às 03:00"
+        }
+      }
+    ],
+    "lastDay": {
+      "en": "Thursday",
+      "pt": "Quinta"
+    },
+    "fares": [
+      {
+        "price": "€5",
+        "what": {
+          "en": "All day on Carris and the Cascais line",
+          "pt": "Um dia na Carris e na linha de Cascais"
+        }
+      },
+      {
+        "price": "€6.30",
+        "what": {
+          "en": "Return with the Cacilhas ferry",
+          "pt": "Ida e volta com o barco de Cacilhas"
+        }
+      }
+    ],
+    "note": {
+      "en": "Any Carris ticket or pass works on the shuttles, or pay on board by card. Ferries from Cais do Sodré to Cacilhas also leave at 03:00 and 04:00.",
+      "pt": "Nos autocarros especiais serve qualquer bilhete ou passe da Carris, ou paga-se a bordo com cartão. Há também barcos do Cais do Sodré para Cacilhas às 03:00 e às 04:00."
+    },
+    "map": {
+      "box": [
+        0,
+        0,
+        360,
+        260
+      ],
+      "areas": [
+        {
+          "kind": "site",
+          "d": "M0 108H88A24 24 0 0 1 112 132V176A24 24 0 0 1 88 200H0Z"
+        },
+        {
+          "kind": "sea",
+          "d": "M-10 214H150L172 236H370",
+          "tail": "V270H-10Z"
+        }
+      ],
+      "round": [
+        214,
+        148,
+        24
+      ],
+      "roads": [
+        "M238 148H336V-10"
+      ],
+      "rails": [
+        "M-10 72H370"
+      ],
+      "lines": [
+        {
+          "line": 0,
+          "d": "M137 160V103H217V80"
+        },
+        {
+          "line": 1,
+          "d": "M131 160V97H211V80"
+        },
+        {
+          "line": 4,
+          "d": "M128 160V196H296"
+        },
+        {
+          "line": 3,
+          "d": "M134 160V190H296"
+        },
+        {
+          "line": 2,
+          "d": "M140 160V184H296"
+        }
+      ],
+      "stops": [
+        [
+          202,
+          64,
+          24,
+          16
+        ],
+        [
+          288,
+          178,
+          16,
+          24
+        ]
+      ],
+      "gate": [
+        134,
+        160
+      ],
+      "badges": [
+        {
+          "line": 1,
+          "at": [
+            134,
+            63
+          ],
+          "width": 56,
+          "text": "Cascais"
+        },
+        {
+          "line": 0,
+          "at": [
+            238,
+            63
+          ],
+          "width": 84,
+          "text": "Cais do Sodré"
+        },
+        {
+          "line": 2,
+          "at": [
+            312,
+            159
+          ],
+          "width": 20,
+          "text": "J"
+        },
+        {
+          "line": 3,
+          "at": [
+            312,
+            181
+          ],
+          "width": 20,
+          "text": "K"
+        },
+        {
+          "line": 4,
+          "at": [
+            312,
+            203
+          ],
+          "width": 20,
+          "text": "L"
+        }
+      ],
+      "labels": [
+        {
+          "at": [
+            214,
+            46
+          ],
+          "text": {
+            "en": "Algés, 10 min",
+            "pt": "Algés, 10 min"
+          },
+          "soft": true,
+          "mid": true
+        },
+        {
+          "at": [
+            152,
+            164
+          ],
+          "text": {
+            "en": "Exit",
+            "pt": "Saída"
+          }
+        },
+        {
+          "at": [
+            14,
+            158
+          ],
+          "text": "Festival",
+          "soft": true
+        },
+        {
+          "at": [
+            14,
+            244
+          ],
+          "text": {
+            "en": "River Tagus",
+            "pt": "Rio Tejo"
+          },
+          "soft": true
+        }
+      ]
+    }
+  },
+  "Ageas Cooljazz": {
+    "source": "https://www.cp.pt/pt/detalhe-aviso/linha-cascais-8-marco",
+    "from": {
+      "en": "Cascais station is about 15 minutes on foot.",
+      "pt": "A estação de Cascais fica a cerca de 15 minutos a pé."
+    },
+    "lines": [
+      {
+        "to": {
+          "en": "Lisbon",
+          "pt": "Lisboa"
+        },
+        "by": {
+          "en": "bus instead of the night train",
+          "pt": "autocarro em vez do comboio da noite"
+        },
+        "from": {
+          "en": "change to the train in Caxias",
+          "pt": "mudança para o comboio em Caxias"
+        },
+        "hours": {
+          "en": "until 01:30",
+          "pt": "até à 01:30"
+        }
+      }
+    ],
+    "note": {
+      "en": "Because of works on the line, in 2026 buses ran in the evening between Cascais and Caxias, and only the last one waited for the train.",
+      "pt": "Por causa das obras na linha, em 2026 houve autocarros à noite entre Cascais e Caxias, e só o último tinha ligação garantida ao comboio."
+    },
+    "map": {
+      "box": [
+        0,
+        0,
+        360,
+        256
+      ],
+      "areas": [
+        {
+          "kind": "beach",
+          "d": "M370 90H276L206 160V270",
+          "tail": "H370Z"
+        },
+        {
+          "kind": "sea",
+          "d": "M370 104H282L220 166V270",
+          "tail": "H370Z"
+        },
+        {
+          "kind": "site",
+          "d": "M0 170H38A24 24 0 0 1 62 194V256H0Z"
+        },
+        {
+          "kind": "park",
+          "d": "M124 170H162A24 24 0 0 1 186 194V256H100V194A24 24 0 0 1 124 170Z"
+        }
+      ],
+      "roads": [
+        "M120 130V-10",
+        "M-10 130H180L260 50H370"
+      ],
+      "lines": [
+        {
+          "line": 0,
+          "d": "M81 206V150H188.3L268.3 70H286"
+        }
+      ],
+      "stops": [
+        [
+          278,
+          62,
+          16,
+          16
+        ]
+      ],
+      "gate": [
+        81,
+        206
+      ],
+      "badges": [
+        {
+          "line": 0,
+          "at": [
+            302,
+            61
+          ],
+          "width": 46,
+          "text": {
+            "en": "Lisbon",
+            "pt": "Lisboa"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "at": [
+            346,
+            34
+          ],
+          "text": {
+            "en": "Cascais, 15 min",
+            "pt": "Cascais, 15 min"
+          },
+          "soft": true,
+          "end": true
+        },
+        {
+          "at": [
+            110,
+            210
+          ],
+          "text": {
+            "en": "Exit",
+            "pt": "Saída"
+          }
+        },
+        {
+          "at": [
+            9,
+            210
+          ],
+          "text": "Festival",
+          "soft": true
+        },
+        {
+          "at": [
+            174,
+            242
+          ],
+          "text": {
+            "en": "Park",
+            "pt": "Parque"
+          },
+          "soft": true,
+          "end": true
+        },
+        {
+          "at": [
+            346,
+            240
+          ],
+          "text": {
+            "en": "Ocean",
+            "pt": "Oceano"
+          },
+          "soft": true,
+          "end": true
+        }
+      ]
+    }
+  },
+  "MEO MARÉS": {
+    "source": "https://stcp.pt/en/news/meo-mares-features-a-special,-free-transport-service-provided-by-stcp.",
+    "from": {
+      "en": "The shuttles are free and leave from the Praia do Aterro stop by the festival.",
+      "pt": "Os autocarros são gratuitos e partem da paragem Praia do Aterro, junto ao festival."
+    },
+    "lines": [
+      {
+        "to": "Aliados",
+        "by": {
+          "en": "city centre, every 8 min from midnight",
+          "pt": "centro, a cada 8 min a partir da meia-noite"
+        },
+        "from": {
+          "en": "stops at Casa da Música",
+          "pt": "com paragem na Casa da Música"
+        },
+        "hours": "23:00–03:00"
+      },
+      {
+        "to": {
+          "en": "Car parks",
+          "pt": "Parques"
+        },
+        "by": {
+          "en": "every 8 min",
+          "pt": "a cada 8 min"
+        },
+        "from": {
+          "en": "loop with seven stops",
+          "pt": "circular com sete paragens"
+        },
+        "hours": "23:00–03:00"
+      },
+      {
+        "to": "MAR Shopping",
+        "by": {
+          "en": "every 7 min",
+          "pt": "a cada 7 min"
+        },
+        "from": {
+          "en": "straight to the car park",
+          "pt": "direto ao parque"
+        },
+        "hours": {
+          "en": "until 03:00",
+          "pt": "até às 03:00"
+        }
+      }
+    ],
+    "note": {
+      "en": "Regular bus 508 to Boavista stops at Cabo do Mundo, 7 minutes on foot. Check when the last one leaves.",
+      "pt": "O autocarro 508 para a Boavista para no Cabo do Mundo, a 7 minutos a pé. Confirme a hora do último."
+    },
+    "map": {
+      "box": [
+        0,
+        0,
+        360,
+        256
+      ],
+      "areas": [
+        {
+          "kind": "beach",
+          "d": "M0 0H76V256H0Z"
+        },
+        {
+          "kind": "sea",
+          "d": "M0 0H62V256H0Z"
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "d": "M102 92V30H236V152H102V92",
+          "r": 20
+        },
+        {
+          "line": 0,
+          "d": "M96 92V214H304"
+        },
+        {
+          "line": 2,
+          "d": "M100 92H236"
+        }
+      ],
+      "dots": [
+        [
+          236,
+          52
+        ],
+        [
+          236,
+          72
+        ],
+        [
+          236,
+          112
+        ],
+        [
+          236,
+          132
+        ],
+        [
+          190,
+          152
+        ],
+        [
+          142,
+          152
+        ],
+        [
+          196,
+          214
+        ]
+      ],
+      "stops": [
+        [
+          228,
+          84,
+          16,
+          16
+        ],
+        [
+          296,
+          206,
+          16,
+          16
+        ]
+      ],
+      "gate": [
+        99,
+        92
+      ],
+      "badges": [
+        {
+          "line": 1,
+          "at": [
+            140,
+            50
+          ],
+          "width": {
+            "en": 62,
+            "pt": 58
+          },
+          "text": {
+            "en": "Car parks",
+            "pt": "Parques"
+          }
+        },
+        {
+          "line": 2,
+          "at": [
+            250,
+            83
+          ],
+          "width": 94,
+          "text": "MAR Shopping"
+        },
+        {
+          "line": 0,
+          "at": [
+            278,
+            227
+          ],
+          "width": 51,
+          "text": "Aliados"
+        }
+      ],
+      "labels": [
+        {
+          "at": [
+            250,
+            56
+          ],
+          "text": "Infanta D. Mafalda",
+          "soft": true
+        },
+        {
+          "at": [
+            250,
+            76
+          ],
+          "text": "Fernando Távora",
+          "soft": true
+        },
+        {
+          "at": [
+            250,
+            116
+          ],
+          "text": "Leça FC",
+          "soft": true
+        },
+        {
+          "at": [
+            250,
+            136
+          ],
+          "text": "Francisco Maia",
+          "soft": true
+        },
+        {
+          "at": [
+            190,
+            174
+          ],
+          "text": "Exponor",
+          "soft": true,
+          "mid": true
+        },
+        {
+          "at": [
+            142,
+            174
+          ],
+          "text": "Farol",
+          "soft": true,
+          "mid": true
+        },
+        {
+          "at": [
+            196,
+            240
+          ],
+          "text": "Casa da Música",
+          "soft": true,
+          "mid": true
+        },
+        {
+          "at": [
+            118,
+            112
+          ],
+          "text": "Festival"
+        },
+        {
+          "at": [
+            8,
+            240
+          ],
+          "text": {
+            "en": "Ocean",
+            "pt": "Oceano"
+          },
+          "soft": true
+        }
+      ]
+    }
+  },
+  "VODAFONE": {
+    "source": "https://www.nit.pt/cultura/musica/horarios-campismo-e-proibicoes-guia-essencial-para-sobreviver-no-paredes-de-coura",
+    "from": {
+      "en": "One free shuttle joins the town, the entrance and the campsite. You need the festival wristband.",
+      "pt": "Um autocarro gratuito liga a vila, a entrada e o campismo. É preciso ter a pulseira do festival."
+    },
+    "lines": [
+      {
+        "to": {
+          "en": "Town",
+          "pt": "Vila"
+        },
+        "by": {
+          "en": "free shuttle, or 900 m on foot",
+          "pt": "autocarro gratuito, ou 900 m a pé"
+        },
+        "from": {
+          "en": "car parks and coaches are here",
+          "pt": "aqui ficam os parques e os autocarros"
+        },
+        "hours": {
+          "en": "until 23:00",
+          "pt": "até às 23:00"
+        }
+      },
+      {
+        "to": {
+          "en": "Campsite",
+          "pt": "Campismo"
+        },
+        "by": {
+          "en": "next to the festival",
+          "pt": "junto ao festival"
+        },
+        "from": {
+          "en": "same shuttle, or a short walk",
+          "pt": "o mesmo autocarro, ou poucos passos"
+        },
+        "hours": {
+          "en": "until 23:00",
+          "pt": "até às 23:00"
+        }
+      }
+    ],
+    "note": {
+      "en": "In 2026 the shuttles stopped before the last concerts did, so late at night plan to walk.",
+      "pt": "Em 2026, os autocarros paravam antes dos últimos concertos: de madrugada, conte ir a pé."
+    },
+    "map": {
+      "box": [
+        0,
+        0,
+        360,
+        104
+      ],
+      "areas": [],
+      "lines": [
+        {
+          "line": 0,
+          "d": "M52 44H200"
+        },
+        {
+          "line": 1,
+          "d": "M200 44H308"
+        }
+      ],
+      "stops": [
+        [
+          44,
+          36,
+          16,
+          16
+        ],
+        [
+          300,
+          36,
+          16,
+          16
+        ]
+      ],
+      "gate": [
+        200,
+        44
+      ],
+      "badges": [
+        {
+          "line": 0,
+          "at": [
+            {
+              "en": 29,
+              "pt": 33
+            },
+            66
+          ],
+          "width": {
+            "en": 46,
+            "pt": 38
+          },
+          "text": {
+            "en": "Town",
+            "pt": "Vila"
+          }
+        },
+        {
+          "line": 1,
+          "at": [
+            {
+              "en": 274,
+              "pt": 273
+            },
+            66
+          ],
+          "width": {
+            "en": 68,
+            "pt": 70
+          },
+          "text": {
+            "en": "Campsite",
+            "pt": "Campismo"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "at": [
+            200,
+            79
+          ],
+          "text": {
+            "en": "Entrance",
+            "pt": "Entrada"
+          },
+          "mid": true
+        },
+        {
+          "at": [
+            126,
+            28
+          ],
+          "text": "900 m",
+          "soft": true,
+          "mid": true
         }
       ]
     }

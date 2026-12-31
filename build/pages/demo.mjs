@@ -1,4 +1,6 @@
-// Демо: Primavera Sound Porto 2026, пятница, время застыло на 23:30. Только на localhost.
+// Демо, только на localhost: карточки фестиваля на данных 2026 года.
+// festival-demo — Primavera Sound Porto с расписанием, пятница, время застыло на 23:30.
+// У остальных пока только дорога домой: festival-demo-nos-alive и другие.
 import fs from 'node:fs';
 import { SITE } from '../config.mjs';
 import { pt } from '../events.mjs';
@@ -7,23 +9,33 @@ import { homeCard } from '../wayhome.mjs';
 import { page } from '../layout.mjs';
 import { timetableCard } from '../timetable.mjs';
 
+const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}`, import.meta.url)));
+const DEMOS = [
+    { key: 'PRIMAVERA PORTO', slug: 'festival-demo', en: 'June 11–14, 2026', pt: '11–14 de junho de 2026' },
+    { key: 'NOS ALIVE', slug: 'festival-demo-nos-alive', en: 'July 9–11, 2026', pt: '9–11 de julho de 2026' },
+    { key: 'Ageas Cooljazz', slug: 'festival-demo-cooljazz', en: 'July 8–31, 2026', pt: '8–31 de julho de 2026' },
+    { key: 'MEO MARÉS', slug: 'festival-demo-meo-mares', en: 'July 17–19, 2026', pt: '17–19 de julho de 2026' },
+    { key: 'VODAFONE', slug: 'festival-demo-paredes-de-coura', en: 'August 12–15, 2026', pt: '12–15 de agosto de 2026' },
+];
+
 export function demoPage() {
-    const e = pt.find((x) => x.key === 'PRIMAVERA PORTO');
-    const table = JSON.parse(fs.readFileSync(new URL('../demo-timetable.json', import.meta.url)))['PRIMAVERA PORTO 2026'];
-    const home = JSON.parse(fs.readFileSync(new URL('../demo-wayhome.json', import.meta.url)))['PRIMAVERA PORTO 2026'];
-    const { getHome, ...guide } = e.guide; // дорога домой теперь в своей карточке
-    // Два варианта карты: выход (festival-demo) и маршруты (festival-demo-routes)
-    for (const slug of ['festival-demo', 'festival-demo-routes']) for (const l of ['en', 'pt']) {
-        const en = l === 'en';
-        page(l, { en: slug, pt: slug }, {
-            title: 'Primavera Sound Porto', desc: '', h1: 'Primavera Sound Porto', look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
-            facts: `<dl><div class="fact"><dt>${en ? 'Dates' : 'Datas'}</dt><dd>${en ? 'June 11–14, 2026' : '11–14 de junho de 2026'}</dd></div><div class="fact"><dt>${en ? 'Where' : 'Local'}</dt><dd><a href="${e.map || '#'}">Parque da Cidade, Porto</a></dd></div></dl>`,
-            body: `<script>Date.now = () => Date.parse('2026-06-12T23:30:00+01:00');</script>
-	${thereCard([guide], l)}
-
-	${timetableCard(table, e.look, l)}
-
-	${homeCard(home, e.look, l, slug.endsWith('routes'))}`,
-        });
+    const table = read('demo-timetable.json')['PRIMAVERA PORTO 2026'];
+    const homes = read('demo-wayhome.json');
+    for (const d of DEMOS) {
+        const e = pt.find((x) => x.key === d.key);
+        const { getHome, ...guide } = e.guide; // дорога домой теперь в своей карточке
+        const main = d.slug === 'festival-demo';
+        for (const l of ['en', 'pt']) {
+            page(l, { en: d.slug, pt: d.slug }, {
+                title: e.name, desc: '', h1: e.name, look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
+                facts: `<dl><div class="fact"><dt>${l === 'en' ? 'Dates' : 'Datas'}</dt><dd>${d[l]}</dd></div><div class="fact"><dt>${l === 'en' ? 'Where' : 'Local'}</dt><dd><a href="${e.map || '#'}">${guide.name}</a></dd></div></dl>`,
+                body: [
+                    main ? "<script>Date.now = () => Date.parse('2026-06-12T23:30:00+01:00');</script>" : '',
+                    thereCard([guide], l),
+                    main ? timetableCard(table, e.look, l) : '',
+                    homeCard(homes[d.key], e.look, l),
+                ].filter(Boolean).join('\n\n\t'),
+            });
+        }
     }
 }
