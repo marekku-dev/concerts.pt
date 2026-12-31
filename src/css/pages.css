@@ -620,7 +620,7 @@
 .nights-week a {
 	display: flex;
 	flex-direction: column;
-	height: 68px;
+	min-height: 57px;
 	border-radius: 6px;
 	background: color-mix(in srgb, var(--ink) 18%, transparent);
 	color: var(--ink);

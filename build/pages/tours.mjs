@@ -7,7 +7,7 @@ import { card, nearCard, spainCard } from '../blocks.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
 import { ogImage } from '../og.mjs';
-import { MONTHS, cityName, festivalPrice, parts, priceText } from '../../src/shared/format.js';
+import { MONTHS, cityName, parts } from '../../src/shared/format.js';
 import { cap, esc, fullDates, url } from '../util.mjs';
 
 const DAY = 864e5;
@@ -29,9 +29,8 @@ function calendar(tour, l) {
             const day = parts(d).d;
             if (!e) return `<p class="empty">${day}</p>`;
             const sold = e.price === 'Sold out' || e.soldOut.includes(d);
-            const price = sold ? priceText('Sold out', l) : e.price.includes('...') ? festivalPrice(e.price) : e.price || T[l].ticketsShort;
             const city = cityName(e.city, l);
-            return `<a href="${url(l, e.slug[l])}"${sold || d < today ? ' class="off"' : ''} aria-label="${esc(`${fullDates([d], l)}, ${city}, ${price}`)}"><b>${day}</b><span>${esc(SHORT[city] || city)}</span><i>${esc(price)}</i></a>`;
+            return `<a href="${url(l, e.slug[l])}"${sold || d < today ? ' class="off"' : ''} aria-label="${esc(`${fullDates([d], l)}, ${city}${sold ? `, ${T[l].soldOut}` : ''}`)}"><b>${day}</b><span>${esc(SHORT[city] || city)}</span>${sold ? `<i>${T[l].soldOut}</i>` : ''}</a>`;
         };
         return `${names.length ? `<div class="nights-months">${names.map(([d, k]) => `<p style="grid-column: ${k + 1}">${cap(MONTHS[l][parts(d).m].slice(0, 3))}</p>`).join('')}</div>
 			` : ''}<div class="nights-week${i && !names.length && w - weeks[i - 1] > 7 * DAY ? ' after-gap' : ''}">${days.map(cell).join('')}</div>`;
