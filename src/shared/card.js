@@ -25,24 +25,15 @@ function lastInPtLabelHTML(year, l) {
     return `<span class="last-in-pt">${CARD[l].since} ${year}</span>`;
 }
 
-// Город + (опционально) иконка-стрелка с ссылкой на Google Maps.
-// extraCls — доп. классы на обёртку (напр. 'detail', чтобы скрывать до раскрытия).
-// Если mapLink не задан — просто текст, без иконки и без перехода.
-function cityHTML(l, city, mapLink, extraCls = '') {
-    if (!city) return '';
-    city = placeName(city, l);
-    const cls = `concert-city${extraCls ? ' ' + extraCls : ''}`;
-    if (mapLink) {
-        return `<a href="${mapLink}" target="_blank" rel="noopener" class="${cls} city-link map-link">${city}<img src="/img/compass.svg" alt="Map" class="map-icon"></a>`;
-    }
-    return `<p class="${cls}">${city}</p>`;
-}
+// Город. extraCls — доп. классы (напр. 'detail', чтобы скрывать до раскрытия).
+// Ссылка на карту есть на странице концерта, в списках её нет.
+const cityHTML = (l, city, extraCls = '') => (city ? `<p class="concert-city${extraCls ? ' ' + extraCls : ''}">${placeName(city, l)}</p>` : '');
 
 // Города тура в раскрытой карточке: город, дата и «more» слева, цена справа
 function stopsHTML(stops, artist, l) {
     return stops.map(s => `
                     <div class="concert-row tour-stop detail">
-                        <div class="tour-stop-place">${cityHTML(l, s.city, s.mapLink)}<span>${exactDates(s.dates, l)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${CARD[l].more}: ${artist} ${inCity(s.city, l)}">${CARD[l].more}</a>` : ''}</div>
+                        <div class="tour-stop-place">${cityHTML(l, s.city)}<span>${exactDates(s.dates, l)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${CARD[l].more}: ${artist} ${inCity(s.city, l)}">${CARD[l].more}</a>` : ''}</div>
                         <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
                             <span class="price">${priceText(s.price, l) || CARD[l].tickets}</span>
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
@@ -90,7 +81,7 @@ export function cardHTML(item, l) {
         const festivalDates = formatDates(allDates, l, { range: true });
         const price = festivalPrice(item.pricing) || item.pricing || CARD[l].tickets;
 
-        const festCityHTML = cityHTML(l, item.city, item.mapLink, 'detail');
+        const festCityHTML = cityHTML(l, item.city, 'detail');
 
         return `
             <div class="festival-header concert-row">
@@ -116,8 +107,8 @@ export function cardHTML(item, l) {
     } else {
         // Тур одной записью (Испания): города с датами по строкам, билеты и страница общие
         const concertCityHTML = item.cities
-            ? item.cities.map(c => `<div class="tour-stop-place detail">${cityHTML(l, c.city, c.mapLink)}<span>${exactDates(c.dates, l)}</span></div>`).join('')
-            : cityHTML(l, item.city, item.mapLink, 'detail');
+            ? item.cities.map(c => `<div class="tour-stop-place detail">${cityHTML(l, c.city)}<span>${exactDates(c.dates, l)}</span></div>`).join('')
+            : cityHTML(l, item.city, 'detail');
         // У тура из нескольких записей в шапке диапазон, точные даты в строках городов
         const formattedDates = item.stops ? formatDates(item.dates, l) : exactDates(item.dates, l);
 

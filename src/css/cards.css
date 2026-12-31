@@ -167,37 +167,6 @@
     line-height: 20px;
 }
 
-/* Город как ссылка на карту: текст + иконка-стрелка */
-a.city-link {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    text-decoration: none;
-    color: #b3b3b3;
-    width: fit-content;
-    transition: color 0.2s ease, max-height var(--open), opacity 0.2s ease, visibility 0.32s;
-}
-
-.map-icon {
-    height: 16px;
-    flex-shrink: 0;
-    transition: filter 0.2s ease;
-}
-
-@media (hover: hover) {
-    .city-link:hover {
-        color: #000;
-    }
-
-    .city-link:hover .map-icon {
-        filter: brightness(0);
-    }
-}
-
-.past .map-icon {
-    filter: opacity(0.35);
-}
-
 .last-in-pt {
     color: #fff;
     background: #ccc;
@@ -398,17 +367,22 @@ a.city-link {
 }
 
 .tour-stop-place .more-link {
-    margin-left: 8px;
+    margin-left: 2px;
+}
+
+.tour-stop-place :is(span, .more-link) {
+    white-space: nowrap;
 }
 
 /* Тур по нескольким городам: строка на каждый город в раскрытой карточке */
 .tour-stop {
-    align-items: center;
+    align-items: flex-start;
+    gap: 4px;
 }
 
 .tour-stop-place {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
 }
 
@@ -540,7 +514,7 @@ a.city-link {
     transition: color 0.1s linear 0.05s, max-height var(--open), opacity 0.2s ease, visibility 0.32s;
 }
 
-.tinted :is(.ticket-icon, .map-icon) {
+.tinted .ticket-icon {
     transition: filter 0.1s linear 0.05s, opacity 0.1s linear 0.05s;
 }
 
@@ -553,13 +527,13 @@ a.city-link {
     color: var(--soft);
 }
 
-.cards .tinted.lit :is(.ticket-icon, .map-icon) {
+.cards .tinted.lit .ticket-icon {
     filter: var(--icon);
     opacity: 0.7;
 }
 
 @media (hover: hover) {
-    .cards .tinted.lit :is(.ticket-link:hover .price, .city-link:hover, .more-link:hover) {
+    .cards .tinted.lit :is(.ticket-link:hover .price, .more-link:hover) {
         color: var(--ink);
     }
 }

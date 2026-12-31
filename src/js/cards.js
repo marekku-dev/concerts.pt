@@ -92,7 +92,7 @@ window.addEventListener('resize', () => {
 // работают как обычно. Раскрыта всегда одна карточка.
 document.addEventListener('click', (e) => {
     const card = e.target.closest('.concert, .festival-block');
-    if (!card || e.target.closest('.ticket-link, .map-link, .more-link')) return;
+    if (!card || e.target.closest('.ticket-link, .more-link')) return;
     if (e.target.closest('h3 a')) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return; // открыть в новой вкладке
         e.preventDefault();

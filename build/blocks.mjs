@@ -17,10 +17,10 @@ const listItem = (e, l) => ({
     until: e.until, id: e.slug ? e.slug.en : `${slugify(e.key)}-${e.dates[0]}`,
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
     artist: esc(e.name), nameLink: true,
-    dates: e.dates, city: esc(e.city), mapLink: esc((e.stops.length === 1 && e.stops[0].guide && e.stops[0].guide.mapLink) || e.map),
+    dates: e.dates, city: esc(e.city),
     price: e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]), look: e.look,
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
-    cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates, mapLink: s.guide && esc(s.guide.mapLink) })) : undefined,
+    cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates })) : undefined,
 });
 
 // Карточка списка: по клику раскрывается, внутри градиент артиста
