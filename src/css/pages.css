@@ -473,3 +473,41 @@
 .page-setlist .page-more {
 	margin-top: 14px;
 }
+
+/* Проба на черновике Primavera: заголовки карточек акцентным шрифтом по левому краю.
+   Если приживётся, перенести в .month-heading, а класс big-heads убрать. */
+.big-heads .month-group:not(:has(.tt-bar)) {
+	padding-top: 12px;
+}
+
+.big-heads .month-group > p {
+	text-align: left;
+}
+
+/* Строки соседних концертов стоят вровень с заголовком */
+.big-heads .cards .concert,
+.big-heads .cards .festival-block,
+.big-heads .month-group > .concert,
+.big-heads .month-group > .festival-block {
+	margin-right: -10px;
+	margin-left: -10px;
+}
+
+.big-heads .subscribe h2 {
+	font-size: 22px;
+}
+
+.big-heads .month-heading {
+	padding: 0 0 6px;
+	color: #000;
+	font: 600 22px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
+	letter-spacing: -0.02em;
+	text-align: left;
+	text-transform: none;
+}
+
+.big-heads .video .month-heading {
+	top: 12px;
+	left: 12px;
+	right: 12px;
+}

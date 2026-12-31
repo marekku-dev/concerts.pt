@@ -18,7 +18,7 @@ const nav = (l, home) => `<nav class="page-nav">
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
 const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('')}</div>`;
 
-export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture }) {
+export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, look, facts, body, events, graph: extra = [], index = true, image, picture, cls = '' }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -57,7 +57,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<script defer src="/js/analytics.js"></script>
 </head>
 
-<body${home ? ' class="home"' : ''}>
+<body${home || cls ? ` class="${home ? 'home' : cls}"` : ''}>
 
 <div class="wrapper">
 
