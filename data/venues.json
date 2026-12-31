@@ -412,5 +412,14 @@
     "name": "Teatro Municipal de Vila Real",
     "city": "Vila Real",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Teatro+Municipal+de+Vila+Real"
+  },
+  "povoa-arena": {
+    "name": "Póvoa Arena",
+    "city": "Póvoa de Varzim",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=P%C3%B3voa+Arena+P%C3%B3voa+de+Varzim",
+    "getThere": {
+      "en": "From Porto, take metro line B to Póvoa de Varzim.",
+      "pt": "A partir do Porto, metro linha B até à Póvoa de Varzim."
+    }
   }
 }

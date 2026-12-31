@@ -59,7 +59,7 @@ export function artistPages(l) {
         // Четыре ближайших по дате артиста. Тур по разным городам — один артист, одна строка
         const rest = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0));
         const who = [...new Set(rest.map((x) => x.key))].slice(0, 4);
-        const near = rest.filter((x, i) => who.includes(x.key) && (!abroad || rest.findIndex((y) => y.key === x.key) === i)).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+        const near = rest.filter((x, i) => who.includes(x.key) && rest.findIndex((y) => y.key === x.key) === i).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
         const also = nearCard(near, l, past ? T[l].comingUp : undefined);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');

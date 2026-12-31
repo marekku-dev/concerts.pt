@@ -83,6 +83,27 @@
     }
   },
   {
+    "artist": "Editors",
+    "tour": { "en": "Compact Records 30th Anniversary", "pt": "30 anos da Compact Records" },
+    "dates": [
+      "2027-03-18"
+    ],
+    "price": "€50",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/191636-tubitek_apresenta_30_anos_da_compact_records_18_marco-povoa_arena/",
+    "festival": null,
+    "city": "Póvoa de Varzim",
+    "lastInPortugal": null,
+    "added": "2026-12-31",
+    "announced": "2026-12-22",
+    "venue": "povoa-arena",
+    "info": {
+      "doors": "19:30",
+      "start": "20:30",
+      "support": [],
+      "age": 3
+    }
+  },
+  {
     "artist": "Mastodon",
     "tour": "The Poisonous Weapons Tour",
     "dates": [

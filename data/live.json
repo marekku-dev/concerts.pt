@@ -131,6 +131,46 @@
       ]
     }
   },
+  "Editors": {
+    "checked": "2026-12-31",
+    "video": {
+      "id": "XXUCFk8VJFY",
+      "title": "No Sound But the Wind",
+      "place": "Rock Werchter 2010"
+    },
+    "portugal": [
+      { "date": "2023-08-26", "place": "Festival do Crato", "city": "Crato", "festival": true }
+    ],
+    "setlist": {
+      "date": "2026-07-12",
+      "city": "Bruges",
+      "tour": "Cactus Festival",
+      "url": "https://www.setlist.fm/setlist/editors/2026/minnewaterpark-main-stage-bruges-belgium-534cf725.html",
+      "songs": [
+        "The Racing Rats",
+        "Munich",
+        "Call It In",
+        "Sugar",
+        "A Ton of Love",
+        "Rescue",
+        "Karma Climb",
+        "No Harm",
+        "Heart Attack",
+        "An End Has a Start",
+        "Blood",
+        "The Rush",
+        "Ocean of Night",
+        "Smokers Outside the Hospital Doors",
+        "The Phone Book",
+        "The Weight"
+      ],
+      "encore": [
+        "No Sound but the Wind",
+        "All the Kings",
+        "Papillon"
+      ]
+    }
+  },
   "Mastodon": {
     "checked": "2026-12-29",
     "video": {

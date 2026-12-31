@@ -17,7 +17,7 @@ export const placeName = (cities, l) => cities.split(/( & |, )/)
     .map((p) => (p === ' & ' ? (l === 'pt' ? ' e ' : p) : cityName(p, l))).join('');
 
 // Предлог перед городом по-португальски: no Porto, na Figueira da Foz, em Lisboa
-const PREP = { Porto: 'no', Montijo: 'no', 'Figueira da Foz': 'na' };
+const PREP = { Porto: 'no', Montijo: 'no', 'Figueira da Foz': 'na', 'Póvoa de Varzim': 'na' };
 export const prepPt = (city) => PREP[city] || 'em';
 
 // «в Лиссабоне»: in Lisbon, em Lisboa, no Porto
