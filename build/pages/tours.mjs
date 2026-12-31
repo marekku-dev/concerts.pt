@@ -12,7 +12,6 @@ import { cap, esc, fullDates, url } from '../util.mjs';
 
 const DAY = 864e5;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
-const WEEK = { en: 'MTWTFSS', pt: 'STQQSSD' };
 // Имя, которое не влезает в плашку даже в две строки
 const SHORT = { 'Santa Maria da Feira': 'S. Maria da Feira' };
 
@@ -23,8 +22,8 @@ function calendar(tour, l) {
     const weeks = [...new Set([...nights.keys()].sort().map(monday))];
     const rows = weeks.map((w, i) => {
         const days = Array.from({ length: 7 }, (_, k) => iso(w + k * DAY));
-        // Месяц стоит над первым своим днём, а после пропуска — над началом недели
-        const names = days.map((d, k) => [d, k]).filter(([d, k]) => d.endsWith('-01') || (!k && (!i || w - weeks[i - 1] > 7 * DAY)));
+        // Месяц подписан один раз: над первым числом, а самый первый — над началом календаря
+        const names = days.map((d, k) => [d, k]).filter(([d, k]) => d.endsWith('-01') || (!k && !i));
         const cell = (d) => {
             const e = nights.get(d);
             const day = parts(d).d;
@@ -35,10 +34,9 @@ function calendar(tour, l) {
             return `<a href="${url(l, e.slug[l])}"${sold || d < today ? ' class="off"' : ''} aria-label="${esc(`${fullDates([d], l)}, ${city}, ${price}`)}"><b>${day}</b><span>${esc(SHORT[city] || city)}</span><i>${esc(price)}</i></a>`;
         };
         return `${names.length ? `<div class="nights-months">${names.map(([d, k]) => `<p style="grid-column: ${k + 1}">${cap(MONTHS[l][parts(d).m].slice(0, 3))}</p>`).join('')}</div>
-			` : ''}<div class="nights-week">${days.map(cell).join('')}</div>`;
+			` : ''}<div class="nights-week${i && !names.length && w - weeks[i - 1] > 7 * DAY ? ' after-gap' : ''}">${days.map(cell).join('')}</div>`;
     });
     return `<div class="nights">
-			<div class="nights-names" aria-hidden="true">${[...WEEK[l]].map((d) => `<p>${d}</p>`).join('')}</div>
 			${rows.join('\n\t\t\t')}
 		</div>`;
 }
