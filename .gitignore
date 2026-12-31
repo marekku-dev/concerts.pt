@@ -7,3 +7,6 @@ node_modules/
 
 # Концерты для писем, собираются вместе с сайтом
 /newsletter/events.json
+
+# Артисты для функции setlist, собираются вместе с сайтом
+/newsletter/artists.json

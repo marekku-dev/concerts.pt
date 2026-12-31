@@ -5,7 +5,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { DIST, ROOT, SITE, today, write } from './config.mjs';
+import { DIST, ROOT, SITE, readJSON, today, write } from './config.mjs';
+import { pt, trips } from './events.mjs';
+import { slugify } from './util.mjs';
 import { urls } from './layout.mjs';
 import { homePage } from './home.mjs';
 import { venuePages } from './pages/venues.mjs';
@@ -62,5 +64,10 @@ ${urls.filter((u) => u !== '/').map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\
 
 // Те же концерты для писем: отсюда их берут функции Netlify
 fs.writeFileSync(path.join(ROOT, 'newsletter/events.json'), JSON.stringify(mailEvents(), null, 1));
+
+// Для каких артистов функция setlist ходит на setlist.fm. Тёзку исправляет поле mbid в live.json.
+const acts = [...new Set([...pt, ...trips].filter((e) => e.slug && !e.fest).flatMap((e) => e.key.split(', ')))];
+const known = readJSON('live.json');
+fs.writeFileSync(path.join(ROOT, 'newsletter/artists.json'), JSON.stringify(Object.fromEntries(acts.map((name) => [slugify(name), { name, mbid: (known[name] || {}).mbid }])), null, 1));
 
 console.log(`[build] Готово: dist/, страниц — ${urls.length}`);
