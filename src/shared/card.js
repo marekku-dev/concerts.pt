@@ -4,8 +4,8 @@ import { exactDates, festivalPrice, formatDates, inCity, placeName, priceText } 
 import { BIG_TOUR } from './tours.js';
 
 export const CARD = {
-    en: { more: 'more', since: 'since', tickets: 'Tickets', also: 'Also' },
-    pt: { more: 'mais', since: 'desde', tickets: 'Bilhetes', also: 'E ainda' },
+    en: { more: 'more', since: 'since', tickets: 'Tickets', soldOut: 'sold out' },
+    pt: { more: 'mais', since: 'desde', tickets: 'Bilhetes', soldOut: 'esgotado' },
 };
 
 // Ссылка на страницу концерта, видна в раскрытой карточке
@@ -42,21 +42,17 @@ function stopsHTML(stops, artist, l) {
                     </div>`).join('');
 }
 
-// Большой тур: Лиссабон и Порту крупно, остальные города строкой ссылок.
-// Все даты с ценами — в календаре на странице тура.
+// Большой тур: сетка, каждый вечер отдельно. Ячейка ведёт на страницу города,
+// распроданные приглушены и зачёркнуты.
 function bigTourHTML(item, l) {
-    const main = ['Lisbon', 'Porto'].flatMap((c) => item.stops.filter((s) => s.city === c));
-    const rest = item.stops.filter((s) => !main.includes(s));
-    return `${main.map((s) => `
-            <div class="concert-row tour-main detail">
-                <div><a href="${s.page}" class="tour-link">${placeName(s.city, l)}</a><p>${exactDates(s.dates, l)}</p></div>
-                <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
-                    <span class="price">${priceText(s.price, l) || CARD[l].tickets}</span>
-                    <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
-                </a>
-            </div>`).join('')}
-            <p class="detail tour-rest"><span>${main.length ? CARD[l].also : ''}</span> ${rest.map((s) => `<a href="${s.page}" class="more-link">${placeName(s.city, l)}</a>`).join(', ')}</p>
-            ${moreHTML({ page: item.tourPage, artist: item.artist }, l)}`;
+    const nights = item.stops.flatMap((s) => s.dates.map((d) => ({ d, s }))).sort((a, b) => a.d.localeCompare(b.d));
+    return `
+            <div class="detail"><div class="tour-grid">${nights.map(({ d, s }) => {
+        const sold = s.price === 'Sold out' || (s.soldOut || []).includes(d);
+        return `
+                <a href="${s.page}" class="tour-link${sold ? ' sold' : ''}"${sold ? ` title="${CARD[l].soldOut}" aria-label="${exactDates([d], l)}, ${placeName(s.city, l)}, ${CARD[l].soldOut}"` : ''}><span>${exactDates([d], l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S. Maria')}</a>`;
+    }).join('')}
+            </div></div>`;
 }
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
@@ -134,7 +130,7 @@ export function cardHTML(item, l) {
 
 
         if (item.stops) {
-            const big = item.tourPage && item.stops.length >= BIG_TOUR;
+            const big = item.stops.length >= BIG_TOUR;
             return `
             <div class="concert-row">
                 <h3>${nameHTML(item)}${big ? '<span class="last-in-pt tour-tag">tour</span>' : lastInPtLabel}</h3>

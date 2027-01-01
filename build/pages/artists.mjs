@@ -13,7 +13,6 @@ import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, prepPt, priceText } from '../../src/shared/format.js';
 import { saleButton, saleCards } from '../sale.mjs';
-import { tourLine } from './tours.mjs';
 import { areaOf, clock, esc, fullDates, fullExactDates, url } from '../util.mjs';
 
 export function artistPages(l) {
@@ -60,7 +59,7 @@ export function artistPages(l) {
         const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
         const t0 = Date.parse(e.dates[0]);
         // Четыре ближайших по дате артиста. Тур по разным городам — один артист, одна строка
-        const rest = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today && !(tourLine(e, l) && x.key === e.key)).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0));
+        const rest = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0));
         const who = [...new Set(rest.map((x) => x.key))].slice(0, 4);
         const near = rest.filter((x, i) => who.includes(x.key) && rest.findIndex((y) => y.key === x.key) === i).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
         const also = nearCard(near, l, past ? T[l].comingUp : undefined);
@@ -78,7 +77,7 @@ export function artistPages(l) {
             h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
-            intro: past ? T[l].past : '', tour: tourLine(e, l) || e.tour[l] || e.tour, look: e.look,
+            intro: past ? T[l].past : '', tour: e.tour[l] || e.tour, look: e.look,
             facts: `<dl>
 			${rows}
 		</dl>

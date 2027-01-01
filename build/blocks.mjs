@@ -1,7 +1,7 @@
 // Повторяющиеся куски страниц
 import { today } from './config.mjs';
 import { T } from './strings.mjs';
-import { selling, tours } from './events.mjs';
+import { bigTours, selling } from './events.mjs';
 import { cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML } from '../src/shared/card.js';
 import { allDates, groupTours } from '../src/shared/tours.js';
@@ -15,8 +15,6 @@ export const card = (title, body, cls = '') => `<section class="month-group${cls
 		${body}
 	</section>`;
 
-const tourUrl = (e, l) => { const t = tours.find((x) => x.key === e.key && e.country === 'PT'); return t && url(l, t.slug[l]); };
-
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
     until: e.until, id: e.slug ? e.slug.en : `${slugify(e.key)}-${e.dates[0]}`,
@@ -25,7 +23,7 @@ const listItem = (e, l) => ({
     dates: e.dates, city: esc(e.city),
     sale: selling(e) ? e.sale : undefined,
     // Билетов ещё нет: вместо цены день, когда они появятся
-    price: selling(e) && !saleStage(e.sale).open ? saleStage(e.sale).tile[l] : e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]), look: e.look, tourPage: tourUrl(e, l),
+    price: selling(e) && !saleStage(e.sale).open ? saleStage(e.sale).tile[l] : e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]), look: e.look, soldOut: e.soldOut, bigTour: bigTours.has(e.key),
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates })) : undefined,
 });
@@ -44,8 +42,8 @@ export const freshCard = (list, l, first = '') => {
     const items = groupTours(list.filter((e) => e.slug && e.look).map((e) => listItem(e, l))).slice(0, first ? 1 : 2);
     const tile = (x) => {
         const stops = x.stops || [x];
-        const big = x.tourPage && stops.length > 2;
-        return `<a class="fresh-tile ${x.look.text}" href="${big ? x.tourPage : stops[0].page}" data-last="${stops[0].until}" style="--base: ${x.look.base}; --mesh: url(/img/mesh/${x.look.file}.webp)">
+        const big = x.bigTour && stops.length > 2;
+        return `<a class="fresh-tile ${x.look.text}" href="${stops[0].page}" data-last="${stops[0].until}" style="--base: ${x.look.base}; --mesh: url(/img/mesh/${x.look.file}.webp)">
 			<div>
 				<p>${x.sale ? saleTile(x.sale, l, Date.now()) : T[l].fresh}</p>
 				<h3>${x.artist}</h3>

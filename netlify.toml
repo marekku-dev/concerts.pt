@@ -19,6 +19,17 @@
   to = "/.netlify/functions/subscribe"
   status = 200
 
+# Страница тура Benjamin Clementine была на сайте один вечер, её адрес могли запомнить
+[[redirects]]
+  from = "/benjamin-clementine-portugal-2027/*"
+  to = "/benjamin-clementine-lisbon-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/benjamin-clementine-portugal-2027/*"
+  to = "/pt/benjamin-clementine-lisboa-2027/"
+  status = 301
+
 # Сетлисты: /api/setlist?artist=muse → функция setlist
 [[redirects]]
   from = "/api/setlist"

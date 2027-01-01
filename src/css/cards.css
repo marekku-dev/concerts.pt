@@ -390,30 +390,38 @@
     gap: 6px;
 }
 
-/* Большой тур: два города крупно, остальные строкой */
-.expanded .tour-main {
-    margin-top: 14px;
+/* Большой тур: сетка вечеров, дата и город */
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 8px;
+    padding: 14px 0 6px;
 }
 
 .tour-link {
     color: inherit;
-    font: 600 22px/24px "Funnel Display", Arial, Helvetica, sans-serif;
-    letter-spacing: -0.02em;
+    font-size: 14px;
+    line-height: 17px;
+    text-decoration: none;
 }
 
-.tour-main p,
-.tour-rest {
-    color: #b3b3b3;
-    transition: color 0.1s linear 0.05s;
+.tour-link span {
+    display: block;
+    font-size: inherit;
+    line-height: inherit;
+    opacity: 0.6;
 }
 
-.tour-main .price-wrapper {
-    height: 24px;
+.tour-link.sold {
+    opacity: 0.45;
+    text-decoration: line-through;
 }
 
-.expanded .tour-rest {
-    margin-top: 16px;
-    line-height: 25px;
+@media (hover: hover) {
+    .tour-link:not(.sold):hover {
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+    }
 }
 
 @media (hover: hover) {
@@ -553,7 +561,7 @@
     color: var(--ink);
 }
 
-.cards .tinted.lit :is(.price, .concert-city, .support, .more-link, .tour-main p, .tour-rest) {
+.cards .tinted.lit :is(.price, .concert-city, .support, .more-link) {
     color: var(--soft);
 }
 

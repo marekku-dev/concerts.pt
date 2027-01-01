@@ -58,14 +58,8 @@ export const pt = normalize(readJSON('concerts.json'), 'PT');
 export const es = normalize(readJSON('concerts-es.json'), 'ES');
 export const lastYear = { pt: normalize(readJSON('archive/2026.json'), 'PT', '2026'), es: normalize(readJSON('archive/2026-es.json'), 'ES', '2026') };
 
-// Большой тур по стране: пять городов и больше. У него своя страница с календарём
-// (pages/tours.mjs), а на главной короткая карточка (src/shared/card.js).
-export const tours = [...new Set(pt.map((e) => e.key))].map((key) => pt.filter((e) => e.key === key && e.slug)).filter((stops) => stops.length >= BIG_TOUR).map((stops) => {
-    const dates = stops.flatMap((e) => e.dates).sort();
-    const slug = `${slugify(stops[0].name)}-portugal-${YEAR}`;
-    const { key, name, tour, look, fact, live: history, country } = stops[0];
-    return { key, name, tour, look, fact, live: history, country, stops, dates, last: dates[dates.length - 1], slug: { en: slug, pt: slug } };
-});
+// Большие туры по стране: пять городов и больше. В списке вместо строк — сетка вечеров (src/shared/card.js)
+export const bigTours = new Set(pt.filter((e) => e.slug && pt.filter((x) => x.key === e.key && x.slug).length >= BIG_TOUR).map((e) => e.key));
 
 // Одна остановка тура как отдельное событие: со своим городом и датой
 const atStop = (e, s) => ({ ...e, city: s.city, dates: s.dates, last: s.dates[s.dates.length - 1], stops: [s] });

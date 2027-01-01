@@ -91,7 +91,7 @@ const save = (file, picture) => { write(file, new Resvg(picture, { font }).rende
 export function ogImage(e, l) {
     if (!Resvg) return `${SITE}/opengraph.png`;
     const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}${e.look ? '-color' : ''}.png`;
-    return save(file, draw(e.name, (e.fest || e.range ? formatDates : exactDates)(e.dates, l), placeName(e.city, l), e.look));
+    return save(file, draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l), e.look));
 }
 
 // Картинка главной, города, месяца, площадки и Испании: заголовок страницы и год
