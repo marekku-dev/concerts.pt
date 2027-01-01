@@ -138,57 +138,70 @@
 	text-underline-offset: 3px;
 }
 
-/* График вечера: линия с отметками, чёрный отрезок — выступление артиста */
+/* График вечера: имя, отрезок, время начала. Толстый отрезок — выступление артиста */
 .timeline {
+	--last: 156px;
+	position: relative;
 	display: grid;
+	column-gap: 3px;
 	list-style: none;
 	margin: 20px 0 0;
 	padding: 0;
 }
 
-.timeline li {
+/* Имена в две строки: отрезки всё равно стоят на одной высоте */
+.timeline li:not(.end) {
 	position: relative;
-	padding: 14px 10px 0 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding-bottom: 36px;
 }
 
-.timeline li:last-child {
-	padding-right: 0;
-	text-align: right;
-}
-
-.timeline span {
-	display: block;
+.timeline li > span {
+	padding-right: 8px;
 }
 
 .timeline li::before {
 	content: "";
 	position: absolute;
-	top: 3px;
+	bottom: 26px;
 	left: 0;
 	right: 0;
 	height: 2px;
 	background: #e5e5e5;
 }
 
-.timeline li.main::before,
-.timeline li.main + li::before {
+.timeline li.main::before {
+	bottom: 24px;
+	height: 6px;
 	background: #000;
 }
 
-.timeline li::after {
-	content: "";
+.timeline li.main > span {
+	color: #000;
+}
+
+.timeline time {
 	position: absolute;
-	top: 0;
+	bottom: 0;
 	left: 0;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: #000;
+	white-space: nowrap;
 }
 
-.timeline li:last-child::after {
-	left: auto;
+.timeline .end {
+	position: absolute;
 	right: 0;
+	bottom: 0;
+	white-space: nowrap;
+}
+
+.timeline .end::before {
+	content: none;
+}
+
+.timeline .end span {
+	padding: 0;
 }
 
 .page-button {
@@ -467,10 +480,12 @@
 	background: var(--line);
 }
 
-.mesh .timeline li.main::before,
-.mesh .timeline li.main + li::before,
-.mesh .timeline li::after {
+.mesh .timeline li.main::before {
 	background: var(--ink);
+}
+
+.mesh .timeline li.main > span {
+	color: var(--ink);
 }
 
 .mesh .page-button {

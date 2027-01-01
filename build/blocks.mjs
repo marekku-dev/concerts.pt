@@ -98,24 +98,33 @@ export const thereCard = (places, l) => {
 export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
     : map ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
 
-// График вечера: двери, разогрев, артист, конец. Колонки пропорциональны времени.
+// График вечера: отрезки «двери, разогрев, артист», толстый отрезок — сам артист.
+// Имя стоит над отрезком, под ним время начала, у правого края всегда конец вечера.
+// Длина пропорциональна времени; если оно не объявлено, отрезок условный, а конец — TBA.
 // info.expected (set, end) — оценка по setlist.fm, выводится со знаком «~».
-export function timeline(e, l) {
+export function timeline(e, l, past) {
     const { doors, start, support, expected = {} } = e.info;
     if (!start) return '';
     const min = (t) => { const [h, m] = t.split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
-    const marks = [];
-    if (doors) marks.push({ name: T[l].doors, at: doors });
-    marks.push({ name: support ? support.join(', ') || T[l].opener : T[l].start, at: start, main: !support });
-    if (support) marks.push(expected.set ? { name: e.name, at: expected.set, about: true, main: true } : { name: e.name, text: T[l].later });
-    if (expected.end) marks.push({ name: T[l].end, at: expected.end, about: true });
-    if (marks.length < 2) return '';
-    const cols = marks.slice(0, -1).map((m, i) => {
-        const next = marks[i + 1];
-        return `minmax(min-content, ${next.at ? min(next.at) - min(m.at) : 90}fr)`;
+    const name = e.fest ? T[l].music : e.name;
+    const parts = [
+        doors && { name: T[l].doors, at: doors },
+        support && { name: support.join(', ') || T[l].opener, at: start },
+        support ? { name, at: expected.set, about: true, main: true } : { name, at: start, main: true },
+    ].filter(Boolean);
+    const first = clock(parts[0].at, l);
+    // «6 pm, 7:30, ~9:15, ~11 pm»: am/pm в середине пишем только у ровных часов («8 pm»)
+    const time = (p, i) => {
+        const t = clock(p.at, l);
+        return (p.about ? '~' : '') + (i && t.slice(-3) === first.slice(-3) ? t.replace(/(:\d\d) [ap]m$/, '$1') : t).replace(' ', '&nbsp;');
+    };
+    const cols = parts.map((p, i) => {
+        const to = i < parts.length - 1 ? parts[i + 1].at : expected.end;
+        return `minmax(${p.main ? 'var(--last)' : 'min-content'}, ${p.at && to ? min(to) - min(p.at) : p.main ? 100 : 75}fr)`;
     });
-    return `<ol class="timeline" style="grid-template-columns: ${cols.join(' ')} fit-content(45%)">
-			${marks.map((m) => `<li${m.main && expected.end ? ' class="main"' : ''}><span>${esc(m.name)}</span> ${m.at ? (m.about ? '~' : '') + clock(m.at, l) : m.text}</li>`).join('\n\t\t\t')}
+    const end = expected.end ? `~${clock(expected.end, l).replace(' ', '&nbsp;')}` : past ? '' : `${T[l].end} <span>${T[l].tba}</span>`;
+    return `<ol class="timeline" style="grid-template-columns: ${cols.join(' ')}">
+			${parts.map((p, i) => `<li${p.main ? ' class="main"' : ''}><span>${esc(p.name)}</span>${p.at ? ` <time>${time(p, i)}</time>` : ''}</li>`).join('\n\t\t\t')}${end ? `\n\t\t\t<li class="end"${expected.end ? ` title="${T[l].end}"` : ''}>${end}</li>` : ''}
 		</ol>`;
 }
 

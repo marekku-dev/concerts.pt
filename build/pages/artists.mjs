@@ -40,10 +40,8 @@ export function artistPages(l) {
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
             // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
             e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
-            // Известно только начало: графику нужны хотя бы две отметки
-            e.info.start && !timeline(e, l) ? cell(T[l].start, clock(e.info.start, l)) : '',
         ].filter(Boolean).join('\n\t\t\t');
-        const evening = timeline(e, l);
+        const evening = timeline(e, l, past);
         const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
         const onSale = !past && !sold && selling(e);
         const button = past ? '' : onSale ? saleButton(e.sale, l, Date.now()) : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
