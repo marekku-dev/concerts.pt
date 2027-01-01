@@ -59,7 +59,7 @@ function nightsHTML(stop, l) {
 function bigTourHTML(item, l) {
     return `
             <div class="detail"><div class="tour-grid">${item.stops.map((s) => `
-                <a href="${s.page}" class="tour-link${s.price === 'Sold out' ? ` sold" title="${CARD[l].soldOut}` : ''}"><span>${nightsHTML(s, l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S. Maria').replace(/ (Castelo|Delgada|Feira)$/, '<br>$1')}</a>`).join('')}
+                <a href="${s.page}" class="tour-link${s.price === 'Sold out' ? ` sold" title="${CARD[l].soldOut}` : ''}"><span>${nightsHTML(s, l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S. Maria')}</a>`).join('')}
             </div></div>`;
 }
 

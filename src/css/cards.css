@@ -390,22 +390,30 @@
     gap: 6px;
 }
 
-/* Большой тур: сетка городов с датами */
+/* Большой тур: сетка городов с датами. Поля ячейки нужны плашке под курсором,
+   поэтому сетка шире текста на столько же и числа стоят ровно под именем */
 .tour-grid {
     display: grid;
-    /* Ширина по содержимому: длинным датам больше места, чтобы не переносились */
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-    gap: 12px 5px;
-    padding: 14px 0 6px;
+    grid-template-columns: repeat(3, auto);
+    align-items: start;
+    gap: 2px;
+    padding: 8px 0 0;
+}
+
+/* Отступ на самой .detail: она обрезает всё, что выходит за её край */
+.detail:has(> .tour-grid) {
+    margin: 0 -6px;
 }
 
 .tour-link {
+    padding: 5px 6px 6px;
+    border-radius: 6px;
     color: inherit;
     font-size: 13px;
     line-height: 16px;
     letter-spacing: -0.01em;
     text-decoration: none;
+    transition: background-color 0.15s ease;
 }
 
 .tour-link :is(span, s) {
@@ -416,6 +424,7 @@
 .tour-link span {
     display: block;
     opacity: 0.6;
+    white-space: nowrap;
 }
 
 .tour-link s {
@@ -423,14 +432,17 @@
 }
 
 .tour-link.sold {
-    opacity: 0.45;
+    color: color-mix(in srgb, currentColor 45%, transparent);
     text-decoration: line-through;
 }
 
+.tour-link:focus-visible {
+    background: color-mix(in srgb, var(--ink, #000) 16%, transparent);
+}
+
 @media (hover: hover) {
-    .tour-link:not(.sold):hover {
-        text-decoration: underline dotted;
-        text-underline-offset: 3px;
+    .tour-link:hover {
+        background: color-mix(in srgb, var(--ink, #000) 16%, transparent);
     }
 }
 
