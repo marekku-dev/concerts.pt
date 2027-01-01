@@ -42,22 +42,17 @@ export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w,
 // хранить его у себя по их условиям нельзя. Пока данных нет, карточка скрыта.
 // Обычно он свёрнут: не все хотят знать заранее, что будет.
 // После концерта (past) — сетлист того самого вечера, сразу раскрытый.
-const source = (cls) => `<p class="${cls}"><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>`;
 export const setlistCard = (e, l, past) => (e.fest ? [] : e.key.split(', ')).map((name, k, all) => {
-    const title = `${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}`;
-    const songs = `<ol data-songs></ol>
-			<p data-encore hidden>${T[l].encore}</p>
-			<ol data-encore-songs></ol>`;
-    const inside = past ? `<div class="setlist-songs">${songs}</div>
-		${source('page-more')}` : `<p class="setlist-from"><span data-tour></span><br><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>
-		<details>
-			<summary><span class="closed">${T[l].showSongs}</span><span class="opened">${T[l].hideSongs}</span></summary>
-			${songs}
-			${source('page-more')}
-		</details>`;
+    const title = `<h2 class="month-heading">${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}</h2>`;
+    const link = (data, text) => `<a data-source${data} href="https://www.setlist.fm" target="_blank" rel="noopener">${text}</a>`;
+    const songs = `<div data-parts data-encore="${T[l].encore}"></div>`;
     return `<section class="month-group page-setlist" data-setlist="${slugify(name)}"${past ? ` data-dates="${e.dates.join(' ')}"` : ''} hidden>
-		<h2 class="month-heading">${title}</h2>
-		${inside}
+		${past ? `${title}
+		${songs}` : `<details>
+			<summary>${title}<span class="closed">${T[l].showSongs}</span><span class="opened">${T[l].hideSongs}</span></summary>
+			${songs}
+		</details>`}
+		<p class="setlist-from">${past ? '' : link(' data-from', '')}${link('', 'setlist.fm')}</p>
 		<script type="module" src="/js/setlist.js"></script>
 	</section>`;
 }).join('\n\n\t');

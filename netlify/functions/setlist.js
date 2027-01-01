@@ -31,10 +31,15 @@ const same = (a, b) => a.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowe
 
 function tidy(s) {
     const sets = (s.sets && s.sets.set) || [];
-    const names = (list) => list.flatMap((x) => x.song || []).filter((x) => x.name && !x.tape).map((x) => x.name);
+    // Части концерта как на setlist.fm: «Acoustic Set», бис. Музыку из записи (tape) не берём.
+    const parts = sets.map((x) => ({
+        name: (x.name || '').replace(/:\s*$/, ''), encore: x.encore || 0,
+        songs: (x.song || []).filter((y) => y.name && !y.tape)
+            .map((y) => ({ name: y.name, cover: y.cover && y.cover.name, with: y.with && y.with.name, info: y.info })),
+    })).filter((x) => x.songs.length);
     return {
         date: iso(s.eventDate), venue: s.venue.name, city: s.venue.city.name, tour: (s.tour && s.tour.name) || '', url: s.url,
-        songs: names(sets.filter((x) => !x.encore)), encore: names(sets.filter((x) => x.encore)),
+        parts, count: parts.reduce((n, x) => n + x.songs.length, 0),
     };
 }
 
@@ -65,14 +70,14 @@ exports.handler = async (event) => {
         const today = new Date().toISOString().slice(0, 10);
         if (date) {
             const night = await get(`search/setlists?artistMbid=${mbid}&date=${iso(date)}&p=1`, key);
-            const setlist = ((night && night.setlist) || []).map(tidy).find((s) => s.songs.length) || null;
+            const setlist = ((night && night.setlist) || []).map(tidy).find((s) => s.count) || null;
             // Сразу после концерта список ещё дописывают, поэтому кэш короткий
             return answer(200, { artist: known.name, mbid, setlist }, HOUR);
         }
         const recent = await get(`artist/${mbid}/setlists?p=1`, key);
         const oldest = new Date(Date.now() - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
         const setlist = ((recent && recent.setlist) || []).map(tidy)
-            .find((s) => s.date <= today && s.date >= oldest && s.songs.length + s.encore.length >= FULL) || null;
+            .find((s) => s.date <= today && s.date >= oldest && s.count >= FULL) || null;
         const here = await get(`search/setlists?artistMbid=${mbid}&countryCode=PT&p=1`, key);
         const last = ((here && here.setlist) || []).map(tidy).find((s) => s.date < today);
         const portugal = last ? { date: last.date, venue: last.venue, city: last.city, url: last.url } : null;

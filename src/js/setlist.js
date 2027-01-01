@@ -1,4 +1,6 @@
 // Сетлист и последний приезд с setlist.fm через функцию на Netlify. Нет данных — ничего не показываем.
+import { UI } from './ui.js';
+
 const lang = document.documentElement.lang.startsWith('pt') ? 'pt-PT' : 'en-US';
 const when = (iso, options) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang, { timeZone: 'UTC', ...options });
 const asked = new Map();
@@ -6,22 +8,39 @@ const ask = (query) => {
     if (!asked.has(query)) asked.set(query, fetch(`/api/setlist?${query}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
     return asked.get(query);
 };
-const list = (ol, songs, from = 1) => {
+const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+
+// Пометка к песне, серым: чей кавер, кто гость, акустика, ремикс
+const note = (song) => [song.cover && UI.cover(song.cover), song.with && UI.guest(song.with), song.info].filter(Boolean).join(', ');
+
+// Жирная отбивка — начало новой части: бис, акустический сет. Первая часть без имени идёт без неё.
+function part(p, from, encore) {
+    const name = p.encore ? [encore, p.name].filter(Boolean).join(': ') : p.name;
+    const ol = el('ol', 'setlist-songs', '');
     ol.start = from;
-    ol.replaceChildren(...songs.map((name) => Object.assign(document.createElement('li'), { textContent: name })));
-};
+    ol.append(...p.songs.map((song) => {
+        const li = el('li', '', song.name);
+        if (note(song)) li.append(' ', el('span', '', note(song)));
+        return li;
+    }));
+    return name ? [el('h3', 'setlist-part', name), ol] : [ol];
+}
 
 function show(card, s) {
-    const at = (name) => card.querySelector(`[data-${name}]`);
-    const from = card.querySelector('.setlist-from');
-    if (from) {
-        at('tour').textContent = s.tour || s.venue;
-        from.querySelector('a').textContent = `${s.city}, ${when(s.date, { day: 'numeric', month: 'long' })}`;
-    }
+    // Ответ старого вида ещё может лежать в кэше
+    const plain = (names) => names.map((name) => ({ name }));
+    const parts = s.parts || [{ songs: plain(s.songs) }, { encore: 1, songs: plain(s.encore) }].filter((p) => p.songs.length);
+    const encores = parts.filter((p) => p.encore).length;
+    const box = card.querySelector('[data-parts]');
+    let from = 1;
+    box.replaceChildren(...parts.flatMap((p) => {
+        const made = part(p, from, box.dataset.encore + (encores > 1 ? ` ${p.encore}` : ''));
+        from += p.songs.length;
+        return made;
+    }));
+    const place = card.querySelector('[data-from]');
+    if (place) place.textContent = `${s.city}, ${when(s.date, { day: 'numeric', month: 'long' })}`;
     card.querySelectorAll('[data-source]').forEach((a) => { a.href = s.url; });
-    list(at('songs'), s.songs);
-    list(at('encore-songs'), s.encore, s.songs.length + 1);
-    at('encore').hidden = !s.encore.length;
     card.hidden = false;
 }
 

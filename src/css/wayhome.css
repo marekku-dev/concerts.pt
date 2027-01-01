@@ -109,22 +109,18 @@
 	flex: none;
 }
 
-/* Значок на плашке цвета линии со схемы */
+/* Значок цвета линии со схемы */
 .home-lines svg {
 	position: absolute;
-	top: 3px;
-	left: 0;
-	box-sizing: border-box;
-	width: 34px;
-	height: 34px;
-	padding: 3px;
-	border-radius: 9px;
-	background: var(--line);
+	top: 0;
+	left: -3px;
+	width: 42px;
+	height: 42px;
+	fill: var(--line);
 }
 
 .home-lines span,
-.home-lines span b,
-.home-note {
+.home-lines span b {
 	color: #767676;
 	font-size: 12px;
 	line-height: 16px;
@@ -132,8 +128,4 @@
 
 .home-lines span b {
 	color: #000;
-}
-
-.home-note {
-	padding-top: 10px;
 }

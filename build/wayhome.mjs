@@ -63,9 +63,10 @@ function wayMap(m, paints, say, label) {
 		</svg>`;
 }
 
-// Значки транспорта лежат файлами в build/transport: чтобы сменить рисунок, достаточно заменить .svg
+// Значки транспорта лежат файлами в build/transport: чтобы сменить рисунок, достаточно заменить .svg.
+// Берём только контур, цвет даёт линия: стили и градиенты из файла попали бы на всю страницу.
 const icons = {};
-const icon = (mode) => (icons[mode] ||= readFileSync(new URL(`./transport/${mode}.svg`, import.meta.url), 'utf8').replace(/<\?xml[^>]*>/, '').trim().replace('<svg ', '<svg aria-hidden="true" '));
+const icon = (mode) => (icons[mode] ||= `<svg aria-hidden="true" viewBox="19 47 110 110" fill-rule="evenodd">${[...readFileSync(new URL(`./transport/${mode}.svg`, import.meta.url), 'utf8').matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => `<path d="${m[1]}"/>`).join('')}</svg>`);
 
 export function homeCard(home, look, l) {
     const t = W[l];
@@ -78,9 +79,7 @@ export function homeCard(home, look, l) {
 				${row(say(x.from), x.last ? `${say(home.lastDay)} ${say(x.last)}` : '')}
 			</li>`).join('\n\t\t\t');
     return card(t.title, `${wayMap(home.map, paints, say, t.map)}
-		<p class="home-note">${say(home.from)}</p>
 		<ul class="home-lines">
 			${rows}
-		</ul>
-		<p class="home-note">${say(home.note)}</p>`, 'home-card');
+		</ul>`, 'home-card');
 }

@@ -128,6 +128,31 @@ export function timeline(e, l, past) {
 		</ol>`;
 }
 
+// Афиша фестиваля на обложке: хедлайнеры дня крупно, под ними остальные.
+// Видны первые три имени, весь состав открывает src/js/poster.js.
+const SHOWN = 3;
+export function poster(days, l) {
+    const all = days.reduce((n, d) => n + d.heads.length + d.rest.length, 0);
+    const join = (names, tail = '') => names.map((x, i) => `<span>${i < names.length - 1 ? `${esc(x)},` : tail ? esc(x).replace(/\S+$/, (w) => `<span class="poster-end">${w} ${tail}</span>`) : esc(x)}</span>`).join(' ');
+    const html = days.map(({ heads, rest, dates }) => {
+        const more = rest.length > SHOWN + 1 ? rest.slice(SHOWN) : [];
+        const shown = rest.slice(0, rest.length - more.length);
+        // Состав ещё без дней: даты уже стоят под названием фестиваля
+        const date = days.length > 1 ? `<time>${formatDates(dates, l)}</time>` : '';
+        // «Primavera Bits: Josh Baker, Cloonee» — одна строка, а не три артиста
+        const flow = heads.some((x) => x.includes(':')) ? ' class="poster-flow"' : '';
+        return `<div class="poster-day">
+				<h2${flow}>${join(heads, date)}</h2>${rest.length ? `
+				<p>${join(shown, more.length ? `<span class="poster-count">+${more.length}</span>` : '')}${more.length ? `<span class="poster-more">, ${join(more)}</span>` : ''}</p>` : ''}
+			</div>`;
+    });
+    return `<div class="poster">
+			${html.join('\n\t\t\t')}${html.some((x) => x.includes('poster-more')) ? `
+			<button type="button" class="poster-all" aria-expanded="false" data-less="${T[l].lessArtists}">${T[l].allArtists(all)}</button>
+			<script type="module" src="/js/poster.js"></script>` : ''}
+		</div>`;
+}
+
 // «1 day – €89» → «1 dia – €89»
 export function festPricing(p, l) {
     return l === 'pt' ? p.replace(/(\d+) days?/g, (_, n) => `${n} dia${n === '1' ? '' : 's'}`) : p;

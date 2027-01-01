@@ -204,6 +204,68 @@
 	padding: 0;
 }
 
+/* Афиша фестиваля */
+.poster-day + .poster-day {
+	margin-top: 18px;
+}
+
+.poster h2 {
+	margin-left: -1px;
+	font: 600 32px/33px "Funnel Display", Arial, sans-serif;
+	letter-spacing: -0.04em;
+}
+
+.poster span {
+	display: inline-block;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.poster time {
+	display: inline-block;
+	font: 14px/16px Arial, sans-serif;
+	letter-spacing: 0;
+	vertical-align: 11px;
+}
+
+/* Дата не отрывается от последнего слова */
+.poster .poster-end {
+	white-space: nowrap;
+}
+
+.poster .poster-flow span:not(.poster-end) {
+	display: inline;
+}
+
+.poster p {
+	margin-top: 5px;
+}
+
+.poster .poster-more,
+.poster.open .poster-count {
+	display: none;
+}
+
+.poster.open .poster-more {
+	display: inline;
+}
+
+.poster-count {
+	color: var(--soft);
+}
+
+.poster-all {
+	margin: 18px 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
 .page-button {
 	display: block;
 	margin: 16px 0 0;
@@ -241,7 +303,7 @@
 
 .page-calendar a,
 .setlist-from a,
-.page-setlist summary {
+.page-setlist summary span {
 	color: #b3b3b3;
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
@@ -345,14 +407,11 @@
 }
 
 /* Сетлист, свёрнут по умолчанию */
-.setlist-from {
-	padding: 6px 0 0;
-	text-align: center;
-}
-
+/* Сетлист: у каждой песни номер и деление, жирное деление — начало новой части */
 .page-setlist summary {
-	margin-top: 10px;
-	text-align: center;
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
 	list-style: none;
 	cursor: pointer;
 }
@@ -366,37 +425,69 @@
 	display: none;
 }
 
-.page-setlist ol {
-	margin: 14px 0 0;
-	padding: 0;
-	columns: 2;
-	column-gap: 12px;
-	list-style-position: inside;
+.page-setlist [data-parts] {
+	padding: 8px 0 6px;
 }
 
-.page-setlist li {
-	break-inside: avoid;
-	padding: 2px 0 2px 28px;
-	text-indent: -28px;
+.setlist-songs {
+	margin: 0;
+	padding: 0;
 	list-style: none;
+}
+
+.setlist-songs li,
+.setlist-part {
+	position: relative;
+	padding: 1px 0 1px 52px;
 	counter-increment: list-item;
 }
 
-.page-setlist li::before {
+.setlist-songs li::before {
 	content: counter(list-item);
-	display: inline-block;
-	width: 28px;
+	position: absolute;
+	left: 20px;
+	width: 22px;
 	color: #b3b3b3;
-	text-indent: 0;
+	font-variant-numeric: tabular-nums;
 }
 
-.page-setlist details p {
-	margin-top: 14px;
+.setlist-songs li::after,
+.setlist-part::before {
+	content: "";
+	position: absolute;
+	top: 11px;
+	left: 0;
+	width: 12px;
+	height: 1px;
+	background: #ccc;
+}
+
+.setlist-songs span {
 	color: #b3b3b3;
 }
 
-.page-setlist details p + ol {
-	margin-top: 2px;
+.setlist-part {
+	margin: 16px 0 2px;
+	font-family: "Funnel Display", Arial, sans-serif;
+	font-weight: 600;
+	counter-increment: none;
+}
+
+.setlist-part:first-child {
+	margin-top: 0;
+}
+
+.setlist-part::before {
+	top: 10px;
+	width: 42px;
+	height: 3px;
+	background: #000;
+}
+
+.event .setlist-from {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 0 0;
 }
 
 .page-links p {
@@ -464,6 +555,16 @@
 	padding-top: 96px;
 }
 
+.mesh .page-facts:has(.poster) {
+	padding-top: 44px;
+}
+
+.mesh .tour a {
+	color: inherit;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+
 .mesh .tour,
 .mesh .fact a {
 	color: var(--ink);
@@ -509,7 +610,7 @@
 
 	.page-calendar a:hover,
 	.setlist-from a:hover,
-	.page-setlist summary:hover,
+	.page-setlist summary:hover span,
 	.page-more a:hover {
 		color: #000;
 	}
@@ -521,20 +622,6 @@
 	.mesh.white a.page-button:hover {
 		background: #e6e6e6;
 	}
-}
-
-/* После концерта */
-.setlist-songs p {
-	margin-top: 14px;
-	color: #b3b3b3;
-}
-
-.setlist-songs p + ol {
-	margin-top: 2px;
-}
-
-.page-setlist .page-more {
-	margin-top: 14px;
 }
 
 /* Страницы концертов и фестивалей: заголовки карточек акцентным шрифтом по левому краю */

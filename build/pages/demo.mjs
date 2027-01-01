@@ -7,10 +7,10 @@
 import fs from 'node:fs';
 import { SITE } from '../config.mjs';
 import { lastYear, pt } from '../events.mjs';
-import { card, festPricing, nearCard, thereCard } from '../blocks.mjs';
+import { card, festPricing, nearCard, poster, thereCard } from '../blocks.mjs';
 import { videoCard } from '../live.mjs';
 import { T } from '../strings.mjs';
-import { formatDates, priceText } from '../../src/shared/format.js';
+import { priceText } from '../../src/shared/format.js';
 import { esc } from '../util.mjs';
 import { homeCard } from '../wayhome.mjs';
 import { page } from '../layout.mjs';
@@ -35,15 +35,14 @@ const FACT = {
 // Официальный канал группы, фильм целиком, 52 минуты
 const VIDEO = { name: 'Black Country, New Road', video: { id: 'VbHV8oObR54', title: 'Live at Bush Hall', place: 'London, 2022' } };
 
-function lineupCard(table, heads, l) {
-    const rows = table.days.map((day) => {
+function lineup(table, heads, l) {
+    return poster(table.days.map((day) => {
         // Главная сцена первой, на каждой сцене сначала поздние: так имена стоят на афише
         const names = day.stages.flatMap((s) => [...s.sets].reverse().map((x) => x[2]));
         const head = heads.find((c) => c.dates[0] === day.date).artist.toLowerCase();
         const first = names.find((n) => n.toLowerCase() === head);
-        return `<div class="page-row"><div class="concert-row"><h3>${esc(first)}</h3><p class="page-date">${formatDates([day.date], l)}</p></div><p class="support">${names.filter((n) => n !== first).map(esc).join(', ')}</p></div>`;
-    });
-    return card(T[l].lineup, rows.join('\n\t\t'));
+        return { heads: [first], rest: names.filter((n) => n !== first), dates: [day.date] };
+    }), l);
 }
 
 function around(old) {
@@ -63,12 +62,12 @@ export function demoPage() {
         for (const l of ['en', 'pt']) {
             page(l, { en: d.slug, pt: d.slug }, {
                 title: e.name, desc: '', h1: e.name, look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
-                facts: `<dl><div class="fact"><dt>${l === 'en' ? 'Dates' : 'Datas'}</dt><dd>${d[l]}</dd></div><div class="fact"><dt>${l === 'en' ? 'Where' : 'Local'}</dt><dd><a href="${e.map || '#'}">${guide.name}</a></dd></div></dl>${main ? `
+                under: `${d[l]}<br><a href="${e.map || '#'}">${guide.name}</a>`,
+                facts: `${main ? `${lineup(table, old.concerts, l)}
 		<a class="page-button" href="${esc(old.link)}" target="_blank" rel="noopener">${T[l].tickets} <span>${esc(priceText(old.price, l))}</span></a>
 		<p class="page-note">${esc(festPricing(old.pricing, l))}.</p>` : ''}`,
                 body: [
                     main ? "<script>{ const Real = Date, stop = Real.parse('2026-06-12T23:30:00+01:00'); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(stop); } static now() { return stop; } }; }</script>" : '',
-                    main ? lineupCard(table, old.concerts, l) : '',
                     thereCard([guide], l),
                     main ? timetableCard(table, e.look, l) : '',
                     homeCard(homes[d.key], e.look, l),
