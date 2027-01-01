@@ -58,7 +58,7 @@ export const pt = normalize(readJSON('concerts.json'), 'PT');
 export const es = normalize(readJSON('concerts-es.json'), 'ES');
 export const lastYear = { pt: normalize(readJSON('archive/2026.json'), 'PT', '2026'), es: normalize(readJSON('archive/2026-es.json'), 'ES', '2026') };
 
-// Большие туры по стране: пять городов и больше. В списке вместо строк — сетка вечеров (src/shared/card.js)
+// Большие туры по стране: пять городов и больше. В списке вместо строк — сетка городов (src/shared/card.js)
 export const bigTours = new Set(pt.filter((e) => e.slug && pt.filter((x) => x.key === e.key && x.slug).length >= BIG_TOUR).map((e) => e.key));
 
 // Одна остановка тура как отдельное событие: со своим городом и датой

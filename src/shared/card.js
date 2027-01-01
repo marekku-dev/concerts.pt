@@ -1,6 +1,6 @@
 // Карточка концерта и фестиваля в списках: одна и та же на главной (браузер)
 // и на страницах городов, площадок и Испании (сборка).
-import { exactDates, festivalPrice, formatDates, inCity, placeName, priceText } from './format.js';
+import { MONTHS, exactDates, festivalPrice, formatDates, inCity, parts, placeName, priceText } from './format.js';
 import { BIG_TOUR } from './tours.js';
 
 export const CARD = {
@@ -42,16 +42,24 @@ function stopsHTML(stops, artist, l) {
                     </div>`).join('');
 }
 
-// Большой тур: сетка, каждый вечер отдельно. Ячейка ведёт на страницу города,
-// распроданные приглушены и зачёркнуты.
+// Даты города в сетке: «Apr 2, 4», «Mar 31, Apr 1», по-португальски «2, 4 abr».
+// Распроданные вечера зачёркнуты каждый отдельно.
+function nightsHTML(stop, l) {
+    const { soldOut = [] } = stop;
+    return stop.dates.map((d, i, all) => {
+        const { d: day, m } = parts(d);
+        const month = MONTHS[l][m].slice(0, 3);
+        const near = all[i + (l === 'en' ? -1 : 1)];
+        const text = near && parts(near).m === m ? day : l === 'en' ? `${month}&nbsp;${day}` : `${day}&nbsp;${month}`;
+        return soldOut.includes(d) ? `<s title="${CARD[l].soldOut}">${text}</s>` : text;
+    }).join(', ');
+}
+
+// Большой тур: сетка городов. Ячейка ведёт на страницу города, распроданные приглушены и зачёркнуты
 function bigTourHTML(item, l) {
-    const nights = item.stops.flatMap((s) => s.dates.map((d) => ({ d, s }))).sort((a, b) => a.d.localeCompare(b.d));
     return `
-            <div class="detail"><div class="tour-grid">${nights.map(({ d, s }) => {
-        const sold = s.price === 'Sold out' || (s.soldOut || []).includes(d);
-        return `
-                <a href="${s.page}" class="tour-link${sold ? ' sold' : ''}"${sold ? ` title="${CARD[l].soldOut}" aria-label="${exactDates([d], l)}, ${placeName(s.city, l)}, ${CARD[l].soldOut}"` : ''}><span>${exactDates([d], l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S. Maria')}</a>`;
-    }).join('')}
+            <div class="detail"><div class="tour-grid">${item.stops.map((s) => `
+                <a href="${s.page}" class="tour-link${s.price === 'Sold out' ? ` sold" title="${CARD[l].soldOut}` : ''}"><span>${nightsHTML(s, l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S. Maria').replace(/ (Castelo|Delgada|Feira)$/, '<br>$1')}</a>`).join('')}
             </div></div>`;
 }
 

@@ -390,25 +390,35 @@
     gap: 6px;
 }
 
-/* Большой тур: сетка вечеров, дата и город */
+/* Большой тур: сетка городов с датами */
 .tour-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 8px;
+    /* Ширина по содержимому: длинным датам больше места, чтобы не переносились */
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 12px 5px;
     padding: 14px 0 6px;
 }
 
 .tour-link {
     color: inherit;
-    font-size: 14px;
-    line-height: 17px;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
     text-decoration: none;
+}
+
+.tour-link :is(span, s) {
+    font-size: inherit;
+    line-height: inherit;
 }
 
 .tour-link span {
     display: block;
-    font-size: inherit;
-    line-height: inherit;
+    opacity: 0.6;
+}
+
+.tour-link s {
     opacity: 0.6;
 }
 
