@@ -421,8 +421,9 @@
 	display: none;
 }
 
-.page-setlist details[open] .closed,
-.page-setlist details:not([open]) .opened {
+.page-setlist details[open]:not(.closing) .closed,
+.page-setlist details:not([open]) .opened,
+.page-setlist .closing .opened {
 	display: none;
 }
 

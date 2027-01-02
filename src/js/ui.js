@@ -12,3 +12,7 @@ const TEXT = {
     },
 };
 export const UI = TEXT[LANG];
+
+// Плавное раскрытие афиши и сетлиста: как у карточек на главной (--open в cards.css), чуть дольше, потому что путь больше
+export const MOVE = { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' };
+export const calm = matchMedia('(prefers-reduced-motion: reduce)');

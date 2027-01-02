@@ -1,5 +1,5 @@
 // Сетлист и последний приезд с setlist.fm через функцию на Netlify. Нет данных — ничего не показываем.
-import { UI } from './ui.js';
+import { MOVE, UI, calm } from './ui.js';
 
 const lang = document.documentElement.lang.startsWith('pt') ? 'pt-PT' : 'en-US';
 const when = (iso, options) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang, { timeZone: 'UTC', ...options });
@@ -65,4 +65,35 @@ document.querySelectorAll('[data-last-visit]').forEach(async (p) => {
     a.href = portugal.url;
     a.textContent = `${portugal.venue}${portugal.venue.includes(portugal.city) ? '' : `, ${portugal.city}`}, ${when(portugal.date, { month: 'long', year: 'numeric' })}`;
     p.hidden = false;
+});
+
+// Песни раскрываются и сворачиваются плавно: меняется высота всего <details>
+document.querySelectorAll('.page-setlist details').forEach((details) => {
+    const summary = details.querySelector('summary');
+    let moving = false;
+    summary.addEventListener('click', async (event) => {
+        if (calm.matches || !details.animate) return;
+        event.preventDefault();
+        if (moving) return;
+        moving = true;
+        const opening = !details.open;
+        const from = details.offsetHeight;
+        details.open = opening;
+        const to = details.offsetHeight;
+        details.open = true;
+        details.classList.toggle('closing', !opening);
+        details.style.overflow = 'hidden';
+        const fade = opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }];
+        const runs = [
+            details.animate([{ height: `${from}px` }, { height: `${to}px` }], { ...MOVE, fill: 'both' }),
+            ...[...details.children].filter((x) => x !== summary)
+                .map((x) => x.animate(fade, { duration: opening ? MOVE.duration : 220, easing: 'ease-out', fill: 'both' })),
+        ];
+        await Promise.all(runs.map((run) => run.finished)).catch(() => {});
+        details.open = opening;
+        details.classList.remove('closing');
+        runs.forEach((run) => run.cancel());
+        details.style.overflow = '';
+        moving = false;
+    });
 });

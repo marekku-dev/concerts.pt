@@ -1,7 +1,5 @@
 // Афиша фестиваля: показать весь состав и свернуть обратно
-// Движение такое же, как у карточек на главной (--open в cards.css), чуть дольше: путь больше
-const MOVE = { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' };
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+import { MOVE, calm } from './ui.js';
 
 document.querySelectorAll('.poster-all').forEach((button) => {
     const more = button.textContent;
