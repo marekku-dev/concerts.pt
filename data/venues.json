@@ -501,5 +501,14 @@
       "en": "There is no train to Viseu. Buses run from Lisbon and Porto.",
       "pt": "Não há comboio para Viseu. Há autocarros a partir de Lisboa e do Porto."
     }
+  },
+  "parque-tierno-galvan": {
+    "name": "Parque Tierno Galván",
+    "city": "Madrid",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Parque+Enrique+Tierno+Galv%C3%A1n%2C+Madrid",
+    "getThere": {
+      "en": "Metro to Méndez Álvaro or Arganzuela-Planetario, both on line 6.",
+      "pt": "Metro até Méndez Álvaro ou Arganzuela-Planetario, ambas na linha 6."
+    }
   }
 }

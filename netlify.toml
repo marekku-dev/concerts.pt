@@ -30,6 +30,17 @@
   to = "/pt/benjamin-clementine-lisboa-2027/"
   status = 301
 
+# К Барселоне добавился Мадрид, и адрес страницы сменился
+[[redirects]]
+  from = "/lynyrd-skynyrd-barcelona-2027/*"
+  to = "/lynyrd-skynyrd-spain-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/lynyrd-skynyrd-barcelona-2027/*"
+  to = "/pt/lynyrd-skynyrd-espanha-2027/"
+  status = 301
+
 # Сетлисты: /api/setlist?artist=muse → функция setlist
 [[redirects]]
   from = "/api/setlist"
