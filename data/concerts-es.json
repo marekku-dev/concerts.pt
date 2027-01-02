@@ -59,51 +59,82 @@
     "artist": "The Warning",
     "tour": "Everything’s Falling World Tour",
     "dates": [
-      "2027-03-09",
+      "2027-03-09"
+    ],
+    "price": "€51+",
+    "link": "https://www.livenation.es/event/the-warning-everything-s-falling-world-tour-madrid-tickets-edp1696718",
+    "festival": null,
+    "city": "Madrid",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "palacio-vistalegre",
+    "info": {
+      "start": "20:30"
+    }
+  },
+  {
+    "artist": "The Warning",
+    "tour": "Everything’s Falling World Tour",
+    "dates": [
       "2027-03-10"
     ],
     "price": "€51+",
-    "link": "https://www.ticketmaster.es/event/the-warning-everythings-falling-world-tour-entradas/664115608",
+    "link": "https://www.livenation.es/event/the-warning-everything-s-falling-world-tour-barcelona-tickets-edp1696722",
     "festival": null,
-    "city": "Madrid & Barcelona",
+    "city": "Barcelona",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "palacio-vistalegre",
-      "sant-jordi-club"
-    ],
+    "venue": "sant-jordi-club",
     "info": {
-      "starts": [
-        "20:30",
-        "20:30"
-      ]
+      "start": "20:30"
     }
   },
   {
     "artist": "Manowar",
     "tour": "Kings of Metal Fighting the World Tour",
     "dates": [
-      "2027-03-18",
-      "2027-03-20",
-      "2027-03-23"
+      "2027-03-18"
     ],
-    "price": "€66+",
-    "link": "https://www.ticketmaster.es/artist/manowar-entradas/2007",
+    "price": "€66...165",
+    "link": "https://www.ticketmaster.es/event/279261456",
     "festival": null,
-    "city": "Madrid, Barcelona & Valencia",
+    "city": "Madrid",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "palacio-vistalegre",
-      "olimpic-badalona",
-      "roig-arena"
+    "venue": "palacio-vistalegre"
+  },
+  {
+    "artist": "Manowar",
+    "tour": "Kings of Metal Fighting the World Tour",
+    "dates": [
+      "2027-03-20"
     ],
+    "price": "€66...93.50",
+    "link": "https://www.entradas.com/event/manowar-olimpic-arena-badalona-barcelona-21112508/",
+    "festival": null,
+    "city": "Barcelona",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "olimpic-badalona",
     "info": {
-      "starts": [
-        "20:00",
-        "21:00",
-        "20:30"
-      ]
+      "start": "21:00"
+    }
+  },
+  {
+    "artist": "Manowar",
+    "tour": "Kings of Metal Fighting the World Tour",
+    "dates": [
+      "2027-03-23"
+    ],
+    "price": "",
+    "link": "https://www.roigarena.com/es/event/manowar-tour-2027-20270323/",
+    "festival": null,
+    "city": "Valencia",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "roig-arena",
+    "info": {
+      "start": "20:30"
     }
   },
   {
@@ -166,31 +197,15 @@
     "artist": "Scorpions",
     "tour": "Love, Peace & Rock ’n’ Roll",
     "dates": [
-      "2027-04-29",
-      "2027-05-02",
-      "2027-05-05",
-      "2027-05-08"
+      "2027-04-29"
     ],
     "price": "",
-    "link": "https://www.the-scorpions.com/tour/",
+    "link": "https://www.resurrectionfest.es/tickets-scorpions-barcelona-2027/",
     "festival": null,
-    "city": "Barcelona, A Coruña, Bilbao & Madrid",
+    "city": "Barcelona",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "palau-sant-jordi",
-      "coliseum-coruna",
-      "bizkaia-arena",
-      "movistar-arena-madrid"
-    ],
-    "info": {
-      "starts": [
-        "21:00",
-        "21:00",
-        "21:00",
-        "21:00"
-      ]
-    }
+    "venue": "palau-sant-jordi"
   },
   {
     "artist": "Olivia Rodrigo",
@@ -215,6 +230,34 @@
     }
   },
   {
+    "artist": "Scorpions",
+    "tour": "Love, Peace & Rock ’n’ Roll",
+    "dates": [
+      "2027-05-02"
+    ],
+    "price": "€82+",
+    "link": "https://www.resurrectionfest.es/tickets-scorpions-a-coruna-2027/",
+    "festival": null,
+    "city": "A Coruña",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "coliseum-coruna"
+  },
+  {
+    "artist": "Scorpions",
+    "tour": "Love, Peace & Rock ’n’ Roll",
+    "dates": [
+      "2027-05-05"
+    ],
+    "price": "€82.50+",
+    "link": "https://www.resurrectionfest.es/tickets-scorpions-bilbao-2027/",
+    "festival": null,
+    "city": "Bilbao",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "bizkaia-arena"
+  },
+  {
     "artist": "Hilary Duff",
     "tour": "The Lucky Me Tour",
     "dates": [
@@ -233,6 +276,20 @@
         "Rebecca Black"
       ]
     }
+  },
+  {
+    "artist": "Scorpions",
+    "tour": "Love, Peace & Rock ’n’ Roll",
+    "dates": [
+      "2027-05-08"
+    ],
+    "price": "€77+",
+    "link": "https://www.resurrectionfest.es/tickets-scorpions-madrid-2027/",
+    "festival": null,
+    "city": "Madrid",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid"
   },
   {
     "artist": "U2",
@@ -446,26 +503,19 @@
     "artist": "Queens of the Stone Age",
     "tour": "Perfecth World Tour",
     "dates": [
-      "2027-06-16",
-      "2027-06-20",
-      "2027-06-21"
+      "2027-06-16"
     ],
-    "price": "€62.50+",
-    "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
+    "price": "",
+    "link": "https://www.resurrectionfest.es/route/queens-of-the-stone-age-tour-2027/",
     "festival": null,
-    "city": "Bilbao, Sevilla & Valencia",
+    "city": "Bilbao",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "bilbao-arena",
-      "plaza-de-espana-sevilla",
-      "roig-arena"
-    ],
+    "venue": "bilbao-arena",
     "info": {
-      "starts": [
-        "21:00",
-        null,
-        "20:30"
+      "start": "21:00",
+      "support": [
+        "ZEP"
       ]
     }
   },
@@ -552,6 +602,42 @@
     ],
     "added": "2026-12-27",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Sónar+Barcelona+Fira+Montjuïc"
+  },
+  {
+    "artist": "Queens of the Stone Age",
+    "tour": "Perfecth World Tour",
+    "dates": [
+      "2027-06-20"
+    ],
+    "price": "",
+    "link": "https://www.resurrectionfest.es/route/queens-of-the-stone-age-tour-2027/",
+    "festival": null,
+    "city": "Sevilla",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "plaza-de-espana-sevilla",
+    "info": {
+      "support": [
+        "ZEP"
+      ]
+    }
+  },
+  {
+    "artist": "Queens of the Stone Age",
+    "tour": "Perfecth World Tour",
+    "dates": [
+      "2027-06-21"
+    ],
+    "price": "€62.50+",
+    "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
+    "festival": null,
+    "city": "Valencia",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "roig-arena",
+    "info": {
+      "start": "20:30"
+    }
   },
   {
     "artist": "Karol G",
@@ -882,24 +968,34 @@
   {
     "artist": "Lynyrd Skynyrd",
     "dates": [
-      "2027-07-09",
-      "2027-07-10"
+      "2027-07-09"
     ],
-    "price": "€65+",
-    "link": "https://www.lynyrdskynyrd.com/",
+    "price": "€88.10...108.10",
+    "link": "https://www.enterticket.es/eventos/lynyrd-skynyrd-barts-festival-927871",
     "festival": null,
-    "city": "Barcelona & Madrid",
+    "city": "Barcelona",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "poble-espanyol",
-      "parque-tierno-galvan"
-    ],
+    "venue": "poble-espanyol",
     "info": {
-      "starts": [
-        "21:30",
-        "21:30"
-      ]
+      "start": "21:30"
+    }
+  },
+  {
+    "artist": "Lynyrd Skynyrd",
+    "dates": [
+      "2027-07-10"
+    ],
+    "price": "€65...90",
+    "link": "https://lacarboneriadelgalvan.com/evento/lynyrd-skynyrd/",
+    "festival": null,
+    "city": "Madrid",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "parque-tierno-galvan",
+    "info": {
+      "doors": "19:00",
+      "start": "21:30"
     }
   },
   {

@@ -51,15 +51,55 @@
   to = "/pt/tindersticks-lisboa-2027/"
   status = 301
 
-# К Барселоне добавился Мадрид, и адрес страницы сменился
+# Испанские туры: раньше одна страница на страну, теперь по странице на город, и адрес страницы сменился
 [[redirects]]
-  from = "/lynyrd-skynyrd-barcelona-2027/*"
-  to = "/lynyrd-skynyrd-spain-2027/"
+  from = "/the-warning-spain-2027/*"
+  to = "/the-warning-madrid-2027/"
   status = 301
 
 [[redirects]]
-  from = "/pt/lynyrd-skynyrd-barcelona-2027/*"
-  to = "/pt/lynyrd-skynyrd-espanha-2027/"
+  from = "/pt/the-warning-espanha-2027/*"
+  to = "/pt/the-warning-madrid-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/manowar-spain-2027/*"
+  to = "/manowar-madrid-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/manowar-espanha-2027/*"
+  to = "/pt/manowar-madrid-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/scorpions-spain-2027/*"
+  to = "/scorpions-barcelona-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/scorpions-espanha-2027/*"
+  to = "/pt/scorpions-barcelona-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/queens-of-the-stone-age-spain-2027/*"
+  to = "/queens-of-the-stone-age-bilbao-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/queens-of-the-stone-age-espanha-2027/*"
+  to = "/pt/queens-of-the-stone-age-bilbao-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/lynyrd-skynyrd-spain-2027/*"
+  to = "/lynyrd-skynyrd-madrid-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/lynyrd-skynyrd-espanha-2027/*"
+  to = "/pt/lynyrd-skynyrd-madrid-2027/"
   status = 301
 
 # Сетлисты: /api/setlist?artist=muse → функция setlist

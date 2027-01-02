@@ -70,8 +70,8 @@ export const atVenue = (venue) => pt.flatMap((e) => e.stops.filter((s) => s.guid
 // Где артист ещё играет в Испании: свои концерты по городам и фестивали.
 // «Группа А, Группа Б» на одной афише: в who остаётся, кто именно играет.
 const names = (s) => s.replace(/^.*?: /, '').split(', ');
-// Другие концерты артиста в Португалии, у которых своя страница
-export const inPortugal = (e) => (e.fest || e.country !== 'PT' ? [] : pt.filter((x) => x !== e && !x.fest && x.key === e.key && x.slug && x.last >= today).sort(byDate));
+// Другие концерты артиста в той же стране, у которых своя страница
+export const sameTour = (e) => (e.fest ? [] : (e.country === 'PT' ? pt : es).filter((x) => x !== e && !x.fest && x.key === e.key && x.slug && x.last >= today).sort(byDate));
 
 export function inSpain(e) {
     if (e.fest) return [];

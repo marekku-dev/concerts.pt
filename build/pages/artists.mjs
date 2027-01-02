@@ -3,8 +3,8 @@
 // Испания: у тех, кто в Португалию не едет, если известна площадка (events.mjs).
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
-import { es, inPortugal, inSpain, pt, selling } from '../events.mjs';
-import { card, festPricing, placeLink, portugalCard, poster, similarCard, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { es, inSpain, pt, sameTour, selling } from '../events.mjs';
+import { card, festPricing, placeLink, portugalCard, poster, similarCard, spainCard, spainTourCard, thereCard, timeline } from '../blocks.mjs';
 import { similar } from '../similar.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
@@ -58,11 +58,12 @@ export function artistPages(l) {
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
         const also = similarCard(similar(e), abroad ? es : pt, l);
+        const tour = abroad ? spainTourCard(sameTour(e), inSpain(e).filter((x) => x.festival), l) : portugalCard(sameTour(e), l);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
         const there = thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l);
-        const body = past ? [setlistCard(e, l, true), fact, videoCard(e, l), thanks, portugalCard(inPortugal(e), l), also]
-            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), portugalCard(inPortugal(e), l), abroad ? '' : spainCard(inSpain(e), l), also];
+        const body = past ? [setlistCard(e, l, true), fact, videoCard(e, l), thanks, tour, also]
+            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), tour, abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.

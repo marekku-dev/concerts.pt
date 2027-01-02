@@ -70,24 +70,31 @@ export const freshCard = (list, l, first = '') => {
 
 // Остальные города того же тура в Португалии: пара строк, как «Also in Spain»,
 // а у большого тура сетка, как в его карточке на главной. Ведут на страницы городов.
+const cityRow = (x, l) => ({ ...x, artist: esc(placeName(x.city, l)), city: '', lastInPortugal: null, announced: '' });
 export const portugalCard = (list, l) => {
     const stops = list.map((e) => listItem(e, l));
     return stops.length ? card(T[l].alsoPortugal, stops.length + 1 >= BIG_TOUR ? tourGrid(stops, l)
-        : stops.map((x) => block({ ...x, artist: esc(placeName(x.city, l)), city: '', lastInPortugal: null, announced: '' }, l)).join('\n\t\t'), 'cards page-portugal') : '';
+        : stops.map((x) => block(cityRow(x, l), l)).join('\n\t\t'), 'cards page-portugal') : '';
 };
 
 // Даты того же артиста в Испании: карточка на город или фестиваль.
 // Имя артиста пишем, только если из двух групп едет одна.
+// Страница испанского города: остальные города тура со ссылками на их страницы и фестивали
+export const spainTourCard = (list, fests, l) => {
+    const rows = [...list.map((e) => cityRow(listItem(e, l), l)), ...fests.map((x) => spainRow(x, l))].sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
+    return rows.length ? card(T[l].alsoSpain, rows.map((x) => block(x, l)).join('\n\t\t'), 'cards page-spain') : '';
+};
 const calm = (name) => name.replace(/\p{L}+/gu, (w) => (w === 'BBK' ? w : w === 'DO' ? 'do' : w[0] + w.slice(1).toLowerCase()));
-export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => block({
+const spainRow = (x, l) => ({
     artist: esc(x.festival ? calm(x.festival) : placeName(x.city, l)),
     city: esc([x.who, x.festival && x.city].filter(Boolean).join(', ')),
     dates: x.dates, price: x.price, link: esc(x.link), look: x.look,
-}, l)).join('\n\t\t'), 'cards page-spain') : '');
+});
+export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => block(spainRow(x, l), l)).join('\n\t\t'), 'cards page-spain') : '');
 
 // «Worth the trip»: свёрнутая строка в конце месяца, артисты только из Испании
 const tripsRow = (list, l) => `<details class="trips">
-		<summary><span class="trips-label">${T[l].trip}</span><span class="trips-names">: ${list.map((e) => esc(e.name)).join(', ')}</span></summary>
+		<summary><span class="trips-label">${T[l].trip}</span><span class="trips-names">: ${[...new Set(list.map((e) => esc(e.name)))].join(', ')}</span></summary>
 		${groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t')}
 	</details>`;
 
@@ -97,10 +104,12 @@ export function monthCards(list, l, trips = []) {
     const items = groupTours(list.map((e) => listItem(e, l)));
     const first = items.find((item) => lastDay(item) >= today);
     const month = (iso) => parts(iso).m;
-    const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map((e) => month(e.dates[0]))])].sort((a, b) => a - b);
+    // Тур, который начался в апреле и кончился в мае, стоит один раз, в апреле
+    const tripMonth = (e) => month(trips.filter((x) => x.key === e.key).map((x) => x.dates[0]).sort()[0]);
+    const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map(tripMonth)])].sort((a, b) => a - b);
     return `<div id="concerts" class="cards">
 	${months.map((m) => {
-        const away = trips.filter((e) => month(e.dates[0]) === m);
+        const away = trips.filter((e) => tripMonth(e) === m);
         return card(MONTHS[l][m], [...items.filter((x) => month(allDates(x)[0]) === m).map((x) => block(x, l, x === first)), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
     }).join('\n\n\t')}
 	</div>`;
