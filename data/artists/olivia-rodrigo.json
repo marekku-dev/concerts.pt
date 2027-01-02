@@ -1,0 +1,33 @@
+{
+  "name": "Olivia Rodrigo",
+  "styles": ["young-pop", "emo", "pop"],
+  "fact": {
+    "en": "Before the songs, she was a Disney actress. One of her co-stars in Bizaardvark was Jake Paul, the YouTuber who became a boxer.",
+    "pt": "Antes das canções, era atriz da Disney. Em Bizaardvark contracenou com Jake Paul, o youtuber que se tornou pugilista."
+  },
+  "portugal": [
+    {
+      "date": "2025-07-10",
+      "place": "NOS Alive",
+      "city": "Oeiras",
+      "tour": "GUTS World Tour: Spilled",
+      "festival": true
+    }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#ffd5e3",
+    "seed": 346,
+    "warp": 0.28,
+    "freq": 1.6,
+    "points": [
+      [0.96, 0.05, "#ff8fbd", 0.17, 4.5],
+      [0.76, 0.17, "#c9b2ee", 0.15, 4],
+      [0.98, 0.28, "#8a1a4c", 0.09, 7],
+      [0.7, 0.34, "#a8cfe8", 0.14, 4],
+      [0.9, 0.41, "#ff6fa3", 0.11, 4.5],
+      [0.34, 0.3, "#ffe6ee", 0.2, 2]
+    ]
+  }
+}

@@ -1,14 +1,6 @@
 import { UI } from './ui.js';
 
-// Подписка на рассылку.
-// Локально (localhost) форма стучится в newsletter/server.js на порту 3000.
-// На проде (Netlify) — в serverless-функцию. И там, и там API-ключ Brevo
-// живёт только на сервере, в браузер не попадает.
-const IS_LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
-const SUBSCRIBE_ENDPOINT = IS_LOCAL
-    ? 'http://localhost:3000/subscribe'
-    : '/.netlify/functions/subscribe';
-
+// Подписка на рассылку: адрес уходит в функцию netlify/functions/subscribe.js, ключ Brevo живёт там
 function initSubscribeForm() {
     const form = document.querySelector('.subscribe-form');
     if (!form) return;
@@ -37,7 +29,7 @@ function initSubscribeForm() {
         setMessage(UI.sending, null);
 
         try {
-            const res = await fetch(SUBSCRIBE_ENDPOINT, {
+            const res = await fetch('/api/subscribe', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({ email })

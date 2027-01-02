@@ -5,9 +5,15 @@
     "dev": "node tools/dev.js",
     "build": "node build/index.mjs",
     "check": "node tools/check.js validate",
+    "test": "node tests/site.mjs",
+    "test:layout": "node tests/layout.mjs",
+    "new": "node tools/new.js",
     "digest": "node newsletter/digest.js"
   },
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

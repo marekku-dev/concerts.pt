@@ -1,0 +1,33 @@
+{
+  "name": "Motionless In White",
+  "styles": ["metalcore", "gothic", "metal"],
+  "fact": {
+    "en": "Wrestling fans know them already: they played Rhea Ripley's entrance song live at WrestleMania in 2024.",
+    "pt": "Os fãs de wrestling já os conhecem: tocaram ao vivo a música de entrada de Rhea Ripley na WrestleMania de 2024."
+  },
+  "portugal": [
+    { "date": "2026-03-07", "place": "Sala Tejo", "city": "Lisbon", "tour": "The Afraid of the Dark Tour" }
+  ],
+  "video": {
+    "id": "tIJalo9XYTc",
+    "title": "R.I.P.",
+    "place": "LA Forum & Red Rocks",
+    "heading": { "en": "R.I.P. in LA and at Red Rocks", "pt": "R.I.P. em LA e em Red Rocks" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#110809",
+    "seed": 178,
+    "warp": 0.3,
+    "freq": 1.9,
+    "points": [
+      [0.8, 0.1, "#5c1c21", 0.19, 4],
+      [1, 0.17, "#a3232c", 0.13, 4.5],
+      [0.7, 0.3, "#7a2329", 0.14, 3.5],
+      [0.95, 0.33, "#ecd3bf", 0.08, 6],
+      [0.38, 0.3, "#331216", 0.2, 2],
+      [1, 0.46, "#4a2320", 0.1, 3]
+    ]
+  }
+}

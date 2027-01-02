@@ -1,0 +1,32 @@
+{
+  "name": "Toto",
+  "styles": ["classic-rock", "eighties", "soft-rock"],
+  "fact": {
+    "en": "You know them even if you don't: members of Toto played on Michael Jackson's Thriller, and Steve Porcaro co-wrote Human Nature.",
+    "pt": "Conhece-os mesmo sem saber: membros dos Toto tocaram em Thriller, de Michael Jackson, e Steve Porcaro é coautor de Human Nature."
+  },
+  "portugal": [],
+  "video": {
+    "id": "_yyrIXrj0Lc",
+    "title": "Africa",
+    "place": "Night of the Proms 2023",
+    "heading": { "en": "Africa at Night of the Proms 2023", "pt": "Africa no Night of the Proms 2023" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#06140f",
+    "row": "21%",
+    "seed": 171,
+    "warp": 0.26,
+    "freq": 1.9,
+    "points": [
+      [0.77, 0.1, "#157a49", 0.19, 4],
+      [1, 0.04, "#0c4a30", 0.16, 3.5],
+      [0.97, 0.24, "#a8d94a", 0.12, 5],
+      [0.7, 0.32, "#1f8a55", 0.15, 3.5],
+      [0.93, 0.38, "#f4a93a", 0.11, 6],
+      [0.38, 0.3, "#0a3323", 0.2, 2]
+    ]
+  }
+}

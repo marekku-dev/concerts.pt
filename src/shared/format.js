@@ -26,6 +26,9 @@ export const inCity = (city, l) => `${l === 'pt' ? prepPt(city) : 'in'} ${cityNa
 const SOLD_OUT = { en: 'Sold out', pt: 'Esgotado' };
 export const priceText = (price, l) => (price === 'Sold out' ? SOLD_OUT[l] : price || '');
 
+// «Jan 10, 2028», «10 jan 2028»: год пишем, только если он не текущий
+export const addYear = (text, year, l) => (year ? `${text}${l === 'pt' ? '' : ','} ${year}` : text);
+
 // Цена фестиваля одним числом: самый дешёвый билет, «€89+»
 export function festivalPrice(pricing) {
     const nums = (pricing || '').match(/€\s*\d+/g);

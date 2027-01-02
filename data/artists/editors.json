@@ -1,0 +1,33 @@
+{
+  "name": "Editors",
+  "styles": ["post-punk", "indie"],
+  "fact": {
+    "en": "One of their number ones in Belgium is a concert recording: Tom Smith alone on stage, singing a song he wrote after reading The Road by Cormac McCarthy. An earlier version is on the Twilight soundtrack.",
+    "pt": "Um dos seus números um na Bélgica é uma gravação ao vivo: Tom Smith sozinho em palco, com uma canção que escreveu depois de ler A Estrada, de Cormac McCarthy. Uma versão anterior está na banda sonora de Twilight."
+  },
+  "portugal": [
+    { "date": "2023-08-26", "place": "Festival do Crato", "city": "Crato", "festival": true }
+  ],
+  "video": {
+    "id": "oLSSvNlVtSI",
+    "title": "Munich",
+    "place": "Glastonbury 2023",
+    "heading": { "en": "Munich at Glastonbury 2023", "pt": "Munich em Glastonbury 2023" }
+  },
+  "checked": "2026-12-31",
+  "look": {
+    "text": "white",
+    "base": "#0b0b08",
+    "seed": 479,
+    "warp": 0.32,
+    "freq": 1.9,
+    "points": [
+      [0.78, 0.1, "#8d7a35", 0.18, 4],
+      [1, 0.05, "#c2ab5c", 0.13, 4.5],
+      [0.97, 0.27, "#5f5423", 0.14, 4],
+      [0.69, 0.32, "#0f4a3c", 0.16, 4.5],
+      [0.94, 0.41, "#17705a", 0.1, 4.5],
+      [0.38, 0.3, "#1f1c0e", 0.2, 2]
+    ]
+  }
+}

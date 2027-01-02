@@ -1,6 +1,6 @@
 // Карточка концерта и фестиваля в списках: одна и та же на главной (браузер)
 // и на страницах городов, площадок и Испании (сборка).
-import { MONTHS, exactDates, festivalPrice, formatDates, inCity, parts, placeName, priceText } from './format.js';
+import { MONTHS, addYear, exactDates, festivalPrice, formatDates, inCity, parts, placeName, priceText } from './format.js';
 import { BIG_TOUR } from './tours.js';
 
 export const CARD = {
@@ -84,8 +84,6 @@ export function cardHTML(item, l) {
                 supportHTML = `<p class="support detail">${shown.join(', ')}</p>`;
             }
 
-            const lastInPtLabel = lastInPtLabelHTML(concert.lastInPortugal, l);
-
             // Скрываем строку только когда есть featured и этот артист не featured
             const hiddenCls = (hasFeatured && !concert.featured)
                 ? ' festival-concert-collapsible' : '';
@@ -94,7 +92,7 @@ export function cardHTML(item, l) {
             concertsHTML += `
                 <div class="festival-concert${hiddenCls}">
                     <div class="festival-concert-row">
-                        <span class="artist">${concert.artist}${lastInPtLabel}</span>
+                        <span class="artist">${concert.artist}</span>
                         <span class="date">${formattedDate}</span>
                     </div>
                     ${supportHTML}
@@ -103,7 +101,7 @@ export function cardHTML(item, l) {
         });
 
         const allDates = item.concerts.flatMap(c => c.dates).sort();
-        const festivalDates = formatDates(allDates, l, { range: true });
+        const festivalDates = addYear(formatDates(allDates, l, { range: true }), item.year, l);
         const price = festivalPrice(item.pricing) || item.pricing || CARD[l].tickets;
 
         const festCityHTML = cityHTML(l, item.city, 'detail');
@@ -135,7 +133,7 @@ export function cardHTML(item, l) {
             ? item.cities.map(c => `<div class="tour-stop-place detail">${cityHTML(l, c.city)}<span>${exactDates(c.dates, l)}</span></div>`).join('')
             : cityHTML(l, item.city, 'detail');
         // У тура из нескольких записей в шапке диапазон, точные даты в строках городов
-        const formattedDates = item.stops ? formatDates(item.dates, l) : exactDates(item.dates, l);
+        const formattedDates = addYear(item.stops ? formatDates(item.dates, l) : exactDates(item.dates, l), item.year, l);
 
         const lastInPtLabel = lastInPtLabelHTML(item.lastInPortugal, l);
 

@@ -1,0 +1,31 @@
+{
+  "name": "Alex Warren",
+  "styles": ["young-pop", "piano-pop", "soft-rock", "pop"],
+  "fact": {
+    "en": "Before Ordinary he was a co-founder of the Hype House, the TikTok mansion that got its own Netflix series.",
+    "pt": "Antes de Ordinary foi cofundador da Hype House, a mansão do TikTok que teve uma série na Netflix."
+  },
+  "portugal": [],
+  "video": {
+    "id": "mPZeR7_h8Lw",
+    "title": "Ordinary",
+    "place": "BRIT Awards 2026",
+    "heading": { "en": "Ordinary at the BRIT Awards 2026", "pt": "Ordinary nos BRIT Awards 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#c3e2f2",
+    "seed": 185,
+    "warp": 0.24,
+    "freq": 1.6,
+    "points": [
+      [0.96, 0.04, "#3f95d9", 0.19, 4],
+      [0.75, 0.15, "#7dbce8", 0.18, 3.5],
+      [0.74, 0.33, "#f6f3e6", 0.14, 4.5],
+      [0.98, 0.29, "#f03a22", 0.11, 7],
+      [1, 0.43, "#4f9fdd", 0.11, 4],
+      [0.36, 0.3, "#dcecf0", 0.2, 2]
+    ]
+  }
+}

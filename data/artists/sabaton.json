@@ -1,0 +1,39 @@
+{
+  "name": "Sabaton",
+  "styles": ["power-metal", "epic-metal", "symphonic-metal", "metal"],
+  "fact": {
+    "en": "Nearly every song is a true story from military history. The band also runs its own history channel on YouTube.",
+    "pt": "Quase todas as canções contam uma história verídica da história militar. A banda tem até um canal de História no YouTube."
+  },
+  "portugal": [
+    {
+      "date": "2022-07-02",
+      "place": "VOA Heavy Rock Festival",
+      "city": "Oeiras",
+      "tour": "The Tour to End All Tours",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "L4-7UGdEqfE",
+    "title": "To Hell and Back",
+    "place": "Rock am Ring 2026",
+    "heading": { "en": "To Hell and Back at Rock am Ring 2026", "pt": "To Hell and Back no Rock am Ring 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#12161c",
+    "seed": 150,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#5f7a8c", 0.19, 3.5],
+      [1, 0.06, "#8fa6b2", 0.13, 4],
+      [0.96, 0.28, "#e09a35", 0.12, 6],
+      [0.72, 0.33, "#a8481c", 0.14, 4],
+      [1, 0.43, "#5a2412", 0.12, 3.5],
+      [0.38, 0.28, "#26323d", 0.2, 2]
+    ]
+  }
+}

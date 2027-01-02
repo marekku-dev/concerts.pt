@@ -7,23 +7,42 @@
     ],
     "price": "",
     "link": "https://www.muse.mu/tour",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
     "artist": "Bullet For My Valentine",
     "dates": [
-      "2027-01-22",
+      "2027-01-22"
+    ],
+    "price": "",
+    "link": "https://www.resurrectionfest.es/bullet-for-my-valentine-pendulum-espana-2027/",
+    "city": "Madrid",
+    "added": "2026-12-27",
+    "venue": "palacio-vistalegre",
+    "info": {
+      "support": [
+        "Pendulum",
+        "Dark Divine"
+      ]
+    }
+  },
+  {
+    "artist": "Bullet For My Valentine",
+    "dates": [
       "2027-01-23"
     ],
     "price": "",
-    "link": "https://www.ticketmaster.es/event/bullet-for-my-valentine-entradas/1124423229",
-    "festival": null,
-    "city": "Madrid & Barcelona",
-    "lastInPortugal": null,
-    "added": "2026-12-27"
+    "link": "https://www.resurrectionfest.es/bullet-for-my-valentine-pendulum-espana-2027/",
+    "city": "Barcelona",
+    "added": "2026-12-27",
+    "venue": "sant-jordi-club",
+    "info": {
+      "support": [
+        "Pendulum",
+        "Dark Divine"
+      ]
+    }
   },
   {
     "artist": "Muse",
@@ -33,9 +52,7 @@
     ],
     "price": "",
     "link": "https://www.muse.mu/tour",
-    "festival": null,
     "city": "Valencia",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -46,9 +63,7 @@
     ],
     "price": "€62.50+",
     "link": "https://www.ticketmaster.es/event/aespa-live-tour--synk--complaexity--in-barcelona-entradas/1901386458",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palau-sant-jordi",
     "info": {
@@ -63,9 +78,7 @@
     ],
     "price": "€51+",
     "link": "https://www.livenation.es/event/the-warning-everything-s-falling-world-tour-madrid-tickets-edp1696718",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palacio-vistalegre",
     "info": {
@@ -80,9 +93,7 @@
     ],
     "price": "€51+",
     "link": "https://www.livenation.es/event/the-warning-everything-s-falling-world-tour-barcelona-tickets-edp1696722",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "sant-jordi-club",
     "info": {
@@ -97,9 +108,7 @@
     ],
     "price": "€66...165",
     "link": "https://www.ticketmaster.es/event/279261456",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palacio-vistalegre"
   },
@@ -111,9 +120,7 @@
     ],
     "price": "€66...93.50",
     "link": "https://www.entradas.com/event/manowar-olimpic-arena-badalona-barcelona-21112508/",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "olimpic-badalona",
     "info": {
@@ -128,9 +135,7 @@
     ],
     "price": "",
     "link": "https://www.roigarena.com/es/event/manowar-tour-2027-20270323/",
-    "festival": null,
     "city": "Valencia",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "roig-arena",
     "info": {
@@ -145,9 +150,7 @@
     ],
     "price": "€40+",
     "link": "https://www.tashsultana.com/tour",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "movistar-arena-madrid",
     "info": {
@@ -162,36 +165,72 @@
     ],
     "price": "€54...119",
     "link": "https://www.esmadrid.com/en/whats-on/simple-minds-movistar-arena",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
     "artist": "Thirty Seconds to Mars",
     "dates": [
-      "2027-04-08",
+      "2027-04-08"
+    ],
+    "price": "€62.50+",
+    "link": "https://www.livenation.es/event/thirty-seconds-to-mars-madrid-tickets-edp1665614",
+    "city": "Madrid",
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid",
+    "info": {
+      "start": "20:30"
+    }
+  },
+  {
+    "artist": "Thirty Seconds to Mars",
+    "dates": [
       "2027-04-09"
     ],
-    "price": "",
-    "link": "https://www.ticketmaster.es/artist/thirty-seconds-to-mars-entradas/18794",
-    "festival": null,
-    "city": "Madrid & Valencia",
-    "lastInPortugal": null,
-    "added": "2026-12-27"
+    "price": "€79.50...158",
+    "link": "https://www.livenation.es/event/thirty-seconds-to-mars-valencia-tickets-edp1665618",
+    "city": "Valencia",
+    "added": "2026-12-27",
+    "venue": "roig-arena",
+    "info": {
+      "start": "20:30"
+    }
   },
   {
     "artist": "Megadeth",
     "dates": [
-      "2027-04-10",
+      "2027-04-10"
+    ],
+    "price": "€82.50+",
+    "link": "https://www.resurrectionfest.es/route/megadeth-tour-2027/",
+    "city": "Barcelona",
+    "added": "2026-12-27",
+    "venue": "olimpic-badalona",
+    "info": {
+      "support": [
+        "Black Label Society",
+        "Testament"
+      ]
+    }
+  },
+  {
+    "artist": "Megadeth",
+    "dates": [
       "2027-04-12"
     ],
-    "price": "",
-    "link": "https://www.resurrectionfest.es/en/route/megadeth-tour-2027/",
-    "festival": null,
-    "city": "Barcelona & Madrid",
-    "lastInPortugal": null,
-    "added": "2026-12-27"
+    "price": "€82.50+",
+    "link": "https://www.resurrectionfest.es/route/megadeth-tour-2027/",
+    "city": "Madrid",
+    "added": "2026-12-27",
+    "venue": "movistar-arena-madrid",
+    "info": {
+      "doors": "19:30",
+      "start": "21:00",
+      "support": [
+        "Black Label Society",
+        "Testament"
+      ]
+    }
   },
   {
     "artist": "Scorpions",
@@ -201,9 +240,7 @@
     ],
     "price": "",
     "link": "https://www.resurrectionfest.es/tickets-scorpions-barcelona-2027/",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palau-sant-jordi"
   },
@@ -218,9 +255,7 @@
     ],
     "price": "€73.50+",
     "link": "https://www.ticketmaster.es/artist/olivia-rodrigo-entradas/1123053",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palau-sant-jordi",
     "info": {
@@ -237,9 +272,7 @@
     ],
     "price": "€82+",
     "link": "https://www.resurrectionfest.es/tickets-scorpions-a-coruna-2027/",
-    "festival": null,
     "city": "A Coruña",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "coliseum-coruna"
   },
@@ -251,9 +284,7 @@
     ],
     "price": "€82.50+",
     "link": "https://www.resurrectionfest.es/tickets-scorpions-bilbao-2027/",
-    "festival": null,
     "city": "Bilbao",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "bizkaia-arena"
   },
@@ -265,9 +296,7 @@
     ],
     "price": "€62.50+",
     "link": "https://www.ticketmaster.es/event/hilary-duff-the-lucky-me-tour-entradas/1960579669",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "movistar-arena-madrid",
     "info": {
@@ -285,9 +314,7 @@
     ],
     "price": "€77+",
     "link": "https://www.resurrectionfest.es/tickets-scorpions-madrid-2027/",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "movistar-arena-madrid"
   },
@@ -300,9 +327,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/u2-entradas/2257",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -313,9 +338,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/u2-entradas/2257",
-    "festival": null,
     "city": "Sevilla",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -326,9 +349,7 @@
     ],
     "price": "€56.50+",
     "link": "https://www.ticketmaster.es/event/fall-out-boy-twilight-of-the-punks-entradas/412819502",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "movistar-arena-madrid",
     "info": {
@@ -348,9 +369,7 @@
     ],
     "price": "€73+",
     "link": "https://www.ticketmaster.es/artist/gracie-abrams-entradas/1035222",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "palau-sant-jordi",
     "info": {
@@ -370,7 +389,6 @@
           "2027-06-02"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -387,7 +405,6 @@
           "Kim Petras",
           "Metronomy"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -403,7 +420,6 @@
           "ANOHNI",
           "Bicep"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -419,7 +435,6 @@
           "King Gizzard & The Lizard Wizard",
           "Arca"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -429,7 +444,6 @@
           "2027-06-06"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -445,9 +459,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/karol-g-entradas/988809",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -459,9 +471,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/karol-g-entradas/988809",
-    "festival": null,
     "city": "Sevilla",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -481,7 +491,6 @@
           "La Oreja de Van Gogh",
           "Vetusta Morla"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -491,7 +500,6 @@
           "2027-06-13"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -507,9 +515,7 @@
     ],
     "price": "",
     "link": "https://www.resurrectionfest.es/route/queens-of-the-stone-age-tour-2027/",
-    "festival": null,
     "city": "Bilbao",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "bilbao-arena",
     "info": {
@@ -540,7 +546,6 @@
           "Siloé",
           "DJ Seinfeld"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -565,7 +570,6 @@
         "support": [
           "Bad Religion"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -595,7 +599,6 @@
           "Yung Lean",
           "KI/KI"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -611,9 +614,7 @@
     ],
     "price": "",
     "link": "https://www.resurrectionfest.es/route/queens-of-the-stone-age-tour-2027/",
-    "festival": null,
     "city": "Sevilla",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "plaza-de-espana-sevilla",
     "info": {
@@ -630,9 +631,7 @@
     ],
     "price": "€62.50+",
     "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
-    "festival": null,
     "city": "Valencia",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "roig-arena",
     "info": {
@@ -649,9 +648,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/karol-g-entradas/988809",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -667,7 +664,6 @@
           "2027-06-30"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -677,7 +673,6 @@
           "2027-07-08"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -687,7 +682,6 @@
           "2027-07-27"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -719,7 +713,6 @@
           "Cradle of Filth",
           "Motionless In White"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -750,7 +743,6 @@
           "Overkill",
           "Doro"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -760,7 +752,6 @@
           "2027-07-03"
         ],
         "support": [],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -787,7 +778,6 @@
           "Nothing But Thieves",
           "The Mars Volta"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -804,7 +794,6 @@
           "James Blake",
           "Spoon"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -821,7 +810,6 @@
           "Myles Smith",
           "Hot Chip"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -838,7 +826,6 @@
           "Slowdive",
           "Ezra Collective"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -862,7 +849,6 @@
           "Vetusta Morla",
           "Tom Misch"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -874,7 +860,6 @@
         "support": [
           "Joey Valence & Brae"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -886,7 +871,6 @@
         "support": [
           "Ezra Collective"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -900,7 +884,6 @@
           "Beirut",
           "The Molotovs"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -926,7 +909,6 @@
           "Lykke Li",
           "Sofia Isella"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -942,7 +924,6 @@
           "Vetusta Morla",
           "DJ Shadow"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       },
@@ -957,7 +938,6 @@
           "Paris Jackson",
           "Violet Grohl"
         ],
-        "lastInPortugal": null,
         "added": "2026-12-27",
         "featured": true
       }
@@ -972,9 +952,7 @@
     ],
     "price": "€88.10...108.10",
     "link": "https://www.enterticket.es/eventos/lynyrd-skynyrd-barts-festival-927871",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "poble-espanyol",
     "info": {
@@ -988,9 +966,7 @@
     ],
     "price": "€65...90",
     "link": "https://lacarboneriadelgalvan.com/evento/lynyrd-skynyrd/",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "parque-tierno-galvan",
     "info": {
@@ -1007,9 +983,7 @@
     ],
     "price": "Sold out",
     "link": "https://oasisinet.com/",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "estadi-olimpic"
   },
@@ -1023,9 +997,7 @@
     ],
     "price": "€75.20+",
     "link": "https://www.ticketmaster.es/artist/harry-styles-entradas/984352",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27",
     "venue": "metropolitano",
     "info": {
@@ -1044,9 +1016,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/artist/bruno-mars-entradas/346863",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -1057,9 +1027,7 @@
     ],
     "price": "Sold out",
     "link": "https://www.nickcave.com/live/",
-    "festival": null,
     "city": "Barcelona",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -1071,9 +1039,7 @@
     ],
     "price": "Sold out",
     "link": "https://www.nickcave.com/live/",
-    "festival": null,
     "city": "Valencia",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -1083,9 +1049,7 @@
     ],
     "price": "",
     "link": "https://www.epica.nl/tour",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   },
   {
@@ -1095,9 +1059,7 @@
     ],
     "price": "",
     "link": "https://www.ticketmaster.es/event/mika-entradas/747829361",
-    "festival": null,
     "city": "Madrid",
-    "lastInPortugal": null,
     "added": "2026-12-27"
   }
 ]

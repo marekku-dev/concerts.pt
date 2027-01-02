@@ -1,4 +1,4 @@
-// Прошлые приезды в Португалию, видео (data/live.json) и сетлист (setlist.fm)
+// Прошлые приезды в Португалию, видео (data/artists/) и сетлист (setlist.fm)
 import { T } from './strings.mjs';
 import { card } from './blocks.mjs';
 import { MONTHS, cityName, formatDates, parts } from '../src/shared/format.js';

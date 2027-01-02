@@ -52,4 +52,4 @@ const run = (job) => async () => {
     }
 };
 
-module.exports = { campaignNames, createDraft, env, loadEvents, run };
+module.exports = { api, campaignNames, createDraft, env, loadEvents, run };

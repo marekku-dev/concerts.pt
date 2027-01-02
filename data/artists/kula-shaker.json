@@ -1,0 +1,39 @@
+{
+  "name": "Kula Shaker",
+  "styles": ["nineties", "psychedelic", "britpop"],
+  "fact": {
+    "en": "Singer Crispian Mills is the son of actress Hayley Mills. Their hit Govinda is sung entirely in Sanskrit.",
+    "pt": "O vocalista Crispian Mills é filho da atriz Hayley Mills. O êxito Govinda é todo cantado em sânscrito."
+  },
+  "portugal": [
+    {
+      "date": "2026-08-20",
+      "place": "Vilar de Mouros",
+      "city": "Caminha",
+      "tour": "Wormslayer Tour",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "UY9d1-4KllA",
+    "title": "Govinda",
+    "place": "KEXP studio, 2025",
+    "heading": { "en": "Govinda in the KEXP studio, 2025", "pt": "Govinda no estúdio da KEXP, 2025" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#161a42",
+    "seed": 143,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.96, 0.05, "#a78bcb", 0.16, 4],
+      [0.76, 0.16, "#5a4fa8", 0.18, 3.5],
+      [0.98, 0.27, "#f08a35", 0.14, 6],
+      [0.7, 0.33, "#d8437f", 0.13, 5],
+      [0.88, 0.42, "#f6b85a", 0.08, 6],
+      [0.36, 0.3, "#2a3d86", 0.2, 2]
+    ]
+  }
+}

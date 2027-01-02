@@ -1,0 +1,23 @@
+{
+  "name": "Hilary Duff",
+  "styles": ["pop", "young-pop"],
+  "fact": {
+    "en": "Yes, Lizzie McGuire. She made the new album with her husband, Matthew Koma, who co-wrote Zedd’s Clarity.",
+    "pt": "Sim, a Lizzie McGuire. Fez o novo álbum com o marido, Matthew Koma, coautor de Clarity, de Zedd."
+  },
+  "look": {
+    "text": "white",
+    "base": "#0e0b11",
+    "seed": 353,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#6f84b8", 0.17, 4],
+      [1, 0.05, "#b05a93", 0.14, 4.5],
+      [0.97, 0.28, "#f0b9d4", 0.09, 5.5],
+      [0.69, 0.32, "#5a2448", 0.16, 3.5],
+      [0.95, 0.42, "#8a2450", 0.13, 4],
+      [0.38, 0.3, "#231a30", 0.2, 2]
+    ]
+  }
+}

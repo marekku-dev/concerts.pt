@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DIST = path.join(ROOT, 'dist');
 export const SITE = 'https://concerts.pt';
-export const YEAR = '2027';
 
 // «Добавить в календарь» (build/calendar.mjs) готово, но скрыто, пока нет дизайна
 export const SHOW_CALENDAR = false;
@@ -18,6 +17,9 @@ export const AREAS = {
 
 // TODAY=2027-01-11 npm run build — посмотреть сайт таким, каким он будет в этот день
 export const today = process.env.TODAY || new Date().toISOString().slice(0, 10);
+
+// Текущий год. Концерты других лет пишем с годом: «Jan 10, 2028», месяц «January 2028»
+export const YEAR = today.slice(0, 4);
 
 export const readJSON = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'));
 

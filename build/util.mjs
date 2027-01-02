@@ -1,4 +1,4 @@
-import { AREAS, YEAR } from './config.mjs';
+import { AREAS } from './config.mjs';
 import { exactDates, formatDates } from '../src/shared/format.js';
 
 export const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -11,10 +11,10 @@ export const url = (l, slug) => `/${l === 'pt' ? 'pt/' : ''}${slug ? slug + '/' 
 export const areaOf = (city) => Object.values(AREAS).find((a) => a.cities.includes(city));
 
 // «March 11, 2027», «11 de março de 2027»
-const withYear = (s, l) => s + (l === 'pt' ? ` de ${YEAR}` : `, ${YEAR}`);
+const withYear = (s, dates, l) => s + (l === 'pt' ? ' de ' : ', ') + dates[dates.length - 1].slice(0, 4);
 
-export const fullDates = (dates, l) => withYear(formatDates(dates, l, { long: true }), l);
-export const fullExactDates = (dates, l) => withYear(exactDates(dates, l, { long: true }), l);
+export const fullDates = (dates, l) => withYear(formatDates(dates, l, { long: true }), dates, l);
+export const fullExactDates = (dates, l) => withYear(exactDates(dates, l, { long: true }), dates, l);
 
 // 19:30 → 7:30 pm, 19h30
 export const clock = (time, l) => {

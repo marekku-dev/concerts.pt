@@ -1,0 +1,33 @@
+{
+  "name": "Mastodon",
+  "styles": ["prog-metal", "metal"],
+  "fact": {
+    "en": "Look closely at Game of Thrones: members of the band play wildlings in season five and come back as the undead in season seven.",
+    "pt": "Veja com atenção A Guerra dos Tronos: membros da banda são selvagens na quinta temporada e regressam como mortos-vivos na sétima."
+  },
+  "portugal": [
+    { "date": "2026-07-05", "place": "Evil Live", "city": "Lisbon", "tour": "World Tour 2026", "festival": true }
+  ],
+  "video": {
+    "id": "kAw7w1AOwS8",
+    "title": "Blood and Thunder",
+    "place": "Resurrection Fest 2022",
+    "heading": { "en": "Blood and Thunder at Resurrection Fest 2022", "pt": "Blood and Thunder no Resurrection Fest 2022" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#150a20",
+    "seed": 115,
+    "warp": 0.26,
+    "freq": 1.9,
+    "points": [
+      [0.78, 0.1, "#6d35b5", 0.19, 4],
+      [1, 0.06, "#a81f86", 0.15, 4],
+      [0.7, 0.3, "#8a2a94", 0.15, 3.5],
+      [0.97, 0.28, "#e0b552", 0.09, 6],
+      [0.92, 0.41, "#1f9a80", 0.12, 5],
+      [0.36, 0.3, "#38195a", 0.2, 2]
+    ]
+  }
+}

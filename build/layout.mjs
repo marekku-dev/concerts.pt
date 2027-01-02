@@ -4,6 +4,7 @@ import { AREAS, SITE, today, write } from './config.mjs';
 import { T } from './strings.mjs';
 import { jsonLd } from './events.mjs';
 import { ogPage } from './og.mjs';
+import { remember } from './addresses.mjs';
 import { esc, url } from './util.mjs';
 
 // Адреса для sitemap, пополняются при записи страниц
@@ -28,6 +29,7 @@ const cities = (l, city) => `<nav class="cities" aria-label="${l === 'pt' ? 'Cid
 export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, act = '', crumbs = [], intro, more, tour, under, look, facts, body, events, graph: extra = [], index = true, image, picture, city }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
+    if (l === 'en') remember(slugs, act, crumbs.length ? crumbs[crumbs.length - 1].href.replace(/^\/|\/$/g, '') : '');
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
     const trail = [{ name: T[l].home, href: url(l) }, ...crumbs];
     const graph = { '@context': 'https://schema.org', '@graph': [

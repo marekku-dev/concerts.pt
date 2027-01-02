@@ -1,0 +1,27 @@
+# Проверка на каждый пуш: данные, сборка, ссылки и вёрстка в браузере.
+# Сайт публикует Netlify, она сама не выложит сборку с ошибкой в данных или ссылках.
+# Вёрстку проверяет только GitHub: если она сломалась, придёт письмо.
+name: Проверка
+on:
+  push:
+    branches: [main, festival-demo]
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:layout

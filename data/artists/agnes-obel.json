@@ -1,0 +1,30 @@
+{
+  "name": "Agnes Obel",
+  "styles": ["chamber", "dark-songs", "nordic"],
+  "fact": {
+    "en": "The man singing on “Familiar” is her: she lowered the pitch of her own voice. Many listeners thought it was someone else.",
+    "pt": "O homem que canta em “Familiar” é ela própria, com a voz baixada de tom. Muita gente pensou que era outra pessoa."
+  },
+  "video": {
+    "id": "G2bpm8bkVLo",
+    "title": "Myopia",
+    "place": "National Sawdust, New York",
+    "heading": { "en": "Myopia in New York", "pt": "Myopia em Nova Iorque" }
+  },
+  "checked": "2026-12-31",
+  "look": {
+    "text": "white",
+    "base": "#170f1c",
+    "seed": 1980,
+    "warp": 0.3,
+    "freq": 1.6,
+    "points": [
+      [0.8, 0.07, "#6d4a86", 0.2, 3.5],
+      [1, 0.04, "#d9a3b8", 0.13, 4.5],
+      [0.96, 0.27, "#b8547a", 0.15, 4],
+      [0.7, 0.31, "#3f5f4d", 0.15, 4],
+      [1, 0.41, "#8fae86", 0.09, 5],
+      [0.38, 0.3, "#33203f", 0.2, 2]
+    ]
+  }
+}

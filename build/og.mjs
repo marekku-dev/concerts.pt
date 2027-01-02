@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { ROOT, SITE, YEAR, write } from './config.mjs';
 import { esc, url } from './util.mjs';
-import { exactDates, formatDates, placeName } from '../src/shared/format.js';
+import { addYear, exactDates, formatDates, placeName } from '../src/shared/format.js';
 
 const W = 1200;
 const H = 630;
@@ -90,13 +90,13 @@ const save = (file, picture) => { write(file, new Resvg(picture, { font }).rende
 // чаты увидят новую ссылку и не покажут старую картинку.
 export function ogImage(e, l) {
     if (!Resvg) return `${SITE}/opengraph.png`;
-    const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}${e.look ? '-color' : ''}.png`;
-    return save(file, draw(e.name, (e.fest ? formatDates : exactDates)(e.dates, l), placeName(e.city, l), e.look));
+    const file = `og${url(l, e.slug[l]).slice(0, -1)}-${e.dates[0].slice(5)}${e.look ? '-color' : ''}${e.year === YEAR ? '' : `-${e.year}`}.png`;
+    return save(file, draw(e.name, addYear((e.fest ? formatDates : exactDates)(e.dates, l), e.year === YEAR ? '' : e.year, l), placeName(e.city, l), e.look));
 }
 
 // Картинка главной, города, месяца, площадки и Испании: заголовок страницы и год
 export function ogPage(l, slug, h1, { date = YEAR, city } = {}) {
     if (!Resvg) return `${SITE}/opengraph.png`;
     const name = url(l, slug).slice(1, -1).replace(/\//g, '-');
-    return save(`og/pages/${!slug ? `${l}-home` : name}${name.includes(YEAR) ? '' : `-${YEAR}`}.png`, draw(h1, date, city));
+    return save(`og/pages/${!slug ? `${l}-home` : name}${/-20\d\d$/.test(name) ? '' : `-${YEAR}`}.png`, draw(h1, date, city));
 }

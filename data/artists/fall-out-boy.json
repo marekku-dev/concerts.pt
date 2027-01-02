@@ -1,0 +1,25 @@
+{
+  "name": "Fall Out Boy",
+  "styles": ["emo", "punk", "alt-rock"],
+  "fact": {
+    "en": "Bassist Pete Wentz used to play in a metalcore band with Tim McIlrath, now the singer of Rise Against.",
+    "pt": "O baixista Pete Wentz tocou numa banda de metalcore com Tim McIlrath, hoje vocalista dos Rise Against."
+  },
+  "portugal": [],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#070a1c",
+    "seed": 360,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.77, 0.1, "#2438a8", 0.18, 4],
+      [1, 0.05, "#5a2f9a", 0.15, 4],
+      [0.97, 0.24, "#e03a26", 0.13, 6],
+      [0.69, 0.31, "#3a2a80", 0.15, 3.5],
+      [0.92, 0.38, "#f6c52e", 0.11, 7],
+      [0.38, 0.3, "#0f1c4a", 0.2, 2]
+    ]
+  }
+}

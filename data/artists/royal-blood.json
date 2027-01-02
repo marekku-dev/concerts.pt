@@ -1,0 +1,39 @@
+{
+  "name": "Royal Blood",
+  "styles": ["hard-rock", "alt-rock"],
+  "fact": {
+    "en": "There is no guitarist. That wall of riffs is one man, a bass and a pile of pedals, plus a drummer.",
+    "pt": "Não há guitarrista. Aquela parede de riffs é um homem, um baixo e muitos pedais, mais um baterista."
+  },
+  "portugal": [
+    {
+      "date": "2024-07-18",
+      "place": "Super Bock Super Rock",
+      "city": "Sesimbra",
+      "tour": "Back to the Water Below",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "GSQo5zlAe2w",
+    "title": "Figure It Out",
+    "place": "Glastonbury 2023",
+    "heading": { "en": "Figure It Out at Glastonbury 2023", "pt": "Figure It Out em Glastonbury 2023" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#dfe9e4",
+    "seed": 108,
+    "warp": 0.28,
+    "freq": 1.7,
+    "points": [
+      [0.97, 0.05, "#4e8a86", 0.18, 4],
+      [0.76, 0.2, "#8fb8b0", 0.18, 3.5],
+      [0.98, 0.32, "#1f4a4a", 0.11, 5],
+      [0.68, 0.37, "#a9cbc3", 0.14, 3],
+      [0.86, 0.42, "#f6fbf8", 0.09, 5],
+      [0.34, 0.3, "#cfdfd9", 0.2, 2]
+    ]
+  }
+}

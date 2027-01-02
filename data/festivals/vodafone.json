@@ -1,0 +1,20 @@
+{
+  "name": "VODAFONE",
+  "title": "Vodafone Paredes de Coura",
+  "slug": "vodafone-paredes-de-coura",
+  "look": {
+    "text": "white",
+    "base": "#050308",
+    "seed": 52,
+    "warp": 0.32,
+    "freq": 2,
+    "points": [
+      [0.7, 0.14, "#ff2413", 0.19, 6],
+      [1, 0.08, "#1a1cff", 0.15, 4.5],
+      [0.62, 0.28, "#2314c8", 0.15, 3.5],
+      [0.86, 0.3, "#e04fc4", 0.15, 6],
+      [0.98, 0.4, "#ff3a10", 0.14, 6],
+      [0.36, 0.32, "#5a0410", 0.18, 1.8]
+    ]
+  }
+}

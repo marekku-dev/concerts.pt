@@ -1,0 +1,33 @@
+{
+  "name": "Epica",
+  "styles": ["symphonic-metal", "gothic", "metal"],
+  "fact": {
+    "en": "They once recorded a whole EP of songs from the anime Attack on Titan.",
+    "pt": "Gravaram um EP inteiro com canções do anime Attack on Titan."
+  },
+  "portugal": [
+    { "date": "2026-02-01", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Arcane Dimensions Tour" }
+  ],
+  "video": {
+    "id": "9nFlPviWyf8",
+    "title": "Cry for the Moon",
+    "place": "The Symphonic Synergy",
+    "heading": { "en": "Cry for the Moon with an orchestra", "pt": "Cry for the Moon com orquestra" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0f1220",
+    "seed": 213,
+    "warp": 0.24,
+    "freq": 1.7,
+    "points": [
+      [0.77, 0.1, "#46567f", 0.19, 3.5],
+      [1, 0.05, "#6f7fa6", 0.13, 3.5],
+      [0.97, 0.27, "#e2602c", 0.12, 6],
+      [0.7, 0.33, "#8a2c1c", 0.13, 4],
+      [1, 0.43, "#3a1a24", 0.12, 3],
+      [0.38, 0.3, "#1e2744", 0.2, 2]
+    ]
+  }
+}

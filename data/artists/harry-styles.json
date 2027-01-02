@@ -1,0 +1,27 @@
+{
+  "name": "Harry Styles",
+  "styles": ["pop", "young-pop", "stadium"],
+  "fact": {
+    "en": "He is also Thanos’s brother: he turns up as Eros after the credits of Marvel’s Eternals. His first film was Nolan’s Dunkirk.",
+    "pt": "Também é irmão de Thanos: aparece como Eros depois dos créditos de Eternals, da Marvel. O primeiro filme foi Dunkirk, de Nolan."
+  },
+  "portugal": [
+    { "date": "2023-07-18", "place": "Passeio Marítimo de Algés", "city": "Oeiras", "tour": "Love on Tour" }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#17120d",
+    "seed": 472,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#8c7a52", 0.17, 3.5],
+      [1, 0.05, "#b8a878", 0.12, 4],
+      [0.97, 0.26, "#c8201c", 0.13, 6],
+      [0.69, 0.32, "#4a6472", 0.15, 4],
+      [0.93, 0.39, "#7fb4c4", 0.1, 5],
+      [0.38, 0.3, "#33291b", 0.2, 2]
+    ]
+  }
+}

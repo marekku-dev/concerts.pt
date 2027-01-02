@@ -1,0 +1,39 @@
+{
+  "name": "Muse",
+  "styles": ["alt-rock", "stadium", "prog"],
+  "fact": {
+    "en": "As teenagers they entered a local battle of the bands as Rocket Baby Dolls, dressed as goths, smashed their equipment and won. Then they changed the name to Muse.",
+    "pt": "Ainda adolescentes, entraram num concurso local de bandas como Rocket Baby Dolls, vestidos de góticos, partiram o equipamento e ganharam. Só depois mudaram o nome para Muse."
+  },
+  "portugal": [
+    {
+      "date": "2025-07-12",
+      "place": "NOS Alive",
+      "city": "Oeiras",
+      "tour": "2025 European Tour",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "LrcuNpDxOOg",
+    "title": "Knights of Cydonia",
+    "place": "Festival d’été de Québec",
+    "heading": { "en": "Knights of Cydonia in Québec", "pt": "Knights of Cydonia no Québec" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#070305",
+    "seed": 8,
+    "warp": 0.22,
+    "freq": 1.7,
+    "points": [
+      [0.98, 0.28, "#e4032b", 0.2, 4],
+      [0.78, 0.14, "#e4032b", 0.2, 4],
+      [0.66, 0.27, "#ff5a3c", 0.12, 4],
+      [0.92, 0.38, "#ffd9cc", 0.08, 5],
+      [0.36, 0.3, "#7d0019", 0.2, 1.6],
+      [1, 0, "#7d0019", 0.18, 3]
+    ]
+  }
+}

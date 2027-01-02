@@ -1,0 +1,30 @@
+{
+  "name": "Don Omar",
+  "styles": ["latin", "hip-hop"],
+  "fact": {
+    "en": "Danza Kuduro has Portuguese roots: it's a new version of Vem Dançar Kuduro by the Portuguese-French singer Lucenzo, and he still sings a verse in Portuguese.",
+    "pt": "Danza Kuduro tem raízes portuguesas: é uma nova versão de Vem Dançar Kuduro, do luso-francês Lucenzo, que continua a cantar um verso em português."
+  },
+  "video": {
+    "id": "B99TtWlFIYg",
+    "title": "Medley with Danza Kuduro",
+    "place": "Premio Lo Nuestro 2024",
+    "heading": { "en": "Danza Kuduro at Premio Lo Nuestro 2024", "pt": "Danza Kuduro no Premio Lo Nuestro 2024" }
+  },
+  "checked": "2026-12-30",
+  "look": {
+    "text": "white",
+    "base": "#05080d",
+    "seed": 192,
+    "warp": 0.28,
+    "freq": 1.6,
+    "points": [
+      [0.8, 0.08, "#1283b5", 0.18, 4],
+      [1, 0.14, "#1aa6dc", 0.13, 4],
+      [0.68, 0.29, "#0b4a6b", 0.17, 3.5],
+      [0.95, 0.34, "#e2bf80", 0.1, 6],
+      [0.38, 0.3, "#082b40", 0.2, 2],
+      [1, 0.46, "#7a5a2a", 0.09, 3]
+    ]
+  }
+}

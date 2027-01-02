@@ -1,0 +1,27 @@
+{
+  "name": "Tash Sultana",
+  "styles": ["psychedelic", "blues", "songwriter"],
+  "fact": {
+    "en": "It started on Melbourne’s Bourke Street, where even buskers have to pass an audition. Then a video filmed at home got a million views in five days.",
+    "pt": "Tudo começou na Bourke Street, em Melbourne, onde até os músicos de rua têm de passar uma audição. Depois, um vídeo gravado em casa chegou a um milhão de visualizações em cinco dias."
+  },
+  "portugal": [
+    { "date": "2023-07-08", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0b0f14",
+    "seed": 332,
+    "warp": 0.3,
+    "freq": 1.9,
+    "points": [
+      [0.78, 0.1, "#3f7fc4", 0.18, 4],
+      [1, 0.05, "#82b6f0", 0.12, 4.5],
+      [0.97, 0.27, "#2f8f78", 0.13, 5],
+      [0.69, 0.32, "#24507e", 0.16, 3.5],
+      [0.92, 0.4, "#d9e8f6", 0.07, 5],
+      [0.38, 0.3, "#142a40", 0.2, 2]
+    ]
+  }
+}

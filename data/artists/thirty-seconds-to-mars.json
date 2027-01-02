@@ -1,0 +1,34 @@
+{
+  "name": "Thirty Seconds to Mars",
+  "styles": ["alt-rock", "emo", "stadium"],
+  "fact": {
+    "en": "The singer is Jared Leto, who won an Oscar for Dallas Buyers Club. The drummer is his older brother Shannon.",
+    "pt": "O vocalista é Jared Leto, vencedor de um Óscar por O Clube de Dallas. O baterista é o irmão mais velho, Shannon."
+  },
+  "portugal": [
+    { "date": "2025-07-19", "place": "Marés Vivas", "city": "Vila Nova de Gaia", "festival": true }
+  ],
+  "video": {
+    "id": "LAHN7bRjovQ",
+    "title": "Seasons World Tour Europe recap",
+    "place": "Europe, 2024",
+    "heading": { "en": "The Seasons tour in Europe, 2024", "pt": "A digressão Seasons na Europa, 2024" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#080506",
+    "row": "0%",
+    "seed": 44,
+    "warp": 0.28,
+    "freq": 1.9,
+    "points": [
+      [0.76, 0.09, "#f0203f", 0.17, 4.5],
+      [1, 0.14, "#f0203f", 0.16, 4],
+      [0.99, 0.32, "#f8d63c", 0.13, 7],
+      [0.68, 0.32, "#c4102c", 0.15, 3.5],
+      [1, 0.44, "#f0203f", 0.1, 4],
+      [0.38, 0.28, "#4a0812", 0.18, 1.8]
+    ]
+  }
+}

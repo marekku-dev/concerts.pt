@@ -1,0 +1,33 @@
+{
+  "name": "Meshuggah",
+  "styles": ["prog-metal", "metal", "nordic"],
+  "fact": {
+    "en": "The name means crazy in Yiddish. The singer found it in a dictionary of American slang.",
+    "pt": "O nome significa «louco» em iídiche. O vocalista encontrou-o num dicionário de calão americano."
+  },
+  "portugal": [
+    { "date": "2023-06-29", "place": "Evil Live", "city": "Lisbon", "tour": "Immutable Tour", "festival": true }
+  ],
+  "video": {
+    "id": "di6gbQEEc2s",
+    "title": "Ligature Marks",
+    "place": "Bloodstock 2023",
+    "heading": { "en": "Ligature Marks at Bloodstock 2023", "pt": "Ligature Marks no Bloodstock 2023" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0b0b0b",
+    "seed": 220,
+    "warp": 0.28,
+    "freq": 1.7,
+    "points": [
+      [0.8, 0.1, "#77797a", 0.17, 3.5],
+      [1, 0.18, "#a9abab", 0.11, 4],
+      [0.68, 0.29, "#3f3f3e", 0.17, 3],
+      [0.94, 0.35, "#d3a03a", 0.1, 6.5],
+      [0.4, 0.28, "#232220", 0.2, 2],
+      [1, 0.02, "#4a3f22", 0.13, 3]
+    ]
+  }
+}

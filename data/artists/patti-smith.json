@@ -1,0 +1,33 @@
+{
+  "name": "Patti Smith",
+  "styles": ["dark-songs", "post-punk", "songwriter", "classic-rock"],
+  "fact": {
+    "en": "Because the Night was a Bruce Springsteen song he couldn't finish: he had the title and some mumbled words. She wrote the rest.",
+    "pt": "Because the Night era uma canção que Bruce Springsteen não conseguia acabar: tinha o título e umas palavras murmuradas. Ela escreveu o resto."
+  },
+  "portugal": [
+    { "date": "2024-07-07", "place": "Jardins do Marquês", "city": "Oeiras", "festival": true }
+  ],
+  "video": {
+    "id": "lN96f4SwJyk",
+    "title": "Tiny Desk Concert",
+    "place": "NPR Tiny Desk, 2026",
+    "heading": { "en": "Patti Smith at the Tiny Desk, 2026", "pt": "Patti Smith no Tiny Desk, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#eceae5",
+    "seed": 73,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.98, 0.08, "#8f8d88", 0.16, 4],
+      [0.76, 0.2, "#c3c1bb", 0.17, 3.5],
+      [0.98, 0.3, "#2a2928", 0.1, 5],
+      [0.7, 0.36, "#aaa8a2", 0.12, 3],
+      [0.88, 0.4, "#fbfaf7", 0.08, 5],
+      [0.34, 0.3, "#dcdad4", 0.2, 2]
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "The Flaming Lips",
+  "styles": ["psychedelic", "nineties", "noise"],
+  "fact": {
+    "en": "In 2021 they played whole concerts with the audience, and themselves, inside inflatable bubbles.",
+    "pt": "Em 2021 deram concertos inteiros com o público, e eles próprios, dentro de bolhas insufláveis."
+  },
+  "portugal": [
+    {
+      "date": "2025-06-19",
+      "place": "MEO Kalorama",
+      "city": "Lisbon",
+      "tour": "Yoshimi Battles the Pink Robots",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "vjV_p0BTlx4",
+    "title": "War Pigs",
+    "place": "US tour, 2025",
+    "heading": { "en": "War Pigs on tour, 2025", "pt": "War Pigs em digressão, 2025" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#050a1c",
+    "seed": 199,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.77, 0.1, "#158fe0", 0.18, 4.5],
+      [1, 0.04, "#7fd8f2", 0.12, 4.5],
+      [0.98, 0.24, "#f0402a", 0.13, 6],
+      [0.68, 0.31, "#1f4fc0", 0.15, 3.5],
+      [0.9, 0.4, "#fbb233", 0.1, 7],
+      [0.38, 0.3, "#0a2c60", 0.2, 2]
+    ]
+  }
+}

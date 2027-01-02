@@ -1,0 +1,20 @@
+{
+  "name": "PRIMAVERA PORTO",
+  "title": "Primavera Sound Porto",
+  "slug": "primavera-sound-porto",
+  "look": {
+    "text": "black",
+    "base": "#f4edd6",
+    "seed": 12,
+    "warp": 0.26,
+    "freq": 1.9,
+    "points": [
+      [0.97, 0.04, "#cfe34c", 0.15, 4.5],
+      [0.78, 0.2, "#b79be8", 0.17, 4],
+      [0.98, 0.31, "#3a2fb0", 0.14, 5],
+      [0.66, 0.33, "#f7c5d8", 0.17, 3],
+      [0.36, 0.33, "#f3e59a", 0.2, 1.8],
+      [0.5, 1, "#efe3bd", 0.4, 2]
+    ]
+  }
+}

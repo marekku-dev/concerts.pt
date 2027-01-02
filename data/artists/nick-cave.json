@@ -1,0 +1,33 @@
+{
+  "name": "Nick Cave",
+  "styles": ["dark-songs", "songwriter", "post-punk", "chamber"],
+  "fact": {
+    "en": "No Bad Seeds this time. It's Cave at the piano, and the man on bass is Colin Greenwood of Radiohead.",
+    "pt": "Desta vez sem os Bad Seeds. Cave ao piano e, no baixo, Colin Greenwood, dos Radiohead."
+  },
+  "portugal": [
+    { "date": "2026-07-09", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+  ],
+  "video": {
+    "id": "ML9TkALgQxE",
+    "title": "Wild God",
+    "place": "Accor Arena, Paris 2024",
+    "heading": { "en": "Wild God in Paris, 2024", "pt": "Wild God em Paris, 2024" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0d0d0d",
+    "seed": 41,
+    "warp": 0.3,
+    "freq": 1.7,
+    "points": [
+      [0.95, 0.12, "#6f6f6c", 0.18, 3.5],
+      [0.72, 0.27, "#5e5e5c", 0.18, 3],
+      [0.88, 0.33, "#f2f0ea", 0.1, 5],
+      [0.45, 0.2, "#2b2b2b", 0.2, 2],
+      [0.5, 0.42, "#3a3a39", 0.18, 2],
+      [1, 0.46, "#4a4a48", 0.12, 2]
+    ]
+  }
+}

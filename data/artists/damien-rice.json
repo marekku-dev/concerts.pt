@@ -1,0 +1,41 @@
+{
+  "name": "Damien Rice",
+  "styles": ["songwriter", "acoustic"],
+  "fact": {
+    "en": "You may know him from the cinema: The Blower's Daughter is the song from Closer, the film with Natalie Portman and Jude Law.",
+    "pt": "Talvez o conheça do cinema: The Blower's Daughter é a canção de Closer – Perto Demais, com Natalie Portman e Jude Law."
+  },
+  "portugal": [
+    {
+      "date": "2016-07-13",
+      "place": "Coliseu dos Recreios",
+      "city": "Lisbon",
+      "tour": "My Favorite Faded Fantasy 2016"
+    }
+  ],
+  "video": {
+    "id": "dBCOiUqvq5o",
+    "title": "The Blower's Daughter",
+    "place": "Best Kept Secret 2013",
+    "heading": {
+      "en": "The Blower's Daughter at Best Kept Secret 2013",
+      "pt": "The Blower's Daughter no Best Kept Secret 2013"
+    }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#ebe4d0",
+    "seed": 122,
+    "warp": 0.3,
+    "freq": 1.9,
+    "points": [
+      [0.98, 0.06, "#c3a883", 0.17, 4],
+      [0.77, 0.2, "#dccaa6", 0.18, 3],
+      [0.98, 0.3, "#4a2323", 0.1, 6],
+      [0.7, 0.36, "#c9ae8c", 0.13, 3],
+      [0.88, 0.42, "#fbf6e8", 0.09, 5],
+      [0.34, 0.3, "#e2d8bd", 0.2, 2]
+    ]
+  }
+}

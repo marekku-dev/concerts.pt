@@ -21,7 +21,7 @@
 	bottom: -6px;
 	left: 3px;
 	width: 2px;
-	background: #e5e5e5;
+	background: var(--fill);
 }
 
 .steps li:last-child::before {
@@ -36,17 +36,17 @@
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
-	background: #ccc;
+	background: var(--off);
 }
 
 .steps .past::before,
 .steps .past::after,
 .steps .now::after {
-	background: #000;
+	background: var(--black);
 }
 
 .steps .now::after {
-	box-shadow: 0 0 0 4px #e5e5e5;
+	box-shadow: 0 0 0 4px var(--fill);
 }
 
 .step-name {
@@ -61,16 +61,16 @@
 
 .steps li > p {
 	margin-top: 6px;
-	color: #767676;
+	color: var(--note);
 }
 
 .steps .now > p {
-	color: #000;
+	color: var(--black);
 }
 
 .steps .past,
 .steps .past > p {
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .steps .now h3::after {
@@ -78,8 +78,8 @@
 	margin-left: 8px;
 	padding: 2px 5px;
 	border-radius: 4px;
-	background: #000;
-	color: #fff;
+	background: var(--black);
+	color: var(--white);
 	font-size: 13px;
 	line-height: 16px;
 	letter-spacing: 1px;
@@ -96,5 +96,5 @@ html[lang^="pt"] .steps .now h3::after {
 
 .sale-note {
 	padding: 8px 0 6px;
-	color: #767676;
+	color: var(--note);
 }

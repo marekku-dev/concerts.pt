@@ -1,0 +1,25 @@
+{
+  "name": "aespa",
+  "styles": ["k-pop", "young-pop", "pop"],
+  "fact": {
+    "en": "There are four singers and four digital doubles: each member has her own avatar, and at their first solo concert the avatars danced on stage with them.",
+    "pt": "São quatro cantoras e quatro duplos digitais: cada uma tem o seu avatar e, no primeiro concerto em nome próprio, os avatares dançaram com elas em palco."
+  },
+  "portugal": [],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#060607",
+    "seed": 311,
+    "warp": 0.24,
+    "freq": 1.7,
+    "points": [
+      [0.78, 0.1, "#6b727c", 0.17, 4],
+      [1, 0.05, "#b9c2cc", 0.12, 4.5],
+      [0.97, 0.28, "#eef2f6", 0.08, 5.5],
+      [0.68, 0.32, "#3a4049", 0.16, 3],
+      [0.93, 0.4, "#8a6a34", 0.09, 5],
+      [0.38, 0.28, "#1d2025", 0.2, 2]
+    ]
+  }
+}

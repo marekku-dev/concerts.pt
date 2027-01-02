@@ -1,0 +1,30 @@
+{
+  "name": "The Cardigans",
+  "styles": ["nineties", "indie-pop", "britpop"],
+  "fact": {
+    "en": "Peter Svensson, who wrote the music for their hits, later co-wrote “Can't Feel My Face” for The Weeknd.",
+    "pt": "Peter Svensson, que compôs os êxitos da banda, é também um dos autores de “Can't Feel My Face”, de The Weeknd."
+  },
+  "video": {
+    "id": "vl9taaH69lE",
+    "title": "Live at Rosendal Garden Party",
+    "place": "Stockholm 2024",
+    "heading": { "en": "The Cardigans in Stockholm, 2024", "pt": "The Cardigans em Estocolmo, 2024" }
+  },
+  "checked": "2026-12-31",
+  "look": {
+    "text": "white",
+    "base": "#111a26",
+    "seed": 98,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.08, "#4a7da8", 0.2, 3.5],
+      [1, 0.03, "#a9cfe0", 0.13, 4.5],
+      [0.97, 0.26, "#ff8a4a", 0.14, 4.5],
+      [0.7, 0.3, "#d8573a", 0.13, 4],
+      [1, 0.4, "#ffc27a", 0.08, 5],
+      [0.38, 0.3, "#23405c", 0.2, 2]
+    ]
+  }
+}

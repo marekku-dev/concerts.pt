@@ -1,10 +1,10 @@
 // «Similar artists» на странице концерта и фестиваля: кто ещё в этом году похож.
-// Сходство считается по стилям из data/styles.json. Первый стиль у артиста главный,
+// Сходство считается по полю styles в data/artists/. Первый стиль у артиста главный,
 // редкий общий стиль важнее частого: два symphonic-metal ближе, чем два metal.
-import { readJSON, today } from './config.mjs';
-import { es, pt } from './events.mjs';
+import { today } from './config.mjs';
+import { artists, es, pt } from './events.mjs';
 
-const styles = readJSON('styles.json');
+const styles = Object.fromEntries(Object.values(artists).filter((a) => a.styles).map((a) => [a.name, a.styles]));
 const count = {};
 for (const t of Object.values(styles).flat()) count[t] = (count[t] || 0) + 1;
 const rare = (t) => Math.log(Object.keys(styles).length / count[t]);

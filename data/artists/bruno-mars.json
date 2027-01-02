@@ -1,0 +1,40 @@
+{
+  "name": "Bruno Mars",
+  "styles": ["pop", "funk", "rnb", "stadium"],
+  "fact": {
+    "en": "As a small child in Hawaii he was already on stage as an Elvis impersonator. You can see him in the 1992 film Honeymoon in Vegas.",
+    "pt": "Em criança, no Havai, já subia ao palco a imitar Elvis. Pode vê-lo no filme Lua de Mel em Las Vegas, de 1992."
+  },
+  "portugal": [
+    {
+      "date": "2018-06-24",
+      "place": "Rock in Rio Lisboa",
+      "city": "Lisbon",
+      "tour": "24K Magic World Tour",
+      "festival": true
+    }
+  ],
+  "video": {
+    "id": "aFbueod4reQ",
+    "title": "Risk It All",
+    "place": "The Romantic Tour, 2026",
+    "heading": { "en": "Risk It All on this tour, 2026", "pt": "Risk It All nesta digressão, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#8f0d22",
+    "seed": 14,
+    "warp": 0.24,
+    "freq": 2,
+    "points": [
+      [0.74, 0.16, "#1a0508", 0.17, 4],
+      [1, 0.1, "#ff7a2e", 0.13, 4.5],
+      [0.95, 0.3, "#ffc27a", 0.07, 5],
+      [0.62, 0.36, "#d3122f", 0.18, 3],
+      [0.98, 0.42, "#d3122f", 0.14, 3],
+      [0.35, 0.3, "#5c0616", 0.2, 2],
+      [0.5, 1, "#6b0818", 0.45, 2.5]
+    ]
+  }
+}

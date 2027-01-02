@@ -1,0 +1,27 @@
+{
+  "name": "Gracie Abrams",
+  "styles": ["young-pop", "songwriter"],
+  "fact": {
+    "en": "Her father is J.J. Abrams, the co-creator of Lost and director of two Star Wars films.",
+    "pt": "É filha de J.J. Abrams, cocriador de Lost e realizador de dois filmes de Star Wars."
+  },
+  "portugal": [
+    { "date": "2025-02-11", "place": "MEO Arena", "city": "Lisbon", "tour": "The Secret of Us" }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#120102",
+    "seed": 367,
+    "warp": 0.24,
+    "freq": 1.7,
+    "points": [
+      [0.76, 0.1, "#e80812", 0.19, 5],
+      [1, 0.15, "#ff1a1e", 0.16, 4.5],
+      [0.68, 0.3, "#a3040b", 0.16, 4],
+      [0.95, 0.35, "#ff5a4a", 0.09, 5],
+      [0.38, 0.3, "#4a0206", 0.2, 2],
+      [1, 0.47, "#8a0308", 0.1, 4]
+    ]
+  }
+}

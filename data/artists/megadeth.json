@@ -1,0 +1,33 @@
+{
+  "name": "Megadeth",
+  "styles": ["thrash", "metal"],
+  "fact": {
+    "en": "Dave Mustaine started Megadeth after being fired from Metallica in 1983, just before they recorded their first album.",
+    "pt": "Dave Mustaine criou os Megadeth depois de ser despedido dos Metallica em 1983, pouco antes de estes gravarem o primeiro álbum."
+  },
+  "portugal": [
+    { "date": "2024-06-30", "place": "MEO Arena", "city": "Lisbon", "tour": "Crush the World Tour" }
+  ],
+  "video": {
+    "id": "HNVMKNBzqRc",
+    "title": "Wake Up Dead",
+    "place": "Athens, 2026",
+    "heading": { "en": "Wake Up Dead in Athens, 2026", "pt": "Wake Up Dead em Atenas, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#050d18",
+    "seed": 136,
+    "warp": 0.28,
+    "freq": 1.6,
+    "points": [
+      [0.78, 0.1, "#1766a8", 0.19, 4],
+      [1, 0.18, "#63cfea", 0.13, 4.5],
+      [0.68, 0.31, "#0f4a80", 0.17, 3.5],
+      [0.94, 0.38, "#e2452c", 0.08, 7],
+      [0.38, 0.3, "#0a2744", 0.2, 2],
+      [1, 0, "#0d3a66", 0.15, 3]
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Scorpions",
+  "styles": ["classic-metal", "classic-rock", "eighties"],
+  "fact": {
+    "en": "In 1988 they played ten sold-out nights in a row in Leningrad. The Berlin Wall was still standing.",
+    "pt": "Em 1988 deram dez concertos esgotados seguidos em Leninegrado. O Muro de Berlim ainda estava de pé."
+  },
+  "portugal": [
+    { "date": "2026-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "60th Anniversary" }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0a0909",
+    "seed": 339,
+    "warp": 0.24,
+    "freq": 1.6,
+    "points": [
+      [0.78, 0.1, "#ad2d2d", 0.18, 4],
+      [1, 0.16, "#7c1c1e", 0.16, 4],
+      [0.68, 0.3, "#53383a", 0.15, 3.5],
+      [0.95, 0.33, "#e6e2de", 0.08, 5.5],
+      [0.38, 0.28, "#2a1213", 0.2, 2],
+      [1, 0.46, "#c23a34", 0.1, 4]
+    ]
+  }
+}

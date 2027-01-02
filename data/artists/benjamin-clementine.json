@@ -1,0 +1,33 @@
+{
+  "name": "Benjamin Clementine",
+  "styles": ["chamber", "songwriter", "soul"],
+  "fact": {
+    "en": "He started out busking in Paris. In 2021 he turned up in Dune, as the Herald of the Change.",
+    "pt": "Começou a tocar nas ruas de Paris. Em 2021 apareceu em Dune, no papel de Arauto da Mudança."
+  },
+  "portugal": [
+    { "date": "2026-08-14", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true }
+  ],
+  "video": {
+    "id": "xFV2RMx1KA8",
+    "title": "Cornerstone",
+    "place": "Later... with Jools Holland, 2022",
+    "heading": { "en": "Cornerstone on Jools Holland, 2022", "pt": "Cornerstone no Jools Holland, 2022" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#2b2726",
+    "seed": 61,
+    "warp": 0.24,
+    "freq": 1.6,
+    "points": [
+      [0.95, 0.3, "#ff0a18", 0.18, 10],
+      [0.7, 0.34, "#e00010", 0.17, 8],
+      [0.92, 0.08, "#5a4a43", 0.18, 3],
+      [0.66, 0.14, "#3d3634", 0.2, 2.5],
+      [0.84, 0.22, "#8c4a30", 0.09, 3],
+      [0.36, 0.34, "#4a1a18", 0.18, 1.8]
+    ]
+  }
+}

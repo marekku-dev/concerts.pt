@@ -1,0 +1,36 @@
+{
+  "name": "The Teskey Brothers",
+  "styles": ["soul", "blues"],
+  "fact": {
+    "en": "Two brothers from Melbourne who started out playing in the street and made their first album in their home studio.",
+    "pt": "Dois irmãos de Melbourne que começaram a tocar na rua e gravaram o primeiro álbum no estúdio de casa."
+  },
+  "portugal": [
+    { "date": "2025-07-11", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+  ],
+  "video": {
+    "id": "ll_j6m_6eTo",
+    "title": "Try a Little Tenderness",
+    "place": "Hammersmith Apollo",
+    "heading": {
+      "en": "Try a Little Tenderness at Hammersmith Apollo",
+      "pt": "Try a Little Tenderness no Hammersmith Apollo"
+    }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#1c1816",
+    "seed": 206,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.94, 0.1, "#8a7c72", 0.17, 3.5],
+      [0.73, 0.24, "#5f5049", 0.18, 3],
+      [0.97, 0.31, "#f5e8cc", 0.1, 5.5],
+      [0.66, 0.38, "#7a5638", 0.13, 3],
+      [0.42, 0.24, "#332b27", 0.2, 2],
+      [1, 0.46, "#a07850", 0.09, 4]
+    ]
+  }
+}

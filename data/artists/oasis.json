@@ -1,0 +1,27 @@
+{
+  "name": "Oasis",
+  "styles": ["britpop", "nineties", "stadium"],
+  "fact": {
+    "en": "Noel Gallagher once auditioned to sing for Inspiral Carpets. They made him their roadie instead, and the name Oasis came from one of their tour posters.",
+    "pt": "Noel Gallagher fez uma audição para cantar nos Inspiral Carpets. Acabou como roadie deles, e o nome Oasis veio de um cartaz de uma das suas digressões."
+  },
+  "portugal": [
+    { "date": "2009-02-15", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dig Out Your Soul" }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#090807",
+    "seed": 465,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#8a6d34", 0.17, 4],
+      [1, 0.06, "#c49a48", 0.13, 4.5],
+      [0.97, 0.28, "#f4dca0", 0.09, 6],
+      [0.69, 0.32, "#4c3a1c", 0.16, 3.5],
+      [0.94, 0.41, "#7c5a24", 0.12, 4],
+      [0.38, 0.3, "#211a0f", 0.2, 2]
+    ]
+  }
+}

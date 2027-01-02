@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { SITE, today } from '../config.mjs';
 import { freshCard, monthCards } from '../blocks.mjs';
-import { fresh, pt } from '../events.mjs';
+import { artists, fresh, pt } from '../events.mjs';
 import { page } from '../layout.mjs';
 import { saleButton, saleCards, saleTile } from '../sale.mjs';
 import { T } from '../strings.mjs';
@@ -17,7 +17,7 @@ const FREEZE = `<script>{ const Real = Date, stop = Real.parse(new URLSearchPara
 
 export function salePages() {
     const sale = read('../demo-sale.json').Radiohead;
-    const { text, base } = read('../../data/looks.json').Radiohead;
+    const { text, base } = artists.Radiohead.look;
     const look = { text, base, file: 'radiohead' };
     const now = Date.parse(NOW);
     const common = { desc: '', index: false, events: [], image: `${SITE}/opengraph.png` };

@@ -1,0 +1,33 @@
+{
+  "name": "Jennifer Lopez",
+  "styles": ["latin", "pop", "rnb"],
+  "fact": {
+    "en": "Before the hits she was a dancer. She's in Janet Jackson's That's the Way Love Goes video.",
+    "pt": "Antes dos êxitos era bailarina. Aparece no vídeo de That's the Way Love Goes, de Janet Jackson."
+  },
+  "portugal": [
+    { "date": "2012-10-05", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dance Again World Tour" }
+  ],
+  "video": {
+    "id": "8qwNyRDl-UY",
+    "title": "On the Floor",
+    "place": "Stade de France, 2026",
+    "heading": { "en": "On the Floor at Stade de France, 2026", "pt": "On the Floor no Stade de France, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#08030c",
+    "seed": 33,
+    "warp": 0.26,
+    "freq": 1.6,
+    "points": [
+      [0.8, 0.12, "#e91fb0", 0.17, 4],
+      [1, 0.2, "#7a1fe0", 0.18, 4],
+      [0.68, 0.3, "#b413c9", 0.15, 3.5],
+      [0.93, 0.36, "#ffc4f0", 0.08, 5],
+      [0.4, 0.34, "#3d0a5c", 0.2, 2],
+      [1, 0, "#2b0a6b", 0.16, 3]
+    ]
+  }
+}

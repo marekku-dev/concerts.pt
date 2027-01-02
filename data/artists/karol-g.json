@@ -1,0 +1,34 @@
+{
+  "name": "Karol G",
+  "styles": ["latin", "pop"],
+  "fact": {
+    "en": "Mañana Será Bonito made her the first woman to top the US album chart with a record entirely in Spanish.",
+    "pt": "Com Mañana Será Bonito foi a primeira mulher a chegar ao topo da tabela de álbuns dos EUA com um disco todo em espanhol."
+  },
+  "portugal": [
+    { "date": "2024-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" }
+  ],
+  "video": {
+    "id": "ckPbVDXw9Gc",
+    "title": "BbY WOW",
+    "place": "MetLife Stadium, Tropitour 2026",
+    "heading": { "en": "BbY WOW at MetLife Stadium, 2026", "pt": "BbY WOW no MetLife Stadium, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#ffe7a6",
+    "seed": 5,
+    "warp": 0.22,
+    "freq": 1.7,
+    "points": [
+      [1, 0.03, "#d8296f", 0.18, 4],
+      [0.8, 0.14, "#ff6a2b", 0.19, 4],
+      [0.97, 0.3, "#2f86e6", 0.13, 5],
+      [0.62, 0.3, "#ff9a35", 0.16, 3],
+      [0.82, 0.38, "#ffd23f", 0.1, 4],
+      [0.3, 0.34, "#ffc56b", 0.2, 1.8],
+      [0.5, 1, "#ffb574", 0.4, 2.5]
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Heilung",
+  "styles": ["nordic", "folk-metal", "epic-metal"],
+  "fact": {
+    "en": "Their instruments include a human forearm bone and a rattle filled with human ashes. You can also hear them in the game Hellblade II.",
+    "pt": "Entre os instrumentos há um osso de antebraço humano e uma maraca com cinzas humanas. Também se ouvem no jogo Hellblade II."
+  },
+  "portugal": [
+    { "date": "2018-08-23", "place": "Extramuralhas", "city": "Leiria", "festival": true }
+  ],
+  "video": {
+    "id": "9PFz9FQsU8w",
+    "title": "Anoana",
+    "place": "Hammersmith Apollo, London 2023",
+    "heading": { "en": "Anoana in London, 2023", "pt": "Anoana em Londres, 2023" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#12180f",
+    "row": "36%",
+    "seed": 262,
+    "warp": 0.3,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#5a742c", 0.18, 4],
+      [1, 0.05, "#8fa39c", 0.14, 4],
+      [0.97, 0.24, "#e4e9e4", 0.1, 5],
+      [0.7, 0.32, "#3c5522", 0.16, 3.5],
+      [0.94, 0.38, "#b8561f", 0.11, 6],
+      [0.38, 0.3, "#24331a", 0.2, 2]
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "U2",
+  "styles": ["stadium", "eighties", "new-wave"],
+  "fact": {
+    "en": "It began with a note on a Dublin school notice board, pinned up by a 14-year-old drummer, Larry Mullen Jr.",
+    "pt": "Tudo começou com um papel afixado numa escola de Dublin por um baterista de 14 anos, Larry Mullen Jr."
+  },
+  "portugal": [
+    { "date": "2018-09-17", "place": "Altice Arena", "city": "Lisbon", "tour": "Experience + Innocence Tour" }
+  ],
+  "video": {
+    "id": "Qr_J7caxYHY",
+    "title": "One",
+    "place": "Tate Modern, London 2026",
+    "heading": { "en": "One at Tate Modern, 2026", "pt": "One na Tate Modern, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0a0b24",
+    "seed": 21,
+    "warp": 0.24,
+    "freq": 1.8,
+    "points": [
+      [0.74, 0.08, "#2f55d8", 0.2, 3.5],
+      [1, 0.02, "#22c7c0", 0.13, 3.5],
+      [0.76, 0.27, "#8a35f0", 0.15, 4],
+      [0.96, 0.24, "#ff2f7e", 0.15, 4.5],
+      [1, 0.38, "#ff8a3c", 0.08, 5],
+      [0.42, 0.33, "#2a2f9e", 0.2, 2]
+    ]
+  }
+}

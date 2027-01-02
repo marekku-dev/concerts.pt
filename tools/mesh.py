@@ -5,7 +5,7 @@
   python3 tools/mesh.py          нарисовать все
   python3 tools/mesh.py muse     только одного артиста
 
-Цвета и форма: data/looks.json, ключ — имя артиста как в concerts.json.
+Цвета и форма: поле look в data/artists/<имя>.json и data/festivals/<имя>.json.
 text: white или black, base: цвет под текстом, points: пятна [x, y, цвет, радиус, сила]
 в долях карточки. Слева и внизу стоит текст, там пятен быть не должно.
 row: какой кусок рисунка виден в раскрытой карточке списка (0% верх, 100% низ).
@@ -24,7 +24,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 
-LOOKS = json.loads((ROOT / 'data/looks.json').read_text())
+FILES = [json.loads(f.read_text()) for d in ('artists', 'festivals') for f in sorted((ROOT / 'data' / d).glob('*.json'))]
+LOOKS = {x['name']: x['look'] for x in FILES if 'look' in x}
 # Точки спокойного фона под текстом, общие для всех
 CALM = [(0, .05, .3, 1.2), (.25, 0, .22, 1), (0, .5, .26, 1.2), (0, 1, .5, 1.6), (.5, 1, .5, 1.6),
         (1, 1, .5, 1.6), (.5, .76, .3, 1.3), (1, .78, .28, 1.3)]

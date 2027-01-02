@@ -1,0 +1,33 @@
+{
+  "name": "Simply Red",
+  "styles": ["eighties", "soul", "soft-rock"],
+  "fact": {
+    "en": "Mick Hucknall wrote Holding Back the Years at 17, long before Simply Red existed.",
+    "pt": "Mick Hucknall escreveu Holding Back the Years aos 17 anos, muito antes de existirem os Simply Red."
+  },
+  "portugal": [
+    { "date": "2008-08-01", "place": "Herdade dos Salgados", "city": "Albufeira" }
+  ],
+  "video": {
+    "id": "oKbsiNd4Q-Y",
+    "title": "Holding Back the Years",
+    "place": "Santiago",
+    "heading": { "en": "Holding Back the Years in Santiago", "pt": "Holding Back the Years em Santiago" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#f1f0ee",
+    "seed": 164,
+    "warp": 0.28,
+    "freq": 1.7,
+    "points": [
+      [0.98, 0.04, "#f9bd3c", 0.14, 5],
+      [0.78, 0.14, "#ff7a35", 0.15, 4.5],
+      [0.98, 0.22, "#e8454e", 0.13, 5],
+      [0.68, 0.31, "#5fc96a", 0.12, 4],
+      [0.9, 0.37, "#b84aa6", 0.12, 5],
+      [0.5, 0.3, "#8cc3d8", 0.11, 3]
+    ]
+  }
+}

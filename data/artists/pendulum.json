@@ -1,0 +1,14 @@
+{
+  "name": "Pendulum",
+  "styles": ["electronic-rock", "metalcore", "electronic"],
+  "portugal": [
+    { "date": "2023-08-25", "place": "Vilar de Mouros", "city": "Vilar de Mouros", "festival": true }
+  ],
+  "video": {
+    "id": "PAk8echokqA",
+    "title": "Propane Nightmares",
+    "place": "Lowlands 2022",
+    "heading": { "en": "Pendulum at Lowlands 2022", "pt": "Pendulum no Lowlands 2022" }
+  },
+  "checked": "2026-12-29"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Tindersticks",
+  "styles": ["dark-songs", "chamber", "nineties"],
+  "fact": {
+    "en": "You may have heard them at the cinema: they have scored film after film for the French director Claire Denis.",
+    "pt": "Talvez já os tenha ouvido no cinema: assinam a banda sonora de vários filmes da realizadora francesa Claire Denis."
+  },
+  "portugal": [
+    { "date": "2025-07-26", "place": "Ageas Cooljazz", "city": "Cascais", "festival": true }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#f1efe9",
+    "seed": 248,
+    "warp": 0.28,
+    "freq": 1.6,
+    "points": [
+      [0.98, 0.05, "#2f6a94", 0.14, 5],
+      [0.78, 0.16, "#a99bd0", 0.15, 4],
+      [0.98, 0.25, "#dca722", 0.12, 5.5],
+      [0.7, 0.32, "#8cc3a0", 0.13, 3.5],
+      [0.95, 0.39, "#7a3026", 0.09, 6],
+      [0.36, 0.3, "#e6e1ea", 0.2, 2]
+    ]
+  }
+}

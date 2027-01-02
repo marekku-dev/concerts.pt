@@ -27,7 +27,7 @@
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	color: #b3b3b3;
+	color: var(--label);
 	text-decoration: none;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .langs span {
-	color: #000;
+	color: var(--black);
 }
 
 .langs a {
@@ -72,8 +72,8 @@
 	display: flex;
 	margin-top: -4px;
 	padding: 0 4px;
-	background: #fff;
-	box-shadow: 0 4px 0 #f5f5f5;
+	background: var(--white);
+	box-shadow: 0 4px 0 var(--page);
 }
 
 /* Поля вокруг слов большие, чтобы легко попасть пальцем */
@@ -84,13 +84,13 @@
 }
 
 .cities a {
-	color: #b3b3b3;
+	color: var(--label);
 	text-decoration: none;
 }
 
 @media (hover: hover) {
 	.cities a:hover {
-		color: #000;
+		color: var(--black);
 	}
 }
 
@@ -115,7 +115,7 @@
 
 .tour {
 	margin-top: 6px;
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .page-facts dl {
@@ -130,7 +130,7 @@
 
 .fact dt,
 .timeline span {
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .fact a {
@@ -174,17 +174,17 @@
 	left: 0;
 	right: 0;
 	height: 2px;
-	background: #e5e5e5;
+	background: var(--fill);
 }
 
 .timeline li.main::before {
 	bottom: 24px;
 	height: 6px;
-	background: #000;
+	background: var(--black);
 }
 
 .timeline li.main > span {
-	color: #000;
+	color: var(--black);
 }
 
 /* Времени ещё нет — вместо линии точки. Шаг (round) подгоняется под длину отрезка,
@@ -200,7 +200,7 @@
 	--dots: radial-gradient(circle at calc(var(--dot) / 2) 50%, #000 calc(var(--dot) / 2 - 0.25px), transparent calc(var(--dot) / 2 + 0.25px)) 0 0 / var(--step) 100% round;
 	-webkit-mask: var(--dots);
 	mask: var(--dots);
-	background: #767676;
+	background: var(--note);
 	opacity: 0.7;
 }
 
@@ -209,12 +209,12 @@
 	--step: 8px;
 	bottom: 24px;
 	height: 6px;
-	background: #000;
+	background: var(--black);
 	opacity: 1;
 }
 
 .timeline.soon time {
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .timeline time {
@@ -305,8 +305,8 @@
 	display: block;
 	margin: 16px 0 0;
 	padding: 9px 16px;
-	background: #000;
-	color: #fff;
+	background: var(--black);
+	color: var(--white);
 	border-radius: 8px;
 	text-align: center;
 	text-decoration: none;
@@ -314,17 +314,17 @@
 
 .page-button span {
 	margin-left: 4px;
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .page-button.sold {
-	background: #f4f4f4;
-	color: #b3b3b3;
+	background: var(--page);
+	color: var(--label);
 }
 
 .page-note {
 	margin: 10px 0 0;
-	color: #767676;
+	color: var(--note);
 	text-align: center;
 	text-wrap: balance;
 }
@@ -332,14 +332,14 @@
 /* Ссылки «добавить в календарь» под кнопкой */
 .page-calendar {
 	margin-top: 10px;
-	color: #b3b3b3;
+	color: var(--label);
 	text-align: center;
 }
 
 .page-calendar a,
 .setlist-from a,
 .page-setlist summary > span {
-	color: #b3b3b3;
+	color: var(--label);
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
 }
@@ -351,7 +351,7 @@
 
 .page-know span,
 .page-there span {
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 /* Видео во всю карточку: обложка-градиент с заголовком, после нажатия на её месте плеер */
@@ -359,7 +359,7 @@
 	position: relative;
 	aspect-ratio: 16 / 9;
 	padding: 0;
-	background: #000;
+	background: var(--black);
 }
 
 .page-video iframe {
@@ -399,7 +399,7 @@
 	align-items: center;
 	justify-content: center;
 	padding-top: 24px; /* место под заголовок в две строки */
-	background-color: #000;
+	background-color: var(--black);
 	transition: opacity var(--open), visibility var(--open);
 }
 
@@ -414,7 +414,7 @@
 	top: 6px;
 	left: 0;
 	right: 0;
-	color: #fff;
+	color: var(--white);
 }
 
 .video .month-heading span {
@@ -424,19 +424,19 @@
 }
 
 .video.black .month-heading {
-	color: #000;
+	color: var(--black);
 }
 
 .video circle {
-	fill: #fff;
+	fill: var(--white);
 }
 
 .video.black circle {
-	fill: #000;
+	fill: var(--black);
 }
 
 .video.black path {
-	fill: #fff;
+	fill: var(--white);
 }
 
 .video svg {
@@ -492,7 +492,7 @@
 	position: absolute;
 	left: 20px;
 	width: 22px;
-	color: #b3b3b3;
+	color: var(--label);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -504,11 +504,11 @@
 	left: 0;
 	width: 12px;
 	height: 1px;
-	background: #ccc;
+	background: var(--off);
 }
 
 .setlist-songs span {
-	color: #b3b3b3;
+	color: var(--label);
 }
 
 .setlist-part {
@@ -526,7 +526,7 @@
 	top: 10px;
 	width: 42px;
 	height: 3px;
-	background: #000;
+	background: var(--black);
 }
 
 .page-setlist summary > span {
@@ -553,7 +553,7 @@
 }
 
 .page-more a {
-	color: #b3b3b3;
+	color: var(--label);
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
 }
@@ -568,13 +568,13 @@
 	color: inherit;
 }
 
-/* Карточка с градиентом артиста (data/looks.json). Текст белый или чёрный. */
+/* Карточка с градиентом артиста (look в data/artists/). Текст белый или чёрный. */
 .page-top.mesh {
-	--ink: #fff;
+	--ink: var(--white);
 	--soft: rgba(255, 255, 255, 0.86);
 	--line: rgba(255, 255, 255, 0.3);
-	--paper: #000;
-	--price: #737373;
+	--paper: var(--black);
+	--price: var(--note);
 	position: relative;
 	isolation: isolate;
 	background: var(--base) var(--mesh) 0 0 / 100% 100% no-repeat;
@@ -586,11 +586,11 @@
 }
 
 .page-top.mesh.black {
-	--ink: #000;
+	--ink: var(--black);
 	--soft: rgba(0, 0, 0, 0.68);
 	--line: rgba(0, 0, 0, 0.2);
-	--paper: #fff;
-	--price: #b3b3b3;
+	--paper: var(--white);
+	--price: var(--label);
 }
 
 /* Раскрытая афиша: градиент остаётся того же размера (--closed ставит poster.js),
@@ -680,22 +680,22 @@
 
 @media (hover: hover) {
 	.page-back a:hover {
-		color: #000;
+		color: var(--black);
 	}
 
 	.page-calendar a:hover,
 	.setlist-from a:hover,
 	.page-setlist summary:hover > span,
 	.page-more a:hover {
-		color: #000;
+		color: var(--black);
 	}
 
 	a.page-button:hover {
-		background: #333;
+		background: var(--hover);
 	}
 
 	.mesh.white a.page-button:hover {
-		background: #e6e6e6;
+		background: var(--fill);
 	}
 }
 
@@ -730,7 +730,7 @@
 .home-card .month-heading,
 .page-links .month-heading {
 	padding: 0 0 6px;
-	color: #000;
+	color: var(--black);
 	font: 600 22px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
 	text-align: left;
@@ -744,7 +744,7 @@
 }
 
 .event .video:not(.black) .month-heading {
-	color: #fff;
+	color: var(--white);
 }
 
 .event .setlist-from,

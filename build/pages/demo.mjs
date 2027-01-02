@@ -6,7 +6,7 @@
 // У остальных пока только дорога домой: festival-demo-nos-alive и другие.
 import fs from 'node:fs';
 import { SITE } from '../config.mjs';
-import { lastYear, pt } from '../events.mjs';
+import { archive, pt } from '../events.mjs';
 import { card, festPricing, nearCard, poster, thereCard } from '../blocks.mjs';
 import { videoCard } from '../live.mjs';
 import { T } from '../strings.mjs';
@@ -48,7 +48,7 @@ function lineup(table, heads, l) {
 function around(old) {
     const t0 = Date.parse(old.dates[0]);
     const far = (x) => Math.abs(Date.parse(x.dates[0]) - t0);
-    return lastYear.pt.filter((x) => x !== old && x.dates[0] > old.dates[0]).sort((a, b) => far(a) - far(b)).slice(0, 4);
+    return archive.pt.filter((x) => x !== old && x.dates[0] > old.dates[0]).sort((a, b) => far(a) - far(b)).slice(0, 4);
 }
 
 export function demoPage() {
@@ -58,7 +58,7 @@ export function demoPage() {
         const e = pt.find((x) => x.key === d.key);
         const { getHome, ...guide } = e.guide; // дорога домой теперь в своей карточке
         const main = d.key === 'PRIMAVERA PORTO';
-        const old = lastYear.pt.find((x) => x.key === d.key);
+        const old = archive.pt.find((x) => x.key === d.key);
         for (const l of ['en', 'pt']) {
             page(l, { en: d.slug, pt: d.slug }, {
                 title: e.name, desc: '', h1: e.name, look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,

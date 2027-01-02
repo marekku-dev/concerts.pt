@@ -1,0 +1,27 @@
+{
+  "name": "The Warning",
+  "styles": ["hard-rock", "alt-rock"],
+  "fact": {
+    "en": "The whole band is three sisters from Monterrey, Mexico: Daniela, Paulina and Alejandra.",
+    "pt": "A banda são três irmãs de Monterrey, no México: Daniela, Paulina e Alejandra."
+  },
+  "portugal": [
+    { "date": "2026-07-10", "place": "NOS Alive", "city": "Oeiras", "tour": "World Tour 2026", "festival": true }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#d3eef4",
+    "seed": 318,
+    "warp": 0.28,
+    "freq": 1.7,
+    "points": [
+      [0.97, 0.05, "#5fb6df", 0.17, 4],
+      [0.77, 0.17, "#93d3ea", 0.17, 3.5],
+      [0.98, 0.31, "#3d4a75", 0.1, 6],
+      [0.7, 0.35, "#f4fbfc", 0.12, 4],
+      [0.88, 0.42, "#7fa6d0", 0.1, 4],
+      [0.34, 0.3, "#e2f5f7", 0.2, 2]
+    ]
+  }
+}

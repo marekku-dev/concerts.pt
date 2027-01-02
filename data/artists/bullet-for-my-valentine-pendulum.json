@@ -1,0 +1,22 @@
+{
+  "name": "Bullet For My Valentine, Pendulum",
+  "fact": {
+    "en": "Bullet For My Valentine spent their first years as a nu metal band called Jeff Killed John.",
+    "pt": "Os Bullet For My Valentine passaram os primeiros anos como uma banda de nu metal chamada Jeff Killed John."
+  },
+  "look": {
+    "text": "white",
+    "base": "#0a0a0b",
+    "seed": 101,
+    "warp": 0.24,
+    "freq": 1.7,
+    "points": [
+      [0.94, 0.08, "#4d5055", 0.18, 3.5],
+      [0.72, 0.26, "#6a6d72", 0.12, 4],
+      [1, 0.44, "#c9ccd0", 0.08, 5],
+      [0.62, 0.36, "#46484c", 0.17, 3],
+      [0.4, 0.24, "#242528", 0.2, 2],
+      [0.98, 0.3, "#5d6065", 0.12, 3]
+    ]
+  }
+}

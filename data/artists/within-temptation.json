@@ -1,0 +1,33 @@
+{
+  "name": "Within Temptation",
+  "styles": ["symphonic-metal", "gothic", "metal"],
+  "fact": {
+    "en": "For a Belgian radio station they turned pop hits into symphonic metal, including songs by Bruno Mars and David Guetta.",
+    "pt": "Para uma rádio belga transformaram êxitos pop em metal sinfónico, incluindo canções de Bruno Mars e David Guetta."
+  },
+  "portugal": [
+    { "date": "2026-08-07", "place": "Vagos Metal Fest", "city": "Vagos", "festival": true }
+  ],
+  "video": {
+    "id": "iwMLcfjQ3TU",
+    "title": "Mother Earth",
+    "place": "Rock am Ring 2026",
+    "heading": { "en": "Mother Earth at Rock am Ring 2026", "pt": "Mother Earth no Rock am Ring 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#140908",
+    "seed": 255,
+    "warp": 0.26,
+    "freq": 1.8,
+    "points": [
+      [0.78, 0.1, "#8a2d17", 0.18, 4],
+      [1, 0.06, "#5a1c10", 0.16, 3.5],
+      [0.97, 0.26, "#e0672c", 0.12, 5.5],
+      [0.7, 0.32, "#6b2415", 0.15, 3.5],
+      [0.92, 0.39, "#dcc08e", 0.09, 6],
+      [0.38, 0.3, "#331410", 0.2, 2]
+    ]
+  }
+}

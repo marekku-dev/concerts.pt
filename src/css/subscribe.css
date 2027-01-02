@@ -4,7 +4,7 @@
    Белый фон карточки (MONTH CARDS) + flex-раскладка. Сверху и по бокам
    12px, как у верхней карточки, снизу 40px воздуха. */
 .subscribe {
-    background-color: #fff;
+    background-color: var(--white);
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -18,7 +18,7 @@
 }
 
 .subscribe-copy p {
-    color: #767676;
+    color: var(--note);
     text-align: left;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -39,58 +39,58 @@
 .subscribe-input {
     flex: 1;
     min-width: 0;
-    background: #f7f7f7;
+    background: var(--page);
     border: solid 1px transparent;
     border-radius: 8px;
     padding: 8px 12px;
     font-family: inherit;
     font-size: 16px;
     line-height: 20px;
-    color: #000;
+    color: var(--black);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .subscribe-input::placeholder {
-    color: #b3b3b3;
+    color: var(--label);
 }
 
 .subscribe-input:focus {
     outline: none;
-    background: #fff;
-    border-color: #000;
+    background: var(--white);
+    border-color: var(--black);
 }
 
 .subscribe-button {
     flex-shrink: 0;
-    background: #000;
-    border: solid 1px #000;
+    background: var(--black);
+    border: solid 1px var(--black);
     border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
     font-size: 16px;
     line-height: 20px;
-    color: #fff;
+    color: var(--white);
     padding: 8px 16px;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 @media (hover: hover) {
     .subscribe-button:hover:not(:disabled) {
-        background-color: #333;
-        border-color: #333;
+        background-color: var(--hover);
+        border-color: var(--hover);
     }
 }
 
 .subscribe-button:disabled {
     cursor: default;
     background: none;
-    color: #b3b3b3;
-    border-color: #b3b3b3;
+    color: var(--label);
+    border-color: var(--label);
 }
 
 .subscribe-message {
     flex-basis: 100%;
-    color: #b3b3b3;
+    color: var(--label);
     padding-top: 5px;
 }
 
@@ -99,11 +99,11 @@
 }
 
 .subscribe-message.success {
-    color: #000;
+    color: var(--black);
 }
 
 .subscribe-message.error {
-    color: #000;
+    color: var(--black);
     text-decoration: underline dotted;
     text-underline-offset: 3px;
 }

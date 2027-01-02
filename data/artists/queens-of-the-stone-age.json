@@ -1,0 +1,27 @@
+{
+  "name": "Queens of the Stone Age",
+  "styles": ["hard-rock", "alt-rock", "psychedelic"],
+  "fact": {
+    "en": "Dave Grohl has been their drummer, on record and on tour, and Elton John plays piano on ...Like Clockwork.",
+    "pt": "Dave Grohl já foi o baterista da banda, em disco e em digressão, e Elton John toca piano em ...Like Clockwork."
+  },
+  "portugal": [
+    { "date": "2023-07-08", "place": "NOS Alive", "city": "Oeiras", "festival": true }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0c0a0b",
+    "seed": 388,
+    "warp": 0.3,
+    "freq": 1.9,
+    "points": [
+      [0.76, 0.1, "#c4241a", 0.17, 4.5],
+      [1, 0.07, "#6e1512", 0.16, 4],
+      [0.97, 0.27, "#e9c078", 0.1, 6],
+      [0.68, 0.32, "#7a2a18", 0.15, 3.5],
+      [0.94, 0.41, "#2e5a55", 0.13, 5],
+      [0.38, 0.3, "#2c1210", 0.2, 2]
+    ]
+  }
+}

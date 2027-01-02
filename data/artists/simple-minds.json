@@ -1,0 +1,33 @@
+{
+  "name": "Simple Minds",
+  "styles": ["eighties", "stadium", "new-wave"],
+  "fact": {
+    "en": "Don't You (Forget About Me), the song from The Breakfast Club, wasn't theirs. They turned it down at first, then it went to number one in the US.",
+    "pt": "Don't You (Forget About Me), a canção de The Breakfast Club, não era deles. Começaram por recusá-la e acabou em primeiro lugar nos EUA."
+  },
+  "portugal": [
+    { "date": "2024-07-30", "place": "Super Bock Arena", "city": "Porto", "tour": "Global Tour 2024" }
+  ],
+  "video": {
+    "id": "jffvcKLoscY",
+    "title": "Don't You (Forget About Me)",
+    "place": "Radio 2 in the Park, Stirling 2026",
+    "heading": { "en": "Don't You in Stirling, 2026", "pt": "Don't You em Stirling, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#050706",
+    "seed": 129,
+    "warp": 0.24,
+    "freq": 1.6,
+    "points": [
+      [0.76, 0.1, "#1fbf55", 0.17, 4.5],
+      [1, 0.16, "#0c6b2f", 0.18, 4],
+      [0.68, 0.3, "#0f8a3c", 0.14, 3.5],
+      [0.95, 0.33, "#d8e8dd", 0.08, 5],
+      [0.38, 0.3, "#08331a", 0.2, 1.8],
+      [1, 0, "#33e06e", 0.1, 4]
+    ]
+  }
+}

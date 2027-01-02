@@ -1,0 +1,33 @@
+{
+  "name": "Mika",
+  "styles": ["piano-pop", "pop", "funk"],
+  "fact": {
+    "en": "Born in Beirut and raised in Paris and London, he co-hosted Eurovision 2022 in Turin.",
+    "pt": "Nasceu em Beirute, cresceu em Paris e Londres e foi um dos apresentadores da Eurovisão 2022, em Turim."
+  },
+  "portugal": [
+    { "date": "2026-09-18", "place": "Parque de Santiago", "city": "Viseu", "tour": "Hyperlove Summer Tour" }
+  ],
+  "video": {
+    "id": "ecB8n37QN4g",
+    "title": "Grace Kelly",
+    "place": "BBC Radio 2 Piano Room, 2026",
+    "heading": { "en": "Grace Kelly with an orchestra, 2026", "pt": "Grace Kelly com orquestra, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#f3deb6",
+    "seed": 227,
+    "warp": 0.26,
+    "freq": 1.9,
+    "points": [
+      [0.97, 0.03, "#4fbdf0", 0.16, 5],
+      [0.78, 0.12, "#f28ac0", 0.15, 4.5],
+      [0.98, 0.22, "#ffd23a", 0.13, 5],
+      [0.7, 0.29, "#62c653", 0.13, 4.5],
+      [0.93, 0.37, "#f58a3c", 0.12, 5],
+      [0.5, 0.32, "#f7c6dc", 0.13, 3]
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Dropkick Murphys",
+  "styles": ["punk", "irish", "hard-rock"],
+  "fact": {
+    "en": "The words of “I'm Shipping Up to Boston” came from a scrap of paper the band found in the archive of Woody Guthrie, the folk singer. Martin Scorsese then used the song in The Departed.",
+    "pt": "A letra de “I'm Shipping Up to Boston” estava num pedaço de papel que a banda encontrou no arquivo do cantor folk Woody Guthrie. Depois, Martin Scorsese usou a canção em The Departed: Entre Inimigos."
+  },
+  "portugal": [
+    { "date": "2026-08-19", "place": "Vilar de Mouros", "city": "Vilar de Mouros", "festival": true }
+  ],
+  "video": {
+    "id": "Eq-P-1Z4Xxc",
+    "title": "The Big Man",
+    "place": "Warped Tour, Long Beach 2025",
+    "heading": { "en": "The Big Man at Warped Tour 2025", "pt": "The Big Man na Warped Tour 2025" }
+  },
+  "checked": "2026-12-31",
+  "look": {
+    "text": "white",
+    "base": "#04100f",
+    "seed": 1996,
+    "warp": 0.28,
+    "freq": 1.9,
+    "points": [
+      [0.8, 0.08, "#12807f", 0.2, 4],
+      [1, 0.02, "#58c4bd", 0.13, 4.5],
+      [0.98, 0.24, "#0e5f63", 0.16, 4],
+      [0.76, 0.3, "#e0162b", 0.12, 5],
+      [0.95, 0.4, "#a80f20", 0.12, 4.5],
+      [0.4, 0.3, "#0a3536", 0.2, 2]
+    ]
+  }
+}

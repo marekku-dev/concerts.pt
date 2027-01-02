@@ -1,0 +1,38 @@
+{
+  "name": "James Blunt",
+  "styles": ["soft-rock", "songwriter", "acoustic", "piano-pop"],
+  "fact": {
+    "en": "Before You're Beautiful he was a British Army officer. He served in Kosovo and stood guard at the Queen Mother's coffin.",
+    "pt": "Antes de You're Beautiful foi oficial do exército britânico. Serviu no Kosovo e esteve na guarda de honra ao caixão da Rainha-Mãe."
+  },
+  "portugal": [
+    {
+      "date": "2014-11-16",
+      "place": "Coliseu dos Recreios",
+      "city": "Lisbon",
+      "tour": "Moon Landing World Tour"
+    }
+  ],
+  "video": {
+    "id": "bDkjs1rdj_4",
+    "title": "You're Beautiful",
+    "place": "Hits Radio Live Manchester 2026",
+    "heading": { "en": "You're Beautiful in Manchester, 2026", "pt": "You're Beautiful em Manchester, 2026" }
+  },
+  "checked": "2026-12-29",
+  "look": {
+    "text": "black",
+    "base": "#c4e3f7",
+    "seed": 16,
+    "warp": 0.24,
+    "freq": 1.6,
+    "points": [
+      [0.95, 0.04, "#4fa9ec", 0.2, 4],
+      [0.74, 0.17, "#a994ea", 0.17, 4],
+      [0.97, 0.27, "#f29ac4", 0.15, 4.5],
+      [0.7, 0.36, "#f7c4dc", 0.15, 3.5],
+      [0.93, 0.42, "#ffd3a1", 0.1, 5],
+      [0.34, 0.32, "#dcd6fa", 0.2, 2]
+    ]
+  }
+}

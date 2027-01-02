@@ -1,7 +1,7 @@
 // Концерты и фестивали: /muse-lisbon-2027/, /nos-alive-2027/
-// Португалия: страница есть, если артист или фестиваль записан в facts.json.
+// Португалия: страница есть, если артист или фестиваль есть в data/artists или data/festivals.
 // Испания: у тех, кто в Португалию не едет, если известна площадка (events.mjs).
-import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
+import { SHOW_CALENDAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt, sameTour, selling } from '../events.mjs';
 import { card, festPricing, placeLink, portugalCard, poster, similarCard, spainCard, spainTourCard, thereCard, timeline } from '../blocks.mjs';
@@ -67,7 +67,7 @@ export function artistPages(l) {
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.
-            title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
+            title: e.fest ? (en ? `${e.name} ${e.year}: Line-up, Dates and Tickets` : `${e.name} ${e.year}: Cartaz, Datas e Bilhetes`)
                 : `${short}${sold || past ? '' : en ? ' – Tickets' : ' – Bilhetes'}`,
             social: short, desc: description(e, l), socialDesc: description(e, l, true),
             act: e.name, h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),

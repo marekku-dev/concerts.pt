@@ -1,62 +1,80 @@
 // Данные → события, из которых собираются все страницы, и их разметка для Google
-import { SITE, YEAR, readJSON, today } from './config.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, SITE, YEAR, readJSON, today } from './config.mjs';
+import data from './data.cjs';
 import { cityName, festivalPrice } from '../src/shared/format.js';
 import { saleEnds, saleOf } from './sale-data.mjs';
 import { BIG_TOUR } from '../src/shared/tours.js';
 import { fullDates, slugify, url } from './util.mjs';
 
 export const venues = readJSON('venues.json');
-const facts = readJSON('facts.json');
-const live = readJSON('live.json');
-const looks = readJSON('looks.json');
+export const artists = data.folder('artists');
+export const festivals = data.folder('festivals');
 const timetables = readJSON('timetables.json');
 
 // Своя страница концерта: адрес, факт, история приездов и сетлист
 const LAND = { PT: { en: 'portugal', pt: 'portugal' }, ES: { en: 'spain', pt: 'espanha' } };
 function addPage(e) {
-    e.fact = facts.artists[e.key];
+    e.fact = (artists[e.key] || {}).fact;
     // «Группа А, Группа Б»: у каждой своя история
-    e.live = e.key.split(', ').filter((n) => live[n]).map((n) => ({ name: n, ...live[n] }));
+    e.live = e.key.split(', ').filter((n) => artists[n]).map((n) => artists[n]);
     const where = (l) => (e.cities.length > 1 ? LAND[e.country][l] : slugify(cityName(e.city, l)));
-    e.slug = { en: `${slugify(e.name)}-${where('en')}-${YEAR}`, pt: `${slugify(e.name)}-${where('pt')}-${YEAR}` };
+    e.slug = { en: `${slugify(e.name)}-${where('en')}-${e.year}`, pt: `${slugify(e.name)}-${where('pt')}-${e.year}` };
 }
 
-function normalize(data, country, year = YEAR) {
-    return data.map((x) => {
+// Год последнего своего приезда: если он был давно, на карточке плашка «since 2004»
+const lastVisit = (name) => { const v = ((artists[name] || {}).portugal || []).slice(-1)[0]; return v ? Number(v.date.slice(0, 4)) : null; };
+
+// archived — прошлые годы из data/archive/: страниц у них нет, только строка в архиве
+function normalize(list, country, archived = false) {
+    return list.map((x) => {
         const fest = x.type === 'festival';
         const v = (x.venue && venues[x.venue]) || {};
         const dates = (fest ? [...new Set(x.concerts.flatMap((c) => c.dates))] : x.dates).slice().sort();
-        const f = fest && country === 'PT' ? facts.festivals[x.name] : null;
+        const f = fest && country === 'PT' && (festivals[x.name] || {}).slug ? festivals[x.name] : null;
         const e = {
-            fest, dates, country, link: x.link, concerts: x.concerts,
+            fest, dates, country, year: dates[0].slice(0, 4), link: x.link, concerts: x.concerts,
             key: fest ? x.name : x.artist, tour: x.tour || '',
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '', soldOut: x.soldOut || [], sale: saleOf(x.sale, x.link) || null, lastInPortugal: x.lastInPortugal, announced: x.announced || '', added: x.added || '',
+            pricing: x.pricing || '', soldOut: x.soldOut || [], sale: saleOf(x.sale, x.link) || null, lastInPortugal: fest || country !== 'PT' || archived ? null : lastVisit(x.artist), announced: x.announced || '', added: x.added || '',
             // Громкий концерт: арена или стадион. Поле big у концерта важнее площадки.
             big: !fest && (x.big ?? Boolean(v.big && !(x.info && x.info.hall))),
         };
         e.last = dates[dates.length - 1];
         // Свой градиент с цветами тура или фестиваля, рисует tools/mesh.py. Нет записи — карточка белая.
-        const look = looks[e.key];
+        const { look } = (fest ? festivals : artists)[e.key] || {};
         if (look) e.look = { file: slugify(e.key), text: look.text, base: look.base, row: look.row, palette: [...look.points.map((p) => p[2]), look.base] };
         e.cities = e.city.split(/ & |, /);
         // «Porto & Lisbon» с двумя датами: по одной дате на город
         e.stops = e.cities.length > 1 && e.cities.length === dates.length
             ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]], start: ((x.info || {}).starts || [])[i] })) : [{ city: e.city, dates, guide: v }];
-        if (country === 'PT' && year === YEAR) {
-            if (fest && timetables[x.name]) e.timetable = timetables[x.name];
-            if (f) e.slug = { en: `${f.slug}-${YEAR}`, pt: `${f.slug}-${YEAR}` };
-            else if (!fest && facts.artists[x.artist]) addPage(e);
+        if (country === 'PT' && !archived) {
+            if (fest && timetables[x.name] && timetables[x.name].days.some((d) => dates.includes(d.date))) e.timetable = timetables[x.name];
+            if (f) e.slug = { en: `${f.slug}-${e.year}`, pt: `${f.slug}-${e.year}` };
+            else if (!fest && (artists[x.artist] || {}).fact) addPage(e);
         }
         return e;
-    }).filter((e) => e.dates[0].startsWith(year));
+    });
 }
 
 export const pt = normalize(readJSON('concerts.json'), 'PT');
 export const es = normalize(readJSON('concerts-es.json'), 'ES');
-export const lastYear = { pt: normalize(readJSON('archive/2026.json'), 'PT', '2026'), es: normalize(readJSON('archive/2026-es.json'), 'ES', '2026') };
+// Прошлые годы: 2026.json — Португалия, 2026-es.json — Испания. Новые файлы подхватываются сами
+const old = fs.readdirSync(path.join(ROOT, 'data/archive')).filter((f) => f.endsWith('.json')).sort();
+export const archive = {
+    pt: old.filter((f) => !f.includes('-es')).flatMap((f) => normalize(readJSON(`archive/${f}`), 'PT', true)),
+    es: old.filter((f) => f.includes('-es')).flatMap((f) => normalize(readJSON(`archive/${f}`), 'ES', true)),
+};
+
+// Годы для заголовков: «2027», а когда объявят концерты следующего года — «2027–2028»
+export const span = (list) => {
+    const last = list.filter((e) => e.last >= today).map((e) => e.year).sort().pop() || YEAR;
+    return last > YEAR ? `${YEAR}–${last}` : YEAR;
+};
+export const thisYear = (list, l) => (span(list) === YEAR ? (l === 'pt' ? 'este ano' : 'this year') : (l === 'pt' ? 'este ano e no próximo' : 'this year and next'));
 
 // Большие туры по стране: пять городов и больше. В списке вместо строк — сетка городов (src/shared/card.js)
 export const bigTours = new Set(pt.filter((e) => e.slug && pt.filter((x) => x.key === e.key && x.slug).length >= BIG_TOUR).map((e) => e.key));
@@ -89,11 +107,13 @@ export function inSpain(e) {
 // «Worth the trip»: артисты, которые в этом году играют в Испании, а в Португалии нет
 function onlyInSpain() {
     const here = new Set(pt.flatMap((e) => (e.fest ? e.concerts.flatMap((c) => [...names(c.artist), ...(c.support || [])]) : names(e.key))).map((n) => n.toLowerCase()));
-    return es.filter((e) => !e.fest && e.last >= today && !names(e.key).some((n) => here.has(n.toLowerCase())));
+    return es.filter((e) => !e.fest && !names(e.key).some((n) => here.has(n.toLowerCase())));
 }
-export const trips = onlyInSpain();
+const away = onlyInSpain();
+export const trips = away.filter((e) => e.last >= today);
 // Страница есть, когда известны площадки. Факт об артисте желателен, но не обязателен.
-trips.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPage);
+// После концерта страница остаётся, как и португальские.
+away.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPage);
 
 // Кто играет и в Испании, и в Португалии: «more» ведёт на португальскую страницу, там есть «Also in Spain»
 for (const e of es.filter((x) => !x.fest && !x.slug)) {

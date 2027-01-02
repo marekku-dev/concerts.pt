@@ -1,8 +1,8 @@
 // Повторяющиеся куски страниц
-import { today } from './config.mjs';
+import { YEAR, today } from './config.mjs';
 import { T } from './strings.mjs';
 import { bigTours, selling } from './events.mjs';
-import { cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
+import { addYear, cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
 import { cardHTML, tourGrid } from '../src/shared/card.js';
 import { BIG_TOUR, allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, slugify, url } from './util.mjs';
@@ -18,7 +18,7 @@ export const card = (title, body, cls = '') => `<section class="month-group${cls
 
 // Событие в виде записи для карточки списка (src/shared/card.js)
 const listItem = (e, l) => ({
-    until: e.until, id: e.slug ? e.slug.en : `${slugify(e.key)}-${e.dates[0]}`,
+    until: e.until, year: e.year === YEAR ? '' : e.year, id: e.slug ? e.slug.en : `${slugify(e.key)}-${e.dates[0]}`,
     type: e.fest ? 'festival' : undefined, name: e.fest ? esc(e.key) : undefined, // короткое имя, как на афише
     artist: esc(e.name), nameLink: true,
     dates: e.dates, city: esc(e.city),
@@ -60,7 +60,7 @@ export const freshCard = (list, l, first = '') => {
 				<p>${x.sale ? saleTile(x.sale, l, Date.now()) : T[l].fresh}</p>
 				<h3>${x.artist}</h3>
 			</div>
-			<p>${big ? `${stops.length} ${T[l].cities}` : [...new Set(stops.map((s) => placeName(s.city, l)))].join(', ')}<br>${formatDates(x.dates, l)}</p>
+			<p>${big ? `${stops.length} ${T[l].cities}` : [...new Set(stops.map((s) => placeName(s.city, l)))].join(', ')}<br>${addYear(formatDates(x.dates, l), stops[0].year, l)}</p>
 		</a>`;
     };
     return items.length || first ? `<section class="month-group fresh">
@@ -88,29 +88,31 @@ const calm = (name) => name.replace(/\p{L}+/gu, (w) => (w === 'BBK' ? w : w === 
 const spainRow = (x, l) => ({
     artist: esc(x.festival ? calm(x.festival) : placeName(x.city, l)),
     city: esc([x.who, x.festival && x.city].filter(Boolean).join(', ')),
-    dates: x.dates, price: x.price, link: esc(x.link), look: x.look,
+    dates: x.dates, year: x.dates[0].startsWith(YEAR) ? '' : x.dates[0].slice(0, 4), price: x.price, link: esc(x.link), look: x.look,
 });
 export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => block(spainRow(x, l), l)).join('\n\t\t'), 'cards page-spain') : '');
 
 // «Worth the trip»: свёрнутая строка в конце месяца, артисты только из Испании
 const tripsRow = (list, l) => `<details class="trips">
 		<summary><span class="trips-label">${T[l].trip}</span><span class="trips-names">: ${[...new Set(list.map((e) => esc(e.name)))].join(', ')}</span></summary>
-		${groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t')}
+		${groupTours(list.map((e) => ({ ...listItem(e, l), year: '' }))).map((x) => block(x, l)).join('\n\t\t')}
 	</details>`;
 
 // Концерты карточками по месяцам: по клику раскрываются, первый предстоящий
 // раскрыт сразу. data-last нужен, чтобы прошедшие исчезали сами (src/js/cards.js).
 export function monthCards(list, l, trips = []) {
-    const items = groupTours(list.map((e) => listItem(e, l)));
+    // Год стоит в заголовке месяца, в строках он не нужен
+    const items = groupTours(list.map((e) => ({ ...listItem(e, l), year: '' })));
     const first = items.find((item) => lastDay(item) >= today);
-    const month = (iso) => parts(iso).m;
+    const month = (iso) => iso.slice(0, 7);
+    const title = (ym) => { const { y, m } = parts(`${ym}-01`); return MONTHS[l][m] + (String(y) === YEAR ? '' : ` ${y}`); };
     // Тур, который начался в апреле и кончился в мае, стоит один раз, в апреле
     const tripMonth = (e) => month(trips.filter((x) => x.key === e.key).map((x) => x.dates[0]).sort()[0]);
-    const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map(tripMonth)])].sort((a, b) => a - b);
+    const months = [...new Set([...items.map((x) => month(allDates(x)[0])), ...trips.map(tripMonth)])].sort();
     return `<div id="concerts" class="cards">
 	${months.map((m) => {
         const away = trips.filter((e) => tripMonth(e) === m);
-        return card(MONTHS[l][m], [...items.filter((x) => month(allDates(x)[0]) === m).map((x) => block(x, l, x === first)), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
+        return card(title(m), [...items.filter((x) => month(allDates(x)[0]) === m).map((x) => block(x, l, x === first)), ...(away.length ? [tripsRow(away, l)] : [])].join('\n\t\t'));
     }).join('\n\n\t')}
 	</div>`;
 }

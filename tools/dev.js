@@ -33,6 +33,16 @@ http.createServer(async (req, res) => {
         res.end(live ? await live.text() : '{}');
         return;
     }
+    // Подписка: та же функция, что на Netlify. Без BREVO_API_KEY ответит ошибкой
+    if (req.url === '/api/subscribe') {
+        let body = '';
+        for await (const part of req) body += part;
+        const { handler } = require('../netlify/functions/subscribe.js');
+        const { statusCode, headers, body: text } = await handler({ httpMethod: req.method, body });
+        res.writeHead(statusCode, headers);
+        res.end(text);
+        return;
+    }
     let file = path.join(DIST, path.normalize(decodeURIComponent(req.url.split('?')[0])));
     if (!file.startsWith(DIST)) { res.writeHead(403); res.end(); return; }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {

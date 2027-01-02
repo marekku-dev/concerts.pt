@@ -19,7 +19,7 @@ export function groupTours(data) {
             && Math.abs(parseDay(item.dates[0]) - parseDay(o.dates[o.dates.length - 1])) <= (item.bigTour ? 90 : 14) * 864e5);
         if (!same) { out.push(item); return; }
         out[out.indexOf(same)] = {
-            artist: item.artist, look: same.look, bigTour: item.bigTour,
+            artist: item.artist, look: same.look, year: same.year, bigTour: item.bigTour,
             dates: [...same.dates, ...item.dates].sort(),
             lastInPortugal: same.lastInPortugal || item.lastInPortugal,
             stops: [...(same.stops || [same]), item],

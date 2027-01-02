@@ -1,0 +1,33 @@
+{
+  "name": "Manowar",
+  "styles": ["power-metal", "epic-metal", "classic-metal", "metal"],
+  "fact": {
+    "en": "The deep voice on their first album belongs to Orson Welles. When they re-recorded it, Christopher Lee took over.",
+    "pt": "A voz grave no primeiro álbum é de Orson Welles. Quando o regravaram, o papel passou para Christopher Lee."
+  },
+  "portugal": [
+    {
+      "date": "2022-07-21",
+      "place": "Laurus Nobilis",
+      "city": "Vila Nova de Famalicão",
+      "tour": "Crushing the Enemies of Metal",
+      "festival": true
+    }
+  ],
+  "checked": "2026-12-29",
+  "look": {
+    "text": "white",
+    "base": "#0b0506",
+    "seed": 325,
+    "warp": 0.26,
+    "freq": 1.9,
+    "points": [
+      [0.77, 0.1, "#a80a1c", 0.18, 4.5],
+      [1, 0.07, "#7a0714", 0.15, 4],
+      [0.97, 0.29, "#d9a13a", 0.1, 6.5],
+      [0.69, 0.32, "#5c0813", 0.16, 3.5],
+      [0.9, 0.4, "#f1efe8", 0.07, 5.5],
+      [0.38, 0.3, "#2c0509", 0.2, 2]
+    ]
+  }
+}

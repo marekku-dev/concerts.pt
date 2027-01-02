@@ -7,20 +7,22 @@
  *   node tools/check.js week         что уже есть и чего не хватает, для большой проверки
  *   node tools/check.js new          имена, которые искать не надо: на сайте, отклонены, уже предложены
  *   node tools/check.js show "Muse"  полная запись концерта или фестиваля
+ *   node tools/check.js styles       какие стили уже есть и у кого
  *   node tools/check.js validate     ошибки в данных; запускать перед каждым коммитом
  */
 const fs = require('fs');
 const path = require('path');
+const { DATA, folder } = require('../build/data.cjs');
 
 const ROOT = path.join(__dirname, '..');
-const DATA = path.join(ROOT, 'data');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
 const plus = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 
 const venues = json('venues.json');
-const facts = json('facts.json');
-const live = json('live.json');
+const artists = folder('artists');
+const festivals = folder('festivals');
+const artist = (n) => artists[n] || {};
 const timetables = json('timetables.json');
 const lists = { PT: json('concerts.json'), ES: json('concerts-es.json') };
 const isFest = (x) => x.type === 'festival';
@@ -33,9 +35,9 @@ const upcoming = (c) => lists[c].filter((x) => last(x) >= today);
 
 function due(days) {
     // Назавтра после концерта нужна новая сборка: страница станет страницей прошедшего
-    const happened = lists.PT.filter((x) => !isFest(x) && facts.artists[x.artist] && last(x) < today && last(x) >= plus(-7)
-        && x.artist.split(', ').some((n) => !((live[n] || {}).portugal || []).some((v) => v.date === last(x))));
-    if (happened.length) console.log(`# Уже прошли: дописать приезд (live.json, portugal) и опубликовать\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
+    const happened = lists.PT.filter((x) => !isFest(x) && artist(x.artist).fact && last(x) < today && last(x) >= plus(-7)
+        && x.artist.split(', ').some((n) => !(artist(n).portugal || []).some((v) => v.date === last(x))));
+    if (happened.length) console.log(`# Уже прошли: дописать приезд (файл артиста, portugal) и опубликовать\n${happened.map((x) => `${span(x)} ${name(x)} | ${place(x)}`).join('\n')}\n\n# Ближайшие`);
     const till = plus(days);
     // Часы по сценам ищем и показываем за неделю до фестиваля. Опубликованные потом меняются.
     const fests = lists.PT.filter((x) => isFest(x) && last(x) >= today && dates(x)[0] <= plus(7)
@@ -64,22 +66,21 @@ function week() {
     const say = (title, arr) => console.log(`\n# ${title}\n${arr.map((x) => `${dates(x)[0]} ${name(x)} | ${x.link}`).join('\n') || 'всё заполнено'}`);
     say('Нет времени начала (ближайшие 3 месяца)', soon.filter((x) => !x.info || !x.info.start));
     say('Есть время, но нет ожидаемого конца', soon.filter((x) => x.info && x.info.start && !(x.info.expected || {}).end));
-    say('Нет живого видео (live.json)', pt.filter((x) => x.artist && x.artist.split(', ').some((n) => !(live[n] || {}).video)));
-    say('Нет истории приездов (live.json)', pt.filter((x) => facts.artists[x.artist] && x.artist.split(', ').some((n) => !(live[n] || {}).portugal)));
+    say('Нет живого видео', pt.filter((x) => x.artist && x.artist.split(', ').some((n) => !artist(n).video)));
+    say('Нет истории приездов', pt.filter((x) => artist(x.artist).fact && x.artist.split(', ').some((n) => !artist(n).portugal)));
     say('Нет цены', pt.filter((x) => !x.price));
     const here = new Set(upcoming('PT').flatMap((x) => (isFest(x) ? x.concerts.flatMap((a) => [a.artist, ...(a.support || [])]) : x.artist.split(', '))));
     const trips = upcoming('ES').filter((x) => !isFest(x) && !here.has(x.artist));
     const stops = (x) => [x.venue, ...(x.venues || [])].filter(Boolean);
     say('Нет «как добраться» (venues.json)', [...upcoming('PT'), ...trips].filter((x) => stops(x).some((v) => !venues[v].getThere)));
     say('Испания, «worth the trip»: нет площадки, поэтому нет и страницы', trips.filter((x) => !x.venue && !x.venues));
-    say('Испания, «worth the trip»: нет цены, факта или истории приездов', trips.filter((x) => !x.price || !facts.artists[x.artist] || !live[x.artist]));
-    const looks = json('looks.json');
-    say('Нет обложки (looks.json), сказать Марку', [...upcoming('PT'), ...upcoming('ES')].filter((x) => !looks[name(x)] && !(isFest(x) ? false : x.artist.split(', ').some((n) => looks[n]))));
-    say('Нет факта, поэтому нет и страницы', pt.filter((x) => !facts.artists[x.artist]));
+    say('Испания, «worth the trip»: нет цены, факта или истории приездов', trips.filter((x) => !x.price || !artist(x.artist).fact || !artist(x.artist).portugal));
+    say('Нет обложки (look), сказать Марку', [...upcoming('PT'), ...upcoming('ES')].filter((x) => (isFest(x) ? !(festivals[x.name] || {}).look : !artist(x.artist).look && !x.artist.split(', ').some((n) => artist(n).look))));
+    say('Нет факта, поэтому нет и страницы', pt.filter((x) => !artist(x.artist).fact));
 }
 
 function known() {
-    const doc = fs.readFileSync(path.join(ROOT, 'docs/check.md'), 'utf8');
+    const doc = fs.readFileSync(path.join(ROOT, 'docs/criteria.md'), 'utf8');
     for (const c of ['PT', 'ES']) console.log(`# ${c}, на сайте\n${[...new Set(upcoming(c).map((x) => `${name(x)} (${x.city || (venues[x.venue] || {}).city || '?'})`))].join(', ')}`);
     console.log('\n# Не предлагать');
     for (const l of doc.split('\n')) if (/^\*\*(Марк отказался|Видел и пока)/.test(l)) console.log(l);
@@ -87,10 +88,17 @@ function known() {
     for (const [n, x] of Object.entries(json('seen.json'))) console.log(`${x.on} ${n}: ${x.what}`);
 }
 
+// Какие стили уже есть: новое слово ни с кем не совпадёт
+function stylesUsed() {
+    const all = {};
+    for (const a of Object.values(artists)) for (const s of a.styles || []) (all[s] = all[s] || []).push(a.name);
+    for (const s of Object.keys(all).sort()) console.log(`${s}: ${all[s].join(', ')}`);
+}
+
 function show(q) {
-    for (const c of ['PT', 'ES']) for (const x of upcoming(c)) {
-        if (name(x).toLowerCase().includes(q.toLowerCase())) console.log(c, JSON.stringify(x, null, 2));
-    }
+    const hit = (n) => n.toLowerCase().includes(q.toLowerCase());
+    for (const c of ['PT', 'ES']) for (const x of upcoming(c)) if (hit(name(x))) console.log(c, JSON.stringify(x, null, 2));
+    for (const a of Object.values({ ...artists, ...festivals })) if (hit(a.name)) console.log('файл', JSON.stringify({ ...a, look: a.look ? 'есть' : 'нет' }, null, 2));
 }
 
 function validate() {
@@ -134,20 +142,19 @@ function validate() {
             if (x.ticketNote && (!x.ticketNote.en || !x.ticketNote.pt)) bad('ticketNote неполный');
         }
     }
-    for (const [n, f] of Object.entries(facts.artists)) if (!f.en || !f.pt) errors.push(`facts ${n}: нужны en и pt`);
-    for (const [n, a] of Object.entries(live)) {
+    for (const [n, a] of Object.entries(artists)) {
+        const bad = (m) => errors.push(`data/artists, ${n}: ${m}`);
         const visits = a.portugal || [];
-        if (visits.some((v, k) => !day(v.date) || !v.place || !v.city || (k && v.date < visits[k - 1].date))) errors.push(`live ${n}: приезды с ошибкой или не по порядку`);
-        if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
-        if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) errors.push(`live ${n}: видео неполное`);
+        if (a.fact && (!a.fact.en || !a.fact.pt)) bad('факту нужны en и pt');
+        if (visits.some((v, k) => !day(v.date) || !v.place || !v.city || (k && v.date < visits[k - 1].date))) bad('приезды с ошибкой или не по порядку');
+        if (visits.some((v) => v.date > a.checked)) bad('будущий концерт среди прошлых');
+        if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) bad('видео неполное');
+        if ((a.styles || []).length > 4) bad('не больше четырёх стилей');
     }
-    // Стили: без них артист не попадёт в «Similar artists»
-    const styles = json('styles.json');
     for (const c of ['PT', 'ES']) {
         const acts = new Set(upcoming(c).flatMap((x) => (isFest(x) ? x.concerts.map((a) => a.artist.replace(/^.*?: /, '')) : [x.artist])).flatMap((s) => s.split(', ')));
-        for (const n of acts) if (!(styles[n] || []).length) console.log(`Не ошибка: у ${n} нет стилей (styles.json), он не попадёт в «Similar artists»`);
+        for (const n of acts) if (!(artist(n).styles || []).length) console.log(`Не ошибка: у ${n} нет styles, он не попадёт в «Similar artists»`);
     }
-    for (const [n, t] of Object.entries(styles)) if (t.length > 4) errors.push(`styles ${n}: не больше четырёх стилей`);
     // Расписания фестивалей
     const mins = (t) => { const [h, m] = t.split(':').map(Number); return (h < 8 ? h + 24 : h) * 60 + m; };
     for (const [n, t] of Object.entries(timetables)) {
@@ -184,5 +191,6 @@ if (cmd === 'due') due(Number(arg) || 28);
 else if (cmd === 'week') week();
 else if (cmd === 'new') known();
 else if (cmd === 'show' && arg) show(arg);
+else if (cmd === 'styles') stylesUsed();
 else if (cmd === 'validate') validate();
-else { console.error('Команды: due [дней] | new | week | show "имя" | validate'); process.exit(1); }
+else { console.error('Команды: due [дней] | new | week | show "имя" | styles | validate'); process.exit(1); }
