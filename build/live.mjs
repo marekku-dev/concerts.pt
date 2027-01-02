@@ -26,7 +26,7 @@ export const lastTime = (e, l) => {
 };
 
 // Заголовок видео переносится перед местом: «Ordinary / at the BRIT Awards 2026»
-const byPlace = (s) => s.replace(/ ((?:at|in|on|with|from|em|no|na|nos|nesta|com|de) .+)$/, ' <span>$1</span>');
+const byPlace = (s) => s.replace(/ ((?:at|in|on|with|from|em|no|na|nos|nesta|com|de) .+)$/, (_, place) => ` <span>${place.replace(/ (?=\d{4}$)/, '&nbsp;')}</span>`);
 
 // Живое видео с официального канала. До нажатия с YouTube ничего не грузится:
 // показываем градиент артиста, плеер вставляет src/js/video.js. Без JS это ссылка.

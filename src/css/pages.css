@@ -398,6 +398,8 @@
 
 .video .month-heading span {
 	display: inline-block;
+	font: inherit;
+	letter-spacing: inherit;
 }
 
 .video.black .month-heading {
