@@ -113,6 +113,11 @@
     "name": "LAV — Lisboa ao Vivo",
     "city": "Lisbon",
     "mapLink": "https://maps.app.goo.gl/6rMSUbVD1ssz9CaA6",
+    "page": "lav-lisboa-ao-vivo",
+    "agenda": {
+      "en": "https://lisboaaovivo.com/agenda/",
+      "pt": "https://lisboaaovivo.com/agenda/"
+    },
     "getThere": {
       "en": "Buses 718 and 728 stop nearby. The 728 runs along the river between Santa Apolónia and Oriente, and both have a metro station.",
       "pt": "Os autocarros 718 e 728 param perto. O 728 segue junto ao rio entre Santa Apolónia e Oriente, ambas com metro."
@@ -236,6 +241,11 @@
     "name": "Coliseu Porto Ageas",
     "city": "Porto",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+Porto+Ageas",
+    "page": "coliseu-porto",
+    "agenda": {
+      "en": "https://www.coliseu.pt/agenda",
+      "pt": "https://www.coliseu.pt/agenda"
+    },
     "getThere": {
       "en": "Metro to Bolhão, then about 5 minutes on foot.",
       "pt": "Metro até Bolhão e depois cerca de 5 minutos a pé."
