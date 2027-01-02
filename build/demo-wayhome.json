@@ -7,12 +7,15 @@
     },
     "lines": [
       {
-        "to": "Aliados",
+        "to": {
+          "en": "Bus to city",
+          "pt": "Autocarro para o centro"
+        },
         "mode": "bus",
         "price": "€2.50",
         "by": {
-          "en": "city centre, shuttle every 10 min",
-          "pt": "centro, autocarro especial a cada 10 min"
+          "en": "to Aliados, every 10 min",
+          "pt": "até Aliados, a cada 10 min"
         },
         "from": {
           "en": "from the park side",
@@ -22,12 +25,15 @@
         "last": "20:00–00:00"
       },
       {
-        "to": "Campanhã",
+        "to": {
+          "en": "Bus to trains",
+          "pt": "Autocarro para o comboio"
+        },
         "mode": "bus",
         "price": "€2.50",
         "by": {
-          "en": "train station, shuttle every 22 min",
-          "pt": "comboios, autocarro especial a cada 22 min"
+          "en": "to Campanhã station, every 22 min",
+          "pt": "até Campanhã, a cada 22 min"
         },
         "from": {
           "en": "from the sea side",
@@ -41,18 +47,18 @@
       },
       {
         "to": {
-          "en": "Aliados by the river",
-          "pt": "Aliados pela marginal"
+          "en": "Bus 1M",
+          "pt": "Autocarro 1M"
         },
         "mode": "bus",
         "price": "€2.50",
         "by": {
-          "en": "bus 1M every 15 min",
-          "pt": "autocarro 1M a cada 15 min"
+          "en": "to Aliados by the river, every 15 min",
+          "pt": "até Aliados, a cada 15 min"
         },
         "from": {
           "en": "from the sea side",
-          "pt": "do lado do mar"
+          "pt": "do lado do mar, pela marginal"
         },
         "hours": {
           "en": "all night",
@@ -60,12 +66,12 @@
         }
       },
       {
-        "to": "Trindade",
+        "to": "Metro",
         "mode": "metro",
         "price": "€1.85",
         "by": {
-          "en": "city centre, metro line A",
-          "pt": "centro, metro, linha A"
+          "en": "line A to Trindade, city centre",
+          "pt": "linha A até à Trindade, no centro"
         },
         "from": {
           "en": "Matosinhos Sul, 10 min on foot",
@@ -276,12 +282,15 @@
     },
     "lines": [
       {
-        "to": "Cais do Sodré",
+        "to": {
+          "en": "Train to Lisbon",
+          "pt": "Comboio para Lisboa"
+        },
         "mode": "train",
         "price": "€1.50",
         "by": {
-          "en": "city centre, train",
-          "pt": "centro, comboio"
+          "en": "to Cais do Sodré",
+          "pt": "até ao Cais do Sodré"
         },
         "from": {
           "en": "01:45, 02:15, 02:30, then every 30 min",
@@ -293,15 +302,18 @@
         }
       },
       {
-        "to": "Cascais",
+        "to": {
+          "en": "Train to Cascais",
+          "pt": "Comboio para Cascais"
+        },
         "mode": "train",
         "price": {
           "en": "up to €2.55",
           "pt": "até €2.55"
         },
         "by": {
-          "en": "train, all stops on the way",
-          "pt": "comboio, com todas as paragens"
+          "en": "all stops on the way",
+          "pt": "com todas as paragens"
         },
         "from": {
           "en": "02:00, 02:15, 02:30, then every 30 min",
@@ -313,14 +325,20 @@
         }
       },
       {
-        "to": "Santa Apolónia",
+        "to": {
+          "en": "Bus J",
+          "pt": "Autocarro J"
+        },
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "bus J",
-          "pt": "autocarro especial J"
+          "en": "to Santa Apolónia",
+          "pt": "até Santa Apolónia"
         },
-        "from": "Belém, Alcântara, Santos, Cais do Sodré",
+        "from": {
+          "en": "via Belém, Alcântara",
+          "pt": "por Belém, Alcântara"
+        },
         "hours": "00:00–04:00",
         "last": {
           "en": "until 03:00",
@@ -328,12 +346,15 @@
         }
       },
       {
-        "to": "Marquês de Pombal",
+        "to": {
+          "en": "Bus K",
+          "pt": "Autocarro K"
+        },
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "bus K",
-          "pt": "autocarro especial K"
+          "en": "to Marquês de Pombal",
+          "pt": "até ao Marquês de Pombal"
         },
         "from": {
           "en": "via Amoreiras",
@@ -346,14 +367,20 @@
         }
       },
       {
-        "to": "Oriente",
+        "to": {
+          "en": "Bus L",
+          "pt": "Autocarro L"
+        },
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "bus L",
-          "pt": "autocarro especial L"
+          "en": "to Oriente",
+          "pt": "até ao Oriente"
         },
-        "from": "Benfica, Campo Grande",
+        "from": {
+          "en": "via Benfica, Campo Grande",
+          "pt": "por Benfica, Campo Grande"
+        },
         "hours": "00:00–04:00",
         "last": {
           "en": "until 03:00",
@@ -572,14 +599,14 @@
     "lines": [
       {
         "to": {
-          "en": "Lisbon",
-          "pt": "Lisboa"
+          "en": "Bus to Lisbon",
+          "pt": "Autocarro para Lisboa"
         },
         "mode": "bus",
         "price": "€2.55",
         "by": {
-          "en": "bus instead of the night train",
-          "pt": "autocarro em vez do comboio da noite"
+          "en": "instead of the night train",
+          "pt": "em vez do comboio da noite"
         },
         "from": {
           "en": "change to the train in Caxias",
@@ -727,26 +754,29 @@
     },
     "lines": [
       {
-        "to": "Aliados",
+        "to": {
+          "en": "Bus to city",
+          "pt": "Autocarro para o centro"
+        },
         "mode": "bus",
         "price": {
           "en": "Free",
           "pt": "Grátis"
         },
         "by": {
-          "en": "city centre, every 8 min from midnight",
-          "pt": "centro, a cada 8 min a partir da meia-noite"
+          "en": "to Aliados, every 8 min from midnight",
+          "pt": "até Aliados, pela Casa da Música"
         },
         "from": {
           "en": "stops at Casa da Música",
-          "pt": "com paragem na Casa da Música"
+          "pt": "a cada 8 min a partir da meia-noite"
         },
         "hours": "23:00–03:00"
       },
       {
         "to": {
-          "en": "Car parks",
-          "pt": "Parques"
+          "en": "Bus to car parks",
+          "pt": "Autocarro para os parques"
         },
         "mode": "bus",
         "price": {
@@ -764,15 +794,18 @@
         "hours": "23:00–03:00"
       },
       {
-        "to": "MAR Shopping",
+        "to": {
+          "en": "Bus to mall",
+          "pt": "Autocarro para o shopping"
+        },
         "mode": "bus",
         "price": {
           "en": "Free",
           "pt": "Grátis"
         },
         "by": {
-          "en": "every 7 min",
-          "pt": "a cada 7 min"
+          "en": "to MAR Shopping, every 7 min",
+          "pt": "até ao MAR Shopping, a cada 7 min"
         },
         "from": {
           "en": "straight to the car park",
@@ -1011,8 +1044,8 @@
     "lines": [
       {
         "to": {
-          "en": "Town",
-          "pt": "Vila"
+          "en": "Bus to town",
+          "pt": "Autocarro para a vila"
         },
         "mode": "bus",
         "price": {
@@ -1020,8 +1053,8 @@
           "pt": "Grátis"
         },
         "by": {
-          "en": "free shuttle, or 900 m on foot",
-          "pt": "autocarro gratuito, ou 900 m a pé"
+          "en": "or 900 m on foot",
+          "pt": "ou 900 m a pé"
         },
         "from": {
           "en": "car parks and coaches are here",
@@ -1034,8 +1067,8 @@
       },
       {
         "to": {
-          "en": "Campsite",
-          "pt": "Campismo"
+          "en": "Bus to campsite",
+          "pt": "Autocarro para o campismo"
         },
         "mode": "bus",
         "price": {
@@ -1043,13 +1076,10 @@
           "pt": "Grátis"
         },
         "by": {
-          "en": "across the river",
-          "pt": "do outro lado do rio"
+          "en": "across the river, or a short walk",
+          "pt": "do outro lado do rio, ou a pé"
         },
-        "from": {
-          "en": "same shuttle, or a short walk",
-          "pt": "o mesmo autocarro, ou poucos passos"
-        },
+        "from": "",
         "hours": {
           "en": "until 23:00",
           "pt": "até às 23:00"

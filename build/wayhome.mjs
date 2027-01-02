@@ -76,7 +76,7 @@ export function homeCard(home, look, l) {
     const rows = home.lines.map((x, i) => `<li style="--line: ${paints[i].on}">${icon(x.mode)}
 				<div class="home-to"><b>${say(x.to)}</b><b>${say(x.price)}</b></div>
 				${row(say(x.by), `<b>${say(x.hours)}</b>`)}
-				${row(say(x.from), x.last ? `${say(home.lastDay)} ${say(x.last)}` : '')}
+				${x.from || x.last ? row(say(x.from), x.last ? `${say(home.lastDay)} ${say(x.last)}` : '') : ''}
 			</li>`).join('\n\t\t\t');
     return card(t.title, `${wayMap(home.map, paints, say, t.map)}
 		<ul class="home-lines">

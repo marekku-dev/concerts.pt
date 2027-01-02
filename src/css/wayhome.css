@@ -118,6 +118,7 @@
 
 .home-lines li {
 	position: relative;
+	min-height: 42px; /* значок выше двух строк */
 	padding-left: 46px;
 }
 
