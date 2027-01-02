@@ -8,6 +8,7 @@ import { allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, slugify, url } from './util.mjs';
 import { saleStage } from './sale-data.mjs';
 import { saleTile } from './sale.mjs';
+import { whole } from './typograph.mjs';
 
 // Белая карточка с серым заголовком
 export const card = (title, body, cls = '') => `<section class="month-group${cls && ' ' + cls}">
@@ -96,8 +97,8 @@ export const thereCard = (places, l) => {
 
 // Площадка на обложке: ссылка только на свою страницу. Карта стоит ниже, в «Getting there»,
 // а если этого блока нет (туры по Испании), ссылка на карту остаётся здесь.
-export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
-    : map && !(v && v.getThere) ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
+export const placeLink = (text, v, map, l, always) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
+    : map && (always || !(v && v.getThere)) ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
 
 // График вечера: отрезки «двери, разогрев, артист», толстый отрезок — сам артист.
 // Имя стоит над отрезком, под ним время начала, у правого края всегда конец вечера.
@@ -105,27 +106,36 @@ export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, 
 // info.expected (set, end) — оценка по setlist.fm, выводится со знаком «~».
 export function timeline(e, l, past) {
     const { doors, start, support, expected = {} } = e.info;
-    if (!start) return '';
+    // Расписания ещё нет: та же линия, но пунктиром, и порядок вечера без времени.
+    // В туре, где начало уже написано у каждого города, она не нужна.
+    const soon = !start;
+    if (soon && (past || e.stops.some((s) => s.start))) return '';
     const min = (t) => { const [h, m] = t.split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
-    const name = e.fest ? T[l].music : e.name;
+    const { name } = e;
     const parts = [
-        doors && { name: T[l].doors, at: doors },
+        // Без времени двери можно опустить: двум именам разогрева нужна вся половина
+        (doors || (soon && !(support && support.length > 1))) && { name: T[l].doors, at: doors },
         support && { name: support.join(', ') || T[l].opener, at: start },
         support ? { name, at: expected.set, about: true, main: true } : { name, at: start, main: true },
     ].filter(Boolean);
-    const first = clock(parts[0].at, l);
+    const first = parts[0].at ? clock(parts[0].at, l) : '';
     // «6 pm, 7:30, ~9:15, ~11 pm»: am/pm в середине пишем только у ровных часов («8 pm»)
     const time = (p, i) => {
         const t = clock(p.at, l);
         return (p.about ? '~' : '') + (i && t.slice(-3) === first.slice(-3) ? t.replace(/(:\d\d) [ap]m$/, '$1') : t).replace(' ', '&nbsp;');
     };
-    const cols = parts.map((p, i) => {
+    const long = parts.map((p, i) => {
         const to = i < parts.length - 1 ? parts[i + 1].at : expected.end;
-        return `minmax(${p.main ? 'var(--last)' : 'min-content'}, ${p.at && to ? min(to) - min(p.at) : p.main ? 100 : 75}fr)`;
+        return p.at && to ? min(to) - min(p.at) : p.main ? 100 : 75;
     });
-    const end = expected.end ? `~${clock(expected.end, l).replace(' ', '&nbsp;')}` : past ? '' : `${T[l].end} <span>${T[l].tba}</span>`;
-    return `<ol class="timeline" style="grid-template-columns: ${cols.join(' ')}">
-			${parts.map((p, i) => `<li${p.main ? ' class="main"' : ''}><span>${esc(p.name)}</span>${p.at ? ` <time>${time(p, i)}</time>` : ''}</li>`).join('\n\t\t\t')}${end ? `\n\t\t\t<li class="end"${expected.end ? ` title="${T[l].end}"` : ''}>${end}</li>` : ''}
+    // Артист выходит примерно в середине вечера — ставим его ровно под «Where», в сетку
+    // карточки. Выходит заметно раньше (первая треть) — оставляем честную длину.
+    const all = long.reduce((a, b) => a + b);
+    const grid = parts.length > 1 && 1 - long[long.length - 1] / all > 1 / 3;
+    const cols = long.map((n, i) => (grid && parts[i].main ? 'var(--half)' : `minmax(min-content, ${n}fr)`));
+    const end = soon ? '' : expected.end ? `~${clock(expected.end, l).replace(' ', '&nbsp;')}` : past ? '' : `${T[l].end} <span>${T[l].tba}</span>`;
+    return `<ol class="timeline${soon ? ' soon' : ''}" style="grid-template-columns: ${cols.join(' ')}">
+			${parts.map((p, i) => `<li${p.main ? ' class="main"' : ''}><span>${esc(p.name)}</span>${p.at ? ` <time>${time(p, i)}</time>` : soon && !i ? ` <time>${T[l].timesTba}</time>` : ''}</li>`).join('\n\t\t\t')}${end ? `\n\t\t\t<li class="end"${expected.end ? ` title="${T[l].end}"` : ''}>${end}</li>` : ''}
 		</ol>`;
 }
 
@@ -134,7 +144,10 @@ export function timeline(e, l, past) {
 const SHOWN = 3;
 export function poster(days, l) {
     const all = days.reduce((n, d) => n + d.heads.length + d.rest.length, 0);
-    const join = (names, tail = '') => names.map((x, i) => `<span>${i < names.length - 1 ? `${esc(x)},` : tail ? esc(x).replace(/\S+$/, (w) => `<span class="poster-end">${w} ${tail}</span>`) : esc(x)}</span>`).join(' ');
+    const join = (names, tail = '') => names.map((name, i) => {
+        const x = esc(name.split(': ').map(whole).join(': '));
+        return `<span>${i < names.length - 1 ? `${x},` : tail ? x.replace(/\S+$/, (w) => `<span class="poster-end">${w} ${tail}</span>`) : x}</span>`;
+    }).join(' ');
     const html = days.map(({ heads, rest, dates }) => {
         const more = rest.length > SHOWN + 1 ? rest.slice(SHOWN) : [];
         const shown = rest.slice(0, rest.length - more.length);

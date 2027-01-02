@@ -83,7 +83,7 @@ if (ON_SITE) {
         const title = (card && !card.closest('.page-spain') && card.querySelector('h3')) || document.querySelector('h1');
         const name = title.querySelector('a') || title;
         gtag('event', 'ticket_click', {
-            concert: (name.firstChild ? name.firstChild.textContent : '').trim(),
+            concert: (name.firstChild ? name.firstChild.textContent : '').replace(/\u00a0/g, ' ').replace(/’/g, "'").trim(),
             seller: new URL(link.href).hostname.replace(/^www\./, ''),
         });
     });

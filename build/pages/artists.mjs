@@ -34,15 +34,16 @@ export function artistPages(l) {
         const price = priceText(e.price, l);
         const sold = e.price === 'Sold out';
         const cell = (k, v) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`;
-        const whereHtml = (city) => placeLink(esc([e.venue, cityName(city, l)].filter(Boolean).join(', ')), e.guide, e.map, l);
+        const whereHtml = (city) => placeLink(esc([e.venue, e.venue.includes(cityName(city, l)) ? '' : cityName(city, l)].filter(Boolean).join(', ')), e.guide, e.map, l);
+        // В туре по городам ссылки на карту либо у всех залов, либо ни у одного
+        const maps = multi && e.stops.some((s) => s.guide && !s.guide.page && !s.guide.getThere);
         const rows = [
-            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${placeLink(esc(s.guide.name), s.guide, s.guide.mapLink, l)}` : '') + (s.start ? `<br>${clock(s.start, l)}` : '')))
+            ...(multi ? e.stops.map((s) => cell(esc(cityName(s.city, l)), esc(fullDates(s.dates, l)) + (s.guide ? `<br>${placeLink(esc(s.guide.name), s.guide, s.guide.mapLink, l, maps)}` : '') + (s.start ? `<br>${clock(s.start, l)}` : '')))
                 : [cell(e.dates.length > 1 ? T[l].dates : T[l].date, esc(when)), cell(T[l].place, whereHtml(e.city))]),
-            // Разогрев уже объявлен, а времени ещё нет: графика вечера не будет, пишем строкой
-            e.info.support && !e.info.start ? cell(T[l].opener, esc(e.info.support.join(', '))) : '',
         ].filter(Boolean).join('\n\t\t\t');
-        const evening = timeline(e, l, past);
-        const label = `${T[l].tickets}${price ? ` <span>${esc(price)}</span>` : ''}`;
+        const evening = e.fest ? '' : timeline(e, l, past);
+        // У фестиваля цены по дням стоят под кнопкой, на самой кнопке их не повторяем
+        const label = `${T[l].tickets}${price && !(e.fest && e.pricing) ? ` <span>${esc(price)}</span>` : ''}`;
         const onSale = !past && !sold && selling(e);
         const button = past ? '' : onSale ? saleButton(e.sale, l, Date.now()) : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
         const lineup = e.fest ? poster(e.concerts.map((c) => ({ heads: c.artist.split(', '), rest: c.support || [], dates: c.dates })), l) : '';
@@ -72,7 +73,7 @@ export function artistPages(l) {
             title: e.fest ? (en ? `${e.name} ${YEAR}: Line-up, Dates and Tickets` : `${e.name} ${YEAR}: Cartaz, Datas e Bilhetes`)
                 : `${short}${sold || past ? '' : en ? ' – Tickets' : ' – Bilhetes'}`,
             social: short, desc: description(e, l), socialDesc: description(e, l, true),
-            h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
+            act: e.name, h1: e.fest ? e.name : (en ? `${e.name} in ${where}` : `${e.name} ${multi ? 'em' : inn} ${where}`),
             crumbs: abroad ? [{ name: land, href: url(l, en ? 'spain' : 'espanha') }] : area ? [{ name: area.name[l], href: url(l, area.slug[l]) }] : [],
             // Дата и место стоят сразу под заголовком, поэтому вводной строки нет
             intro: past ? T[l].past : '', under: e.fest ? `${esc(when)}<br>${whereHtml(e.city)}` : '', tour: e.tour[l] || e.tour, look: e.look,

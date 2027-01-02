@@ -140,7 +140,7 @@
 
 /* График вечера: имя, отрезок, время начала. Толстый отрезок — выступление артиста */
 .timeline {
-	--last: 156px;
+	--half: calc(50% - 6px); /* колонка «Where» в .page-facts dl */
 	position: relative;
 	display: grid;
 	column-gap: 3px;
@@ -155,11 +155,16 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
+	min-width: 60px; /* «5:30 pm» не касается следующего времени */
 	padding-bottom: 36px;
 }
 
 .timeline li > span {
-	padding-right: 8px;
+	padding-right: 4px;
+}
+
+.timeline li:has(+ .main) > span {
+	padding-right: 0;
 }
 
 .timeline li::before {
@@ -180,6 +185,16 @@
 
 .timeline li.main > span {
 	color: #000;
+}
+
+/* Времени ещё нет — линия пунктиром */
+.timeline.soon li::before {
+	-webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
+	mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
+}
+
+.timeline.soon time {
+	color: #b3b3b3;
 }
 
 .timeline time {
@@ -597,6 +612,7 @@
 
 .mesh dt,
 .mesh .timeline span,
+.mesh .timeline.soon time,
 .mesh .page-note,
 .mesh .intro {
 	color: var(--soft);

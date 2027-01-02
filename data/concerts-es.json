@@ -40,6 +40,7 @@
   },
   {
     "artist": "aespa",
+    "tour": "Live Tour – SYNK : COMPLæXITY",
     "dates": [
       "2027-01-31"
     ],
@@ -56,6 +57,7 @@
   },
   {
     "artist": "The Warning",
+    "tour": "Everything’s Falling World Tour",
     "dates": [
       "2027-03-09",
       "2027-03-10"
@@ -79,6 +81,7 @@
   },
   {
     "artist": "Manowar",
+    "tour": "Kings of Metal Fighting the World Tour",
     "dates": [
       "2027-03-18",
       "2027-03-20",
@@ -105,6 +108,7 @@
   },
   {
     "artist": "Tash Sultana",
+    "tour": "Return to the Roots",
     "dates": [
       "2027-03-31"
     ],
@@ -160,6 +164,7 @@
   },
   {
     "artist": "Scorpions",
+    "tour": "Love, Peace & Rock ’n’ Roll",
     "dates": [
       "2027-04-29",
       "2027-05-02",
@@ -189,6 +194,7 @@
   },
   {
     "artist": "Olivia Rodrigo",
+    "tour": "The Unraveled Tour",
     "dates": [
       "2027-05-01",
       "2027-05-02",
@@ -210,6 +216,7 @@
   },
   {
     "artist": "Hilary Duff",
+    "tour": "The Lucky Me Tour",
     "dates": [
       "2027-05-07"
     ],
@@ -256,6 +263,7 @@
   },
   {
     "artist": "Fall Out Boy",
+    "tour": "Twilight of the Punks",
     "dates": [
       "2027-05-23"
     ],
@@ -276,6 +284,7 @@
   },
   {
     "artist": "Gracie Abrams",
+    "tour": "The Look at My Life Tour",
     "dates": [
       "2027-05-27",
       "2027-05-28"
@@ -435,12 +444,13 @@
   },
   {
     "artist": "Queens of the Stone Age",
+    "tour": "Perfecth World Tour",
     "dates": [
       "2027-06-16",
       "2027-06-20",
       "2027-06-21"
     ],
-    "price": "",
+    "price": "€62.50+",
     "link": "https://www.ticketmaster.es/artist/queens-of-the-stone-age-entradas/11221",
     "festival": null,
     "city": "Bilbao, Sevilla & Valencia",
@@ -874,7 +884,7 @@
     "dates": [
       "2027-07-09"
     ],
-    "price": "",
+    "price": "€88.10...108.10",
     "link": "https://poble-espanyol.com/en/activities/concerts/",
     "festival": null,
     "city": "Barcelona",
@@ -884,6 +894,7 @@
   },
   {
     "artist": "Oasis",
+    "tour": "Live ’27",
     "dates": [
       "2027-07-10",
       "2027-07-11"
@@ -898,6 +909,7 @@
   },
   {
     "artist": "Harry Styles",
+    "tour": "Together, Together",
     "dates": [
       "2027-07-30",
       "2027-07-31",
