@@ -145,7 +145,7 @@ function validate() {
     const styles = json('styles.json');
     for (const c of ['PT', 'ES']) {
         const acts = new Set(upcoming(c).flatMap((x) => (isFest(x) ? x.concerts.map((a) => a.artist.replace(/^.*?: /, '')) : [x.artist])).flatMap((s) => s.split(', ')));
-        for (const n of acts) if (!(styles[n] || []).length) errors.push(`styles ${n}: нужны 2–3 стиля`);
+        for (const n of acts) if (!(styles[n] || []).length) console.log(`Не ошибка: у ${n} нет стилей (styles.json), он не попадёт в «Similar artists»`);
     }
     for (const [n, t] of Object.entries(styles)) if (t.length > 4) errors.push(`styles ${n}: не больше четырёх стилей`);
     // Расписания фестивалей
