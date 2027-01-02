@@ -9,6 +9,7 @@ import { similar } from '../similar.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
+import { homeCard } from '../wayhome.mjs';
 import { soonCard, timetableCard } from '../timetable.mjs';
 import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
@@ -67,9 +68,11 @@ export function artistPages(l) {
         const tour = abroad ? spainTourCard(sameTour(e), inSpain(e).filter((x) => x.festival), l) : portugalCard(sameTour(e), l);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
-        const there = thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l);
+        // У фестиваля со схемой дорога домой стоит в своей карточке, после расписания
+        const home = e.wayHome ? homeCard(e.wayHome, e.look, l, Number(e.year)) : '';
+        const there = thereCard(multi ? e.stops.map((s) => s.guide) : [home ? { ...e.guide, getHome: '' } : e.guide], l);
         const body = past ? [setlistCard(e, l, true), fact, videoCard(e, l), thanks, tour, also]
-            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), tour, abroad ? '' : spainCard(inSpain(e), l), also];
+            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), home, fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), tour, abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.

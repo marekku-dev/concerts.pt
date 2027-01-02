@@ -56,9 +56,9 @@
 ## Порядок блоков
 
 - **Концерт:** обложка, Good to know, Getting there, сетлист (свёрнут), видео, Also in Portugal, Also in Spain, Similar artists.
-- **Фестиваль:** обложка с афишей (все артисты), Getting there, Timetable, Good to know, Similar artists.
+- **Фестиваль:** обложка с афишей (все артисты), Getting there, Timetable, Getting home (схема), Good to know, Similar artists.
 - **Прошедший:** обложка, What they played, Good to know, видео, Were you there, другие города, Similar artists.
 
 ## Не возвращать
 
-«Also around then», страница тура, переключатель PT/ES, хлебные крошки, карты выезда с больших арен, список вещей с собой, офлайн-страница. Скрыто, пока Марк думает: «I'm going», «add to calendar», карта и выезд с фестиваля.
+«Also around then», страница тура, переключатель PT/ES, хлебные крошки, карты выезда с больших арен, список вещей с собой, офлайн-страница. Скрыто, пока Марк думает: «I'm going», «add to calendar».

@@ -12,6 +12,7 @@ export const venues = readJSON('venues.json');
 export const artists = data.folder('artists');
 export const festivals = data.folder('festivals');
 const timetables = readJSON('timetables.json');
+const wayhome = readJSON('wayhome.json');
 
 // Своя страница концерта: адрес, факт, история приездов и сетлист
 const LAND = { PT: { en: 'portugal', pt: 'portugal' }, ES: { en: 'spain', pt: 'espanha' } };
@@ -53,6 +54,7 @@ function normalize(list, country, archived = false) {
             ? e.cities.map((c, i) => ({ city: c, dates: [dates[i]], guide: venues[(x.venues || [])[i]], start: ((x.info || {}).starts || [])[i] })) : [{ city: e.city, dates, guide: v }];
         if (country === 'PT' && !archived) {
             if (fest && timetables[x.name] && timetables[x.name].days.some((d) => dates.includes(d.date))) e.timetable = timetables[x.name];
+            if (fest && wayhome[x.name]) e.wayHome = wayhome[x.name];
             if (f) e.slug = { en: `${f.slug}-${e.year}`, pt: `${f.slug}-${e.year}` };
             else if (!fest && (artists[x.artist] || {}).fact) addPage(e);
         }

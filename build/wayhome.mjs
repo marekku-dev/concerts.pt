@@ -6,8 +6,8 @@ import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Getting home', map: 'Map of the ways home from the festival' },
-    pt: { title: 'Regresso', map: 'Mapa dos caminhos de regresso do festival' },
+    en: { title: 'Getting home', map: 'Map of the ways home from the festival', old: 'Last year’s routes. The new ones come out closer to the festival.' },
+    pt: { title: 'Regresso', map: 'Mapa dos caminhos de regresso do festival', old: 'Percursos do ano passado. Os novos saem mais perto do festival.' },
 };
 
 // Скругление-сквиркл: угол линии заменяем дугой суперэллипса. Кривизна у неё нарастает
@@ -68,7 +68,8 @@ function wayMap(m, paints, say, label) {
 const icons = {};
 const icon = (mode) => (icons[mode] ||= `<svg aria-hidden="true" viewBox="19 47 110 110" fill-rule="evenodd">${[...readFileSync(new URL(`./transport/${mode}.svg`, import.meta.url), 'utf8').matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => `<path d="${m[1]}"/>`).join('')}</svg>`);
 
-export function homeCard(home, look, l) {
+// year — год самого фестиваля: данные старше него — под заголовком подпись, что это прошлый год
+export function homeCard(home, look, l, year = home.year) {
     const t = W[l];
     const say = (x) => esc(String(x !== null && typeof x === 'object' ? x[l] : x));
     const paints = stageColors(look ? look.palette : [], home.lines.length);
@@ -78,8 +79,9 @@ export function homeCard(home, look, l) {
 				${row(say(x.by), `<b>${say(x.hours)}</b>`)}
 				${x.from || x.last ? row(say(x.from), x.last ? `${say(home.lastDay)} ${say(x.last)}` : '') : ''}
 			</li>`).join('\n\t\t\t');
-    return card(t.title, `${wayMap(home.map, paints, say, t.map)}
+    return card(t.title, `${home.year < year ? `<p>${t.old}</p>
+		` : ''}${wayMap(home.map, paints, say, t.map)}
 		<ul class="home-lines">
 			${rows}
-		</ul>`, 'home-card');
+		</ul>`, 'page-fact home-card');
 }

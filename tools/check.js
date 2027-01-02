@@ -24,6 +24,7 @@ const artists = folder('artists');
 const festivals = folder('festivals');
 const artist = (n) => artists[n] || {};
 const timetables = json('timetables.json');
+const wayhome = json('wayhome.json');
 const lists = { PT: json('concerts.json'), ES: json('concerts-es.json') };
 const isFest = (x) => x.type === 'festival';
 const name = (x) => x.name || x.artist;
@@ -155,6 +156,14 @@ function validate() {
     for (const c of ['PT', 'ES']) {
         const acts = new Set(upcoming(c).flatMap((x) => (isFest(x) ? x.concerts.map((a) => a.artist.replace(/^.*?: /, '')) : [x.artist])).flatMap((s) => s.split(', ')));
         for (const n of acts) if (!(artist(n).styles || []).length) console.log(`Не ошибка: у ${n} нет styles, он не попадёт в «Similar artists»`);
+    }
+    // Схемы дороги домой
+    for (const [n, h] of Object.entries(wayhome)) {
+        const bad = (m) => errors.push(`wayhome ${n}: ${m}`);
+        if (!lists.PT.some((x) => isFest(x) && name(x) === n)) bad('нет такого фестиваля в concerts.json');
+        if (!Number.isInteger(h.year)) bad('нет года данных year');
+        if (!/^https?:\/\//.test(h.source || '')) bad('нет ссылки source');
+        for (const b of h.map.badges) if (!h.lines[b.line]) bad(`плашка без линии ${b.line}`);
     }
     // Расписания фестивалей
     const mins = (t) => { const [h, m] = t.split(':').map(Number); return (h < 8 ? h + 24 : h) * 60 + m; };

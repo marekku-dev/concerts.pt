@@ -53,7 +53,7 @@ function around(old) {
 
 export function demoPage() {
     const table = read('demo-timetable.json')['PRIMAVERA PORTO 2026'];
-    const homes = read('demo-wayhome.json');
+    const homes = read('../data/wayhome.json');
     for (const d of DEMOS.filter((x) => x.live || process.env.DEMO)) {
         const e = pt.find((x) => x.key === d.key);
         const { getHome, ...guide } = e.guide; // дорога домой теперь в своей карточке

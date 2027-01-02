@@ -1,5 +1,6 @@
 {
   "PRIMAVERA PORTO": {
+    "year": 2026,
     "source": "https://www.primaverasound.com/pt/porto/how-to-arrive-primavera-sound-oporto",
     "from": {
       "en": "Buses leave from Praça Cidade Salvador, the roundabout by the entrance.",
@@ -275,6 +276,7 @@
     }
   },
   "NOS ALIVE": {
+    "year": 2026,
     "source": "https://nosalive.com/en/how-to-get/",
     "from": {
       "en": "Trains leave from Algés station, the shuttles from the Docapesca car park by the exit.",
@@ -591,6 +593,7 @@
     }
   },
   "Ageas Cooljazz": {
+    "year": 2026,
     "source": "https://www.cp.pt/pt/detalhe-aviso/linha-cascais-8-marco",
     "from": {
       "en": "Cascais station is about 15 minutes on foot.",
@@ -747,6 +750,7 @@
     }
   },
   "MEO MARÉS": {
+    "year": 2026,
     "source": "https://stcp.pt/en/news/meo-mares-features-a-special,-free-transport-service-provided-by-stcp.",
     "from": {
       "en": "The shuttles are free and leave from the Praia do Aterro stop by the festival.",
@@ -1036,6 +1040,7 @@
     }
   },
   "VODAFONE": {
+    "year": 2026,
     "source": "https://www.nit.pt/cultura/musica/horarios-campismo-e-proibicoes-guia-essencial-para-sobreviver-no-paredes-de-coura",
     "from": {
       "en": "One free shuttle joins the town, the entrance and the campsite. You need the festival wristband.",
