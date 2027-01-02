@@ -24,7 +24,7 @@ const cities = (l, city) => `<nav class="cities" aria-label="${l === 'pt' ? 'Cid
     ['all', l === 'pt' ? 'Todos' : 'All', url(l)], ['lisbon', AREAS.lisbon.name[l], url(l, AREAS.lisbon.slug[l])], ['porto', AREAS.porto.name[l], url(l, AREAS.porto.slug[l])],
 ].map(([id, name, href]) => (id === city ? `<span aria-current="page">${name}</span>` : `<a href="${href}">${name}</a>`)).join('')}</nav>`;
 
-export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, tour, under, look, facts, body, events, graph: extra = [], index = true, image, picture, city }) {
+export function page(l, slugs, { title, social = title, desc, socialDesc = desc, h1, crumbs = [], intro, more, tour, under, look, facts, body, events, graph: extra = [], index = true, image, picture, city }) {
     const self = url(l, slugs[l]);
     const alt = url(l === 'pt' ? 'en' : 'pt', slugs[l === 'pt' ? 'en' : 'pt']);
     const home = !slugs[l]; // на главной нет «назад», а в меню нет ссылки на саму себя
@@ -76,7 +76,8 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 		<h1>${esc(h1)}</h1>${tour ? `
 		<p class="tour">${esc(tour)}</p>` : ''}${under ? `
 		<p class="tour">${under}</p>` : ''}${intro ? `
-		<p class="intro">${esc(intro)}</p>` : ''}${facts ? `
+		<p class="intro">${esc(intro)}</p>` : ''}${more ? `
+		<p class="page-more">${more}</p>` : ''}${facts ? `
 		<div class="page-facts">
 		${facts}
 		</div>` : ''}

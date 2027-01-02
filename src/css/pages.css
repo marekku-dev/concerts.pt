@@ -516,6 +516,20 @@
 	text-underline-offset: 3px;
 }
 
+/* Площадка: ссылка на официальную афишу под вступлением */
+.page-intro:has(.page-more) {
+	padding-bottom: 14px;
+}
+
+.page-intro .page-more {
+	margin-top: 20px;
+	text-align: left;
+}
+
+.page-intro .page-more a {
+	color: inherit;
+}
+
 .page-links a {
 	text-underline-offset: 3px;
 }

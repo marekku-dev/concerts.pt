@@ -5,9 +5,9 @@
     "city": "Lisbon",
     "mapLink": "https://maps.app.goo.gl/vvR1N8ZzNcv9KBbu7",
     "page": "meo-arena",
-    "about": {
-      "en": "Portugal's biggest arena, for up to 20,000 people, by the river in Parque das Nações. Smaller shows play its second hall, Sala Tejo.",
-      "pt": "A maior arena de Portugal, para até 20 mil pessoas, junto ao rio no Parque das Nações. Os concertos mais pequenos são na Sala Tejo."
+    "agenda": {
+      "en": "https://arena.meo.pt/en/agenda/",
+      "pt": "https://arena.meo.pt/agenda/"
     },
     "getThere": {
       "en": "Metro to Oriente on the red line, then about 400 metres on foot. Trains stop at the same station.",
@@ -92,9 +92,9 @@
     "city": "Lisbon",
     "mapLink": "https://maps.app.goo.gl/HWdtB82jZUyvj7B38",
     "page": "campo-pequeno",
-    "about": {
-      "en": "A round brick bullring from 1892 in the middle of Lisbon, now with a roof and a busy concert calendar.",
-      "pt": "Uma praça de touros redonda, em tijolo, de 1892, no centro de Lisboa, hoje com cobertura e muitos concertos."
+    "agenda": {
+      "en": "https://www.sagrescampopequeno.pt/en/calendar",
+      "pt": "https://www.sagrescampopequeno.pt/pt/agenda"
     },
     "getThere": {
       "en": "Metro to Campo Pequeno on the yellow line. The station is right outside.",
@@ -142,9 +142,9 @@
     "city": "Lisbon",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Coliseu+dos+Recreios+Lisboa",
     "page": "coliseu-dos-recreios",
-    "about": {
-      "en": "Also called Coliseu de Lisboa: a round hall from 1890, a few steps from Rossio.",
-      "pt": "Também conhecido como Coliseu de Lisboa: uma sala redonda de 1890, a dois passos do Rossio."
+    "agenda": {
+      "en": "https://www.coliseulisboa.com/programacao",
+      "pt": "https://www.coliseulisboa.com/programacao"
     },
     "getThere": {
       "en": "Metro to Restauradores on the blue line or Rossio on the green line, then a few minutes on foot.",
@@ -223,9 +223,9 @@
     "city": "Porto",
     "mapLink": "https://www.google.com/maps/search/?api=1&query=Super+Bock+Arena+Pavilh%C3%A3o+Rosa+Mota+Porto",
     "page": "super-bock-arena",
-    "about": {
-      "en": "Porto's domed arena in the Palácio de Cristal gardens, also known as Pavilhão Rosa Mota. Up to 8,000 people.",
-      "pt": "A arena com cúpula do Porto, nos jardins do Palácio de Cristal, também conhecida como Pavilhão Rosa Mota. Até 8 mil pessoas."
+    "agenda": {
+      "en": "https://www.superbockarena.pt/en/agenda/",
+      "pt": "https://www.superbockarena.pt/agenda/"
     },
     "getThere": {
       "en": "Metro to Casa da Música or Carolina Michaëlis, then walk. Several STCP buses stop closer, including 200, 201, 207, 208 and 501. The underground car park has 453 spaces.",
