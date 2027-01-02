@@ -60,12 +60,11 @@ function nightsHTML(stop, l) {
 }
 
 // Большой тур: сетка городов. Ячейка ведёт на страницу города, распроданные приглушены и зачёркнуты
-function bigTourHTML(item, l) {
-    return `
-            <div class="detail"><div class="tour-grid">${item.stops.map((s) => `
+export const tourGrid = (stops, l) => `<div class="tour-grid">${stops.map((s) => `
                 <a href="${s.page}" class="tour-link${s.price === 'Sold out' ? ` sold" title="${CARD[l].soldOut}` : ''}"><span>${nightsHTML(s, l)}</span> ${placeName(s.city, l).replace(/^Santa Maria/, 'S.\u00a0Maria').replace(/ (d[aeo]s?) /g, ' $1\u00a0')}</a>`).join('')}
-            </div></div>`;
-}
+            </div>`;
+const bigTourHTML = (item, l) => `
+            <div class="detail">${tourGrid(item.stops, l)}</div>`;
 
 // Внутренняя разметка карточки. Детали всегда в DOM —
 // их появление/скрытие анимируется через CSS по классу .expanded

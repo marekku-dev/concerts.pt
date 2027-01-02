@@ -3,8 +3,8 @@ import { today } from './config.mjs';
 import { T } from './strings.mjs';
 import { bigTours, selling } from './events.mjs';
 import { cityName, formatDates, MONTHS, parts, placeName } from '../src/shared/format.js';
-import { cardHTML } from '../src/shared/card.js';
-import { allDates, groupTours } from '../src/shared/tours.js';
+import { cardHTML, tourGrid } from '../src/shared/card.js';
+import { BIG_TOUR, allDates, groupTours } from '../src/shared/tours.js';
 import { clock, esc, slugify, url } from './util.mjs';
 import { saleStage } from './sale-data.mjs';
 import { saleTile } from './sale.mjs';
@@ -55,6 +55,14 @@ export const freshCard = (list, l, first = '') => {
     return items.length || first ? `<section class="month-group fresh">
 		${first}${items.map(tile).join('\n\t\t')}${items.some((x) => x.sale) ? '\n\t\t<script type="module" src="/js/sale.js"></script>' : ''}
 	</section>` : '';
+};
+
+// Остальные города того же тура в Португалии: пара строк, как «Also in Spain»,
+// а у большого тура сетка, как в его карточке на главной. Ведут на страницы городов.
+export const portugalCard = (list, l) => {
+    const stops = list.map((e) => listItem(e, l));
+    return stops.length ? card(T[l].alsoPortugal, stops.length + 1 >= BIG_TOUR ? tourGrid(stops, l)
+        : stops.map((x) => block({ ...x, artist: esc(placeName(x.city, l)), city: '', lastInPortugal: null, announced: '' }, l)).join('\n\t\t'), 'cards page-portugal') : '';
 };
 
 // Даты того же артиста в Испании: карточка на город или фестиваль.
