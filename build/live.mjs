@@ -43,16 +43,16 @@ export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w,
 // Обычно он свёрнут: не все хотят знать заранее, что будет.
 // После концерта (past) — сетлист того самого вечера, сразу раскрытый.
 export const setlistCard = (e, l, past) => (e.fest ? [] : e.key.split(', ')).map((name, k, all) => {
-    const title = `<h2 class="month-heading">${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}</h2>`;
-    const link = (data, text) => `<a data-source${data} href="https://www.setlist.fm" target="_blank" rel="noopener">${text}</a>`;
-    const songs = `<div data-parts data-encore="${T[l].encore}"></div>`;
+    const title = `<h2 class="month-heading">${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}${past ? '' : `<span data-from="${all.length > 1 ? ', ' : T[l].from}"></span>`}</h2>`;
+    // Ссылка на источник обязательна по условиям setlist.fm, стоит сразу под песнями
+    const songs = `<div data-parts data-encore="${T[l].encore}"></div>
+			<p class="setlist-from"><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>`;
     return `<section class="month-group page-setlist" data-setlist="${slugify(name)}"${past ? ` data-dates="${e.dates.join(' ')}"` : ''} hidden>
 		${past ? `${title}
 		${songs}` : `<details>
 			<summary>${title}<span class="closed">${T[l].showSongs}</span><span class="opened">${T[l].hideSongs}</span></summary>
 			${songs}
 		</details>`}
-		<p class="setlist-from">${past ? '' : link(' data-from', '')}${link('', 'setlist.fm')}</p>
 		<script type="module" src="/js/setlist.js"></script>
 	</section>`;
 }).join('\n\n\t');

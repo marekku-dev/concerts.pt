@@ -303,7 +303,7 @@
 
 .page-calendar a,
 .setlist-from a,
-.page-setlist summary span {
+.page-setlist summary > span {
 	color: #b3b3b3;
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
@@ -410,6 +410,7 @@
 /* Сетлист: у каждой песни номер и деление, жирное деление — начало новой части */
 .page-setlist summary {
 	display: flex;
+	gap: 12px;
 	justify-content: space-between;
 	align-items: baseline;
 	list-style: none;
@@ -484,9 +485,16 @@
 	background: #000;
 }
 
+.page-setlist summary > span {
+	flex: none;
+}
+
+.page-setlist h2 span {
+	font: inherit;
+	letter-spacing: inherit;
+}
+
 .event .setlist-from {
-	display: flex;
-	justify-content: space-between;
 	padding: 6px 0 0;
 }
 
@@ -610,7 +618,7 @@
 
 	.page-calendar a:hover,
 	.setlist-from a:hover,
-	.page-setlist summary:hover span,
+	.page-setlist summary:hover > span,
 	.page-more a:hover {
 		color: #000;
 	}

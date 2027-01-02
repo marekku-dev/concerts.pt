@@ -21,7 +21,7 @@ export function venuePages(l) {
         const area = areaOf(v.city);
         const list = atVenue(v).filter((e) => e.last >= today);
         page(l, { en: v.page, pt: v.page }, {
-            title: en ? `${v.name} Concerts ${YEAR}: Dates, Prices and Tickets` : `Concertos ${v.name} ${YEAR}: Datas, Preços e Bilhetes`,
+            title: en ? `${v.name} Concerts ${YEAR}: Dates, Prices and Tickets` : `${v.name}: Agenda de Concertos Internacionais ${YEAR}`,
             desc: en ? `Major international concerts at ${v.name}, ${cityName(v.city, l)}, in ${YEAR}: ${topNames(list)}. Dates, prices, tickets and how to get there.`
                 : `Grandes concertos internacionais em ${YEAR}: ${v.name}, ${cityName(v.city, l)}. ${topNames(list)}. Datas, preços, bilhetes e como chegar.`,
             h1: v.name, picture: { date: `${en ? 'Concerts' : 'Concertos'} ${YEAR}`, city: cityName(v.city, l) }, crumbs: [{ name: area.name[l], href: url(l, area.slug[l]) }], intro: v.about[l],

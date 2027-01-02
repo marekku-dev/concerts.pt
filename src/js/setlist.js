@@ -39,7 +39,12 @@ function show(card, s) {
         return made;
     }));
     const place = card.querySelector('[data-from]');
-    if (place) place.textContent = `${s.city}, ${when(s.date, { day: 'numeric', month: 'long' })}`;
+    // «Setlist from Zurich, Dec 8»: день и месяц не разрываем
+    if (place) {
+        const month = when(s.date, { month: 'short' }).replace('.', '');
+        const day = Number(s.date.slice(8));
+        place.textContent = `${place.dataset.from}${s.city}, ${lang === 'pt-PT' ? `${day}\u00a0${month}` : `${month}\u00a0${day}`}`;
+    }
     card.querySelectorAll('[data-source]').forEach((a) => { a.href = s.url; });
     card.hidden = false;
 }
