@@ -39,7 +39,7 @@ function normalize(list, country, archived = false) {
             name: f ? f.title : fest ? x.name : x.artist,
             city: x.city || v.city || '', venue: v.name ? v.name + (x.info && x.info.hall ? `, ${x.info.hall}` : '') : '', guide: v, info: x.info || {}, note: x.ticketNote || null, map: x.mapLink || v.mapLink || '',
             price: fest ? festivalPrice(x.pricing) : x.price || '',
-            pricing: x.pricing || '', soldOut: x.soldOut || [], sale: saleOf(x.sale, x.link) || null, lastInPortugal: fest || country !== 'PT' || archived ? null : lastVisit(x.artist), announced: x.announced || '', added: x.added || '',
+            pricing: x.pricing || '', soldOut: x.soldOut || [], links: x.links || {}, sale: saleOf(x.sale, x.link) || null, lastInPortugal: fest || country !== 'PT' || archived ? null : lastVisit(x.artist), announced: x.announced || '', added: x.added || '',
             // Громкий концерт: арена или стадион. Поле big у концерта важнее площадки.
             big: !fest && (x.big ?? Boolean(v.big && !(x.info && x.info.hall))),
         };

@@ -4,7 +4,7 @@
 import { SHOW_CALENDAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inSpain, pt, sameTour, selling } from '../events.mjs';
-import { card, festPricing, placeLink, portugalCard, poster, similarCard, spainCard, spainTourCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, nightButtons, placeLink, portugalCard, poster, similarCard, spainCard, spainTourCard, thereCard, timeline } from '../blocks.mjs';
 import { similar } from '../similar.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
@@ -46,7 +46,12 @@ export function artistPages(l) {
         // У фестиваля цены по дням стоят под кнопкой, на самой кнопке их не повторяем
         const label = `${T[l].tickets}${price && !(e.fest && e.pricing) ? ` <span>${esc(price)}</span>` : ''}`;
         const onSale = !past && !sold && selling(e);
-        const button = past ? '' : onSale ? saleButton(e.sale, l, Date.now()) : sold ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(e.link)}" target="_blank" rel="noopener">${label}</a>`;
+        const nights = past || sold || onSale ? '' : nightButtons(e, l);
+        // Остался один вечер: ведём прямо на него, а если он распродан — так и пишем
+        const left = e.dates.filter((d) => d >= today);
+        const gone = sold || (!e.fest && left.length > 0 && left.every((d) => e.soldOut.includes(d)));
+        const link = (left.length === 1 && e.links[left[0]]) || e.link;
+        const button = past ? '' : nights || (onSale ? saleButton(e.sale, l, Date.now()) : gone ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>`);
         const lineup = e.fest ? poster(e.concerts.map((c) => ({ heads: c.artist.split(', '), rest: c.support || [], dates: c.dates })), l) : '';
         const know = [e.fact && e.fact[l] ? `<p>${esc(e.fact[l])}</p>` : '', past ? '' : lastTime(e, l)].filter(Boolean).join('\n\t\t');
         const fact = know ? card(T[l].know, know, 'page-fact page-know') : '';
@@ -54,9 +59,10 @@ export function artistPages(l) {
         // данные остаются в concerts.json, место на странице ещё не выбрано.
         const small = past ? [] : [
             e.fest && e.pricing ? `${esc(festPricing(e.pricing, l))}.` : '',
+            nights && price ? esc(price) : '', // на кнопках вечеров цены нет, она общая
             e.note ? esc(e.note[l]) : '',
         ].filter(Boolean);
-        const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
+        const note = small.length ? `<p class="page-note">${small.join(nights ? '<br>' : ' ')}</p>` : '';
         const also = similarCard(similar(e), abroad ? es : pt, l);
         const tour = abroad ? spainTourCard(sameTour(e), inSpain(e).filter((x) => x.festival), l) : portugalCard(sameTour(e), l);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше

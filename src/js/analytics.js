@@ -76,7 +76,7 @@ if (ON_SITE) {
 
     // Клики по билетам: какой концерт и какой продавец
     document.addEventListener('click', (e) => {
-        const link = e.target.closest('.ticket-link, .page-button');
+        const link = e.target.closest('.ticket-link, a.page-button');
         if (!link || !loaded || choice !== 'yes') return;
         const card = link.closest('.concert, .festival-block');
         // В карточках «Also in Spain» заголовок — город, артист в заголовке страницы

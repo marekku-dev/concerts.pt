@@ -322,6 +322,24 @@
 	color: var(--label);
 }
 
+/* Вечера одного города: кнопка на каждый, число колонок ставит сборка */
+.page-nights {
+	display: grid;
+	grid-template-columns: repeat(var(--cols), 1fr);
+	gap: 4px;
+	margin-top: 16px;
+}
+
+.page-nights .page-button {
+	margin: 0;
+	padding: 9px 4px;
+}
+
+.page-nights .page-button span {
+	display: block;
+	margin: 0;
+}
+
 .page-note {
 	margin: 10px 0 0;
 	color: var(--note);
@@ -673,9 +691,14 @@
 	color: var(--price);
 }
 
-.mesh .page-button.sold {
+.mesh .page-button.sold,
+.mesh .page-button.sold span {
 	background: var(--line);
 	color: var(--ink);
+}
+
+.mesh .page-button.sold span {
+	background: none;
 }
 
 @media (hover: hover) {

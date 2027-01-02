@@ -437,11 +437,6 @@
     "info": {
       "start": "21:30"
     },
-    "ticketNote": {
-      "checked": "2026-12-31",
-      "en": "April 20 and 22 are sold out.",
-      "pt": "Os dias 20 e 22 de abril estão esgotados."
-    },
     "soldOut": [
       "2027-04-20",
       "2027-04-22"
@@ -537,11 +532,6 @@
     "info": {
       "start": "21:30"
     },
-    "ticketNote": {
-      "checked": "2026-12-31",
-      "en": "April 30 and May 1 are sold out.",
-      "pt": "Os dias 30 de abril e 1 de maio estão esgotados."
-    },
     "soldOut": [
       "2027-04-30",
       "2027-05-01"
@@ -598,9 +588,12 @@
     },
     "ticketNote": {
       "checked": "2026-12-30",
-      "en": "May 27 is sold out. For May 28 there were still restricted-view seats and VIP packages.",
-      "pt": "O dia 27 de maio está esgotado. Para 28 de maio ainda havia lugares com visibilidade restrita e pacotes VIP."
-    }
+      "en": "May 28 still had VIP packages and restricted-view seats.",
+      "pt": "Para 28 de maio ainda havia lugares com visibilidade restrita e pacotes VIP."
+    },
+    "soldOut": [
+      "2027-05-27"
+    ]
   },
   {
     "type": "festival",
