@@ -59,7 +59,7 @@ export function artistPages(l) {
         // данные остаются в concerts.json, место на странице ещё не выбрано.
         const small = past ? [] : [
             e.fest && e.pricing ? `${esc(festPricing(e.pricing, l))}.` : '',
-            nights && price ? esc(price) : '', // на кнопках вечеров цены нет, она общая
+            nights && price ? esc(T[l].ticketsAt(price)) : '', // на кнопках вечеров цены нет, она общая
             e.note ? esc(e.note[l]) : '',
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(nights ? '<br>' : ' ')}</p>` : '';
