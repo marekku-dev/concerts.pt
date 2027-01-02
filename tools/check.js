@@ -141,6 +141,13 @@ function validate() {
         if (visits.some((v) => v.date > a.checked)) errors.push(`live ${n}: будущий концерт среди прошлых`);
         if (a.video && (!/^[\w-]{11}$/.test(a.video.id) || !a.video.title)) errors.push(`live ${n}: видео неполное`);
     }
+    // Стили: без них артист не попадёт в «Similar artists»
+    const styles = json('styles.json');
+    for (const c of ['PT', 'ES']) {
+        const acts = new Set(upcoming(c).flatMap((x) => (isFest(x) ? x.concerts.map((a) => a.artist.replace(/^.*?: /, '')) : [x.artist])).flatMap((s) => s.split(', ')));
+        for (const n of acts) if (!(styles[n] || []).length) errors.push(`styles ${n}: нужны 2–3 стиля`);
+    }
+    for (const [n, t] of Object.entries(styles)) if (t.length > 4) errors.push(`styles ${n}: не больше четырёх стилей`);
     // Расписания фестивалей
     const mins = (t) => { const [h, m] = t.split(':').map(Number); return (h < 8 ? h + 24 : h) * 60 + m; };
     for (const [n, t] of Object.entries(timetables)) {

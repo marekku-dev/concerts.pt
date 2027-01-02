@@ -1,6 +1,6 @@
 /* Страницы городов, месяцев, артистов и Испании (build/). Поверх main.css. */
 .page-intro {
-	padding-bottom: 32px;
+	padding-bottom: 14px;
 }
 
 /* Ссылки назад в сером поле над карточкой */
@@ -539,10 +539,6 @@
 }
 
 /* Площадка: ссылка на официальную афишу под вступлением */
-.page-intro:has(.page-more) {
-	padding-bottom: 14px;
-}
-
 .page-intro .page-more {
 	margin-top: 20px;
 	text-align: left;

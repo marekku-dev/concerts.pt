@@ -4,7 +4,8 @@
 import { SHOW_CALENDAR, YEAR, today } from '../config.mjs';
 import { T } from '../strings.mjs';
 import { es, inPortugal, inSpain, pt, selling } from '../events.mjs';
-import { card, festPricing, nearCard, placeLink, portugalCard, poster, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { card, festPricing, placeLink, portugalCard, poster, similarCard, spainCard, thereCard, timeline } from '../blocks.mjs';
+import { similar } from '../similar.mjs';
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
@@ -56,16 +57,11 @@ export function artistPages(l) {
             e.note ? esc(e.note[l]) : '',
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(' ')}</p>` : '';
-        const t0 = Date.parse(e.dates[0]);
-        // Четыре ближайших по дате артиста. Тур по разным городам — один артист, одна строка
-        const rest = (abroad ? es.filter((x) => !x.fest) : pt).filter((x) => x !== e && x.last >= today).sort((a, b) => Math.abs(Date.parse(a.dates[0]) - t0) - Math.abs(Date.parse(b.dates[0]) - t0));
-        const who = [...new Set(rest.map((x) => x.key))].slice(0, 4);
-        const near = rest.filter((x, i) => who.includes(x.key) && rest.findIndex((y) => y.key === x.key) === i).sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : 1));
-        const also = nearCard(near, l, past ? T[l].comingUp : undefined);
+        const also = similarCard(similar(e), abroad ? es : pt, l);
         // Назавтра после концерта страница меняется: что сыграли, видео, что дальше
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
         const there = thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l);
-        const body = past ? [setlistCard(e, l, true), videoCard(e, l), fact, thanks, portugalCard(inPortugal(e), l), also]
+        const body = past ? [setlistCard(e, l, true), fact, videoCard(e, l), thanks, portugalCard(inPortugal(e), l), also]
             : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), portugalCard(inPortugal(e), l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {

@@ -33,7 +33,18 @@ const listItem = (e, l) => ({
 const lastDay = (item) => allDates(item).pop();
 const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} ${item.id || item.stops ? `data-id="${(item.stops || [item]).map((s) => s.id).join(' ')}" ` : ''}data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
 
-// Карточка с соседними концертами на странице концерта
+// Похожие артисты (build/similar.mjs). Артист с фестиваля — обычная строка, фестиваль виден в раскрытой.
+// Тур — одна строка со всеми его городами.
+export const similarCard = (list, all, l) => {
+    const rows = list.flatMap((x) => (x.e.fest ? [{
+        ...listItem(x.e, l), type: undefined, name: undefined, concerts: undefined, pricing: undefined,
+        artist: esc(x.name), dates: x.dates, lastInPortugal: null,
+        city: esc([x.e.name === x.e.name.toUpperCase() ? calm(x.e.name) : x.e.name, x.e.name.includes(placeName(x.e.city, l)) ? '' : placeName(x.e.city, l)].filter(Boolean).join(', ')),
+    }] : all.filter((y) => !y.fest && y.key === x.e.key && y.last >= today).map((y) => listItem(y, l))));
+    return rows.length ? card(T[l].similar, groupTours(rows).map((x) => block(x, l)).join('\n\t\t'), 'cards page-similar') : '';
+};
+
+// Карточка с соседними концертами, осталась у демо-страницы фестиваля
 export const nearCard = (list, l, title = T[l].also) => (list.length ? card(title, groupTours(list.map((e) => listItem(e, l))).map((x) => block(x, l)).join('\n\t\t'), 'cards') : '');
 
 // Недавно объявленные концерты над списком: две белые плитки, ведут на страницу концерта.
@@ -67,7 +78,7 @@ export const portugalCard = (list, l) => {
 
 // Даты того же артиста в Испании: карточка на город или фестиваль.
 // Имя артиста пишем, только если из двух групп едет одна.
-const calm = (name) => name.replace(/\p{L}+/gu, (w) => w[0] + w.slice(1).toLowerCase());
+const calm = (name) => name.replace(/\p{L}+/gu, (w) => (w === 'BBK' ? w : w === 'DO' ? 'do' : w[0] + w.slice(1).toLowerCase()));
 export const spainCard = (list, l) => (list.length ? card(T[l].alsoSpain, list.map((x) => block({
     artist: esc(x.festival ? calm(x.festival) : placeName(x.city, l)),
     city: esc([x.who, x.festival && x.city].filter(Boolean).join(', ')),
