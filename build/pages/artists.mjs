@@ -8,7 +8,7 @@ import { card, festPricing, nearCard, placeLink, poster, spainCard, thereCard, t
 import { calendar } from '../calendar.mjs';
 import { lastTime, setlistCard, videoCard } from '../live.mjs';
 import { page } from '../layout.mjs';
-import { timetableCard } from '../timetable.mjs';
+import { soonCard, timetableCard } from '../timetable.mjs';
 import { description } from '../meta.mjs';
 import { ogImage } from '../og.mjs';
 import { cityName, formatDates, placeName, prepPt, priceText } from '../../src/shared/format.js';
@@ -66,7 +66,7 @@ export function artistPages(l) {
         const thanks = card(T[l].wereYou, `<p>${T[l].wereYouText} <a href="https://patreon.com/concerts_pt" target="_blank" rel="noopener">Patreon</a>.</p>`, 'page-fact page-thanks');
         const there = thereCard(multi ? e.stops.map((s) => s.guide) : [e.guide], l);
         const body = past ? [setlistCard(e, l, true), videoCard(e, l), fact, thanks, also]
-            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.timetable ? [there, timetableCard(e.timetable, e.look, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
+            : [onSale ? saleCards(e.sale, l, Date.now()) : '', ...(e.fest ? [there, e.timetable ? timetableCard(e.timetable, e.look, l) : soonCard(e, l), fact] : [fact, there]), setlistCard(e, l), videoCard(e, l), abroad ? '' : spainCard(inSpain(e), l), also];
         const short = e.fest ? `${e.name}, ${e.name.includes(place) ? '' : `${place}, `}${when}` : `${e.name} ${en ? 'in' : multi ? 'em' : innFound} ${found}, ${when}`;
         page(l, e.slug, {
             // В чате только имя, город и дата. Для поиска добавляем слово, по которому ищут билеты.

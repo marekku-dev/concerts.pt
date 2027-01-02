@@ -6,8 +6,8 @@ import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Timetable', all: 'all stages', less: 'less', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
-    pt: { title: 'Horários', all: 'mais palcos', less: 'menos', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
+    en: { title: 'Timetable', all: 'all stages', less: 'less', soon: 'Stages and set times come out closer to the festival. Come back on the day to see who’s on now and what’s next.', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+    pt: { title: 'Horários', all: 'mais palcos', less: 'menos', soon: 'Os palcos e as horas são anunciados mais perto do festival. Volte no próprio dia para ver quem está a tocar e quem vem a seguir.', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
 };
 
 // Минуты от полуночи дня фестиваля: 01:00 — ещё тот же вечер, 1500
@@ -34,13 +34,39 @@ function day(d, colors, i) {
 		</div>`;
 }
 
+const dayLabel = (iso, l) => { const { y, m, d } = parts(iso); return `${W[l].days[new Date(Date.UTC(y, m, d)).getUTCDay()]} ${d}`; };
+
+// Заглушка до выхода расписания: колонка — день, в ней уже объявленные артисты, хедлайнеры
+// внизу, как поздно вечером. Пустые места — те, кого ещё не объявили или чей день неизвестен.
+// Часы и сцены не придумываем. Отдельные вечера вразбивку (Cooljazz) без карточки.
+const ROWS = 4;
+export function soonCard(e, l) {
+    const days = e.dates;
+    if (days.length < 2 || Date.parse(days[days.length - 1]) - Date.parse(days[0]) !== (days.length - 1) * 864e5) return '';
+    const paints = stageColors(e.look ? e.look.palette : [], days.length);
+    return `<section class="month-group page-fact tt-soon">
+		<h2 class="month-heading">${W[l].title}</h2>
+		<p>${W[l].soon}</p>
+		<div class="tt-plan" style="--n: ${days.length}">${days.map((date, i) => {
+        const c = e.concerts.find((x) => x.dates.length === 1 && x.dates[0] === date);
+        const heads = c ? c.artist.split(': ').pop().split(', ').slice(0, ROWS - 1) : [];
+        const rest = (c && c.support || []).slice(0, ROWS - heads.length);
+        const empty = Array(ROWS - heads.length - rest.length).fill('');
+        const names = [...empty, ...rest.reverse(), ...heads.reverse()];
+        return `
+			<div style="--head: ${paints[i].soon}; --rest: ${paints[i].past}"><h3>${dayLabel(date, l)}</h3><ul>${names.map((n, k) => `<li${k >= ROWS - heads.length ? ' class="head"' : n ? '' : ' aria-hidden="true"'}>${esc(n)}</li>`).join('')}</ul></div>`;
+    }).join('')}
+		</div>
+	</section>`;
+}
+
 export function timetableCard(table, look, l) {
     const t = W[l];
     // Цвет закреплён за сценой на все дни
     const names = [...new Set(table.days.flatMap((d) => d.stages.map((s) => s.name)))];
     const paints = stageColors(look ? look.palette : [], names.length);
     const colors = new Map(names.map((n, i) => [n, paints[i]]));
-    const label = (iso) => { const { y, m, d } = parts(iso); return `${t.days[new Date(Date.UTC(y, m, d)).getUTCDay()]} ${d}`; };
+    const label = (iso) => dayLabel(iso, l);
     return `<section class="month-group timetable" aria-label="${t.title}">
 		<div class="tt-bar">
 			${table.days.length > 1 ? `<div class="tt-days">${table.days.map((d, i) => `<button type="button" data-day="${d.date}" aria-pressed="${!i}" aria-label="${formatDates([d.date], l, { long: true })}">${label(d.date)}</button>`).join('')}</div>` : ''}

@@ -225,3 +225,50 @@
 	}
 }
 
+
+/* Заглушка до выхода расписания: колонка — день */
+.tt-plan {
+	display: grid;
+	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	gap: 2px;
+	margin-top: 6px;
+}
+
+.tt-plan h3 {
+	padding: 6px 4px 6px 5px;
+	color: #767676;
+	font-size: 12px;
+	line-height: 14px;
+}
+
+.tt-plan ul {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	list-style: none;
+}
+
+/* Карточки разной высоты и со сдвигом, как в настоящем расписании */
+.tt-plan li {
+	box-sizing: border-box;
+	min-height: 36px;
+	padding: 4px 1px 4px 5px;
+	border-radius: 6px;
+	background: var(--rest);
+	font-size: 12px;
+	line-height: 14px;
+}
+
+.tt-plan .head {
+	min-height: 46px;
+	background: var(--head);
+}
+
+.tt-plan div:nth-child(even) li:first-child {
+	margin-top: 14px;
+}
+
+.tt-plan div:nth-child(3n) li:nth-child(2) {
+	min-height: 46px;
+}

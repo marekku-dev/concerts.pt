@@ -33,7 +33,7 @@ const FACT = {
     pt: 'Mike D é um dos Beastie Boys e JADE cantava nas Little Mix. O menino na capa de “New Boots and Panties!!”, de Ian Dury, é o filho dele, Baxter Dury, que toca na sexta-feira.',
 };
 // Официальный канал группы, фильм целиком, 52 минуты
-const VIDEO = { name: 'Black Country, New Road', video: { id: 'VbHV8oObR54', title: 'Live at Bush Hall', place: 'London, 2022' } };
+const VIDEO = { name: 'Black Country, New Road', video: { id: 'VbHV8oObR54', title: 'Live at Bush Hall', place: 'London, 2022', heading: { en: 'Black Country, New Road at Bush Hall, 2022', pt: 'Black Country, New Road no Bush Hall, 2022' } } };
 
 function lineup(table, heads, l) {
     return poster(table.days.map((day) => {

@@ -377,6 +377,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	padding-top: 24px; /* место под заголовок в две строки */
 	background-color: #000;
 	transition: opacity var(--open), visibility var(--open);
 }
@@ -393,6 +394,10 @@
 	left: 0;
 	right: 0;
 	color: #fff;
+}
+
+.video .month-heading span {
+	display: inline-block;
 }
 
 .video.black .month-heading {

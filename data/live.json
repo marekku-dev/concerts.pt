@@ -4,7 +4,8 @@
     "video": {
       "id": "LrcuNpDxOOg",
       "title": "Knights of Cydonia",
-      "place": "Festival d’été de Québec"
+      "place": "Festival d’été de Québec",
+      "heading": { "en": "Knights of Cydonia in Québec", "pt": "Knights of Cydonia no Québec" }
     },
     "portugal": [
       { "date": "2025-07-12", "place": "NOS Alive", "city": "Oeiras", "tour": "2025 European Tour", "festival": true }
@@ -15,7 +16,8 @@
     "video": {
       "id": "o62WPqf7K1w",
       "title": "Tears Don't Fall",
-      "place": "O2 Academy Birmingham, 2013"
+      "place": "O2 Academy Birmingham, 2013",
+      "heading": { "en": "Bullet For My Valentine in Birmingham, 2013", "pt": "Bullet For My Valentine em Birmingham, 2013" }
     },
     "portugal": [
       { "date": "2025-02-26", "place": "Sagres Campo Pequeno", "city": "Lisbon", "tour": "The Poisoned Ascendancy Tour" }
@@ -25,7 +27,8 @@
     "video": {
       "id": "C5wlU7RQHAU",
       "title": "Propane Nightmares",
-      "place": "Brixton Academy, London"
+      "place": "Brixton Academy, London",
+      "heading": { "en": "Pendulum at Brixton Academy", "pt": "Pendulum na Brixton Academy" }
     },
     "checked": "2026-12-29",
     "portugal": [
@@ -37,7 +40,8 @@
     "video": {
       "id": "GSQo5zlAe2w",
       "title": "Figure It Out",
-      "place": "Glastonbury 2023"
+      "place": "Glastonbury 2023",
+      "heading": { "en": "Figure It Out at Glastonbury 2023", "pt": "Figure It Out em Glastonbury 2023" }
     },
     "portugal": [
       { "date": "2024-07-18", "place": "Super Bock Super Rock", "city": "Sesimbra", "tour": "Back to the Water Below", "festival": true }
@@ -48,7 +52,8 @@
     "video": {
       "id": "XXUCFk8VJFY",
       "title": "No Sound But the Wind",
-      "place": "Rock Werchter 2010"
+      "place": "Rock Werchter 2010",
+      "heading": { "en": "No Sound But the Wind at Rock Werchter 2010", "pt": "No Sound But the Wind no Rock Werchter 2010" }
     },
     "portugal": [
       { "date": "2023-08-26", "place": "Festival do Crato", "city": "Crato", "festival": true }
@@ -59,7 +64,8 @@
     "video": {
       "id": "Eq-P-1Z4Xxc",
       "title": "The Big Man",
-      "place": "Warped Tour, Long Beach 2025"
+      "place": "Warped Tour, Long Beach 2025",
+      "heading": { "en": "The Big Man at Warped Tour 2025", "pt": "The Big Man na Warped Tour 2025" }
     },
     "portugal": [
       { "date": "2026-08-19", "place": "Vilar de Mouros", "city": "Vilar de Mouros", "festival": true }
@@ -70,7 +76,8 @@
     "video": {
       "id": "vl9taaH69lE",
       "title": "Live at Rosendal Garden Party",
-      "place": "Stockholm 2024"
+      "place": "Stockholm 2024",
+      "heading": { "en": "The Cardigans in Stockholm, 2024", "pt": "The Cardigans em Estocolmo, 2024" }
     }
   },
   "Agnes Obel": {
@@ -78,7 +85,8 @@
     "video": {
       "id": "G2bpm8bkVLo",
       "title": "Myopia",
-      "place": "National Sawdust, New York"
+      "place": "National Sawdust, New York",
+      "heading": { "en": "Myopia in New York", "pt": "Myopia em Nova Iorque" }
     }
   },
   "Mastodon": {
@@ -86,7 +94,8 @@
     "video": {
       "id": "kAw7w1AOwS8",
       "title": "Blood and Thunder",
-      "place": "Resurrection Fest 2022"
+      "place": "Resurrection Fest 2022",
+      "heading": { "en": "Blood and Thunder at Resurrection Fest 2022", "pt": "Blood and Thunder no Resurrection Fest 2022" }
     },
     "portugal": [
       { "date": "2026-07-05", "place": "Evil Live", "city": "Lisbon", "tour": "World Tour 2026", "festival": true }
@@ -97,7 +106,8 @@
     "video": {
       "id": "dBCOiUqvq5o",
       "title": "The Blower's Daughter",
-      "place": "Best Kept Secret 2013"
+      "place": "Best Kept Secret 2013",
+      "heading": { "en": "The Blower's Daughter at Best Kept Secret 2013", "pt": "The Blower's Daughter no Best Kept Secret 2013" }
     },
     "portugal": [
       { "date": "2016-07-13", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "My Favorite Faded Fantasy 2016" }
@@ -108,7 +118,8 @@
     "video": {
       "id": "6IWhDcHjkl4",
       "title": "Don't You (Forget About Me)",
-      "place": "Edinburgh, 2015"
+      "place": "Edinburgh, 2015",
+      "heading": { "en": "Don't You in Edinburgh, 2015", "pt": "Don't You em Edimburgo, 2015" }
     },
     "portugal": [
       { "date": "2024-07-30", "place": "Super Bock Arena", "city": "Porto", "tour": "Global Tour 2024" }
@@ -119,7 +130,8 @@
     "video": {
       "id": "f1aZrWhuVe0",
       "title": "The Kill",
-      "place": "Reading Festival 2011"
+      "place": "Reading Festival 2011",
+      "heading": { "en": "The Kill at Reading 2011", "pt": "The Kill em Reading, 2011" }
     },
     "portugal": [
       { "date": "2025-07-19", "place": "Marés Vivas", "city": "Vila Nova de Gaia", "festival": true }
@@ -130,7 +142,8 @@
     "video": {
       "id": "HNVMKNBzqRc",
       "title": "Wake Up Dead",
-      "place": "Athens, 2026"
+      "place": "Athens, 2026",
+      "heading": { "en": "Wake Up Dead in Athens, 2026", "pt": "Wake Up Dead em Atenas, 2026" }
     },
     "portugal": [
       { "date": "2024-06-30", "place": "MEO Arena", "city": "Lisbon", "tour": "Crush the World Tour" }
@@ -141,7 +154,8 @@
     "video": {
       "id": "UY9d1-4KllA",
       "title": "Govinda",
-      "place": "KEXP studio, 2025"
+      "place": "KEXP studio, 2025",
+      "heading": { "en": "Govinda in the KEXP studio, 2025", "pt": "Govinda no estúdio da KEXP, 2025" }
     },
     "portugal": [
       { "date": "2026-08-20", "place": "Vilar de Mouros", "city": "Caminha", "tour": "Wormslayer Tour", "festival": true }
@@ -152,7 +166,8 @@
     "video": {
       "id": "L4-7UGdEqfE",
       "title": "To Hell and Back",
-      "place": "Rock am Ring 2026"
+      "place": "Rock am Ring 2026",
+      "heading": { "en": "To Hell and Back at Rock am Ring 2026", "pt": "To Hell and Back no Rock am Ring 2026" }
     },
     "portugal": [
       { "date": "2022-07-02", "place": "VOA Heavy Rock Festival", "city": "Oeiras", "tour": "The Tour to End All Tours", "festival": true }
@@ -163,7 +178,8 @@
     "video": {
       "id": "0bDlYv0ZVh8",
       "title": "Wherever You Will Go",
-      "place": "Brookhaven Cherry Blossom Festival 2025"
+      "place": "Brookhaven Cherry Blossom Festival 2025",
+      "heading": { "en": "Wherever You Will Go in 2025", "pt": "Wherever You Will Go em 2025" }
     },
     "portugal": [
       { "date": "2004-10-23", "place": "Paradise Garage", "city": "Lisbon" }
@@ -174,7 +190,8 @@
     "video": {
       "id": "S117l98dwU0",
       "title": "Cornerstone",
-      "place": "Later... with Jools Holland, 2013"
+      "place": "Later... with Jools Holland, 2013",
+      "heading": { "en": "Cornerstone on Jools Holland, 2013", "pt": "Cornerstone no Jools Holland, 2013" }
     },
     "portugal": [
       { "date": "2026-08-14", "place": "Paredes de Coura", "city": "Paredes de Coura", "festival": true }
@@ -185,7 +202,8 @@
     "video": {
       "id": "ckPbVDXw9Gc",
       "title": "BbY WOW",
-      "place": "MetLife Stadium, Tropitour 2026"
+      "place": "MetLife Stadium, Tropitour 2026",
+      "heading": { "en": "BbY WOW at MetLife Stadium, 2026", "pt": "BbY WOW no MetLife Stadium, 2026" }
     },
     "portugal": [
       { "date": "2024-07-08", "place": "MEO Arena", "city": "Lisbon", "tour": "Mañana Será Bonito Tour" }
@@ -196,7 +214,8 @@
     "video": {
       "id": "8qwNyRDl-UY",
       "title": "On the Floor",
-      "place": "Stade de France, 2026"
+      "place": "Stade de France, 2026",
+      "heading": { "en": "On the Floor at Stade de France, 2026", "pt": "On the Floor no Stade de France, 2026" }
     },
     "portugal": [
       { "date": "2012-10-05", "place": "Pavilhão Atlântico", "city": "Lisbon", "tour": "Dance Again World Tour" }
@@ -207,7 +226,8 @@
     "video": {
       "id": "aFbueod4reQ",
       "title": "Risk It All",
-      "place": "The Romantic Tour, 2026"
+      "place": "The Romantic Tour, 2026",
+      "heading": { "en": "Risk It All on this tour, 2026", "pt": "Risk It All nesta digressão, 2026" }
     },
     "portugal": [
       { "date": "2018-06-24", "place": "Rock in Rio Lisboa", "city": "Lisbon", "tour": "24K Magic World Tour", "festival": true }
@@ -218,7 +238,8 @@
     "video": {
       "id": "HZY3gfcSNqU",
       "title": "Into My Arms",
-      "place": "Copenhagen"
+      "place": "Copenhagen",
+      "heading": { "en": "Into My Arms in Copenhagen", "pt": "Into My Arms em Copenhaga" }
     },
     "portugal": [
       { "date": "2026-07-09", "place": "NOS Alive", "city": "Oeiras", "festival": true }
@@ -229,7 +250,8 @@
     "video": {
       "id": "86DAAATkTUA",
       "title": "Hold Me",
-      "place": "The Forum"
+      "place": "The Forum",
+      "heading": { "en": "Hold Me at The Forum", "pt": "Hold Me no The Forum" }
     },
     "portugal": [
       { "date": "2025-07-11", "place": "NOS Alive", "city": "Oeiras", "festival": true }
@@ -240,7 +262,8 @@
     "video": {
       "id": "WaVrf-i4w94",
       "title": "Grace Kelly",
-      "place": "Sinfonia Pop"
+      "place": "Sinfonia Pop",
+      "heading": { "en": "Grace Kelly with an orchestra", "pt": "Grace Kelly com orquestra" }
     },
     "portugal": [
       { "date": "2026-09-18", "place": "Parque de Santiago", "city": "Viseu", "tour": "Hyperlove Summer Tour" }
@@ -251,7 +274,8 @@
     "video": {
       "id": "f4En-2FfOgA",
       "title": "Overture 1928 / Strange Déjà Vu",
-      "place": "Paris, 40th anniversary tour"
+      "place": "Paris, 40th anniversary tour",
+      "heading": { "en": "Overture 1928 in Paris", "pt": "Overture 1928 em Paris" }
     },
     "portugal": [
       { "date": "2024-11-16", "place": "MEO Arena", "city": "Lisbon", "tour": "40th Anniversary Tour" }
@@ -262,7 +286,8 @@
     "video": {
       "id": "_Ye8GLPUVsM",
       "title": "With or Without You",
-      "place": "Boston, 2001"
+      "place": "Boston, 2001",
+      "heading": { "en": "With or Without You in Boston, 2001", "pt": "With or Without You em Boston, 2001" }
     },
     "portugal": [
       { "date": "2018-09-17", "place": "Altice Arena", "city": "Lisbon", "tour": "Experience + Innocence Tour" }
@@ -273,7 +298,8 @@
     "video": {
       "id": "2n6Ncrv9Kyg",
       "title": "Because the Night",
-      "place": "Rock & Roll Hall of Fame, 2007"
+      "place": "Rock & Roll Hall of Fame, 2007",
+      "heading": { "en": "Because the Night at the Rock Hall, 2007", "pt": "Because the Night no Rock Hall, 2007" }
     },
     "portugal": [
       { "date": "2024-07-07", "place": "Jardins do Marquês", "city": "Oeiras", "festival": true }
@@ -284,7 +310,8 @@
     "video": {
       "id": "oKbsiNd4Q-Y",
       "title": "Holding Back the Years",
-      "place": "Santiago"
+      "place": "Santiago",
+      "heading": { "en": "Holding Back the Years in Santiago", "pt": "Holding Back the Years em Santiago" }
     },
     "portugal": [
       { "date": "2008-08-01", "place": "Herdade dos Salgados", "city": "Albufeira" }
@@ -295,7 +322,8 @@
     "video": {
       "id": "_yyrIXrj0Lc",
       "title": "Africa",
-      "place": "Night of the Proms 2023"
+      "place": "Night of the Proms 2023",
+      "heading": { "en": "Africa at Night of the Proms 2023", "pt": "Africa no Night of the Proms 2023" }
     },
     "portugal": []
   },
@@ -304,7 +332,8 @@
     "video": {
       "id": "mPZeR7_h8Lw",
       "title": "Ordinary",
-      "place": "BRIT Awards 2026"
+      "place": "BRIT Awards 2026",
+      "heading": { "en": "Ordinary at the BRIT Awards 2026", "pt": "Ordinary nos BRIT Awards 2026" }
     },
     "portugal": []
   },
@@ -313,7 +342,8 @@
     "video": {
       "id": "bDkjs1rdj_4",
       "title": "You're Beautiful",
-      "place": "Hits Radio Live Manchester 2026"
+      "place": "Hits Radio Live Manchester 2026",
+      "heading": { "en": "You're Beautiful in Manchester, 2026", "pt": "You're Beautiful em Manchester, 2026" }
     },
     "portugal": [
       { "date": "2014-11-16", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Moon Landing World Tour" }
@@ -324,7 +354,8 @@
     "video": {
       "id": "tIJalo9XYTc",
       "title": "R.I.P.",
-      "place": "LA Forum & Red Rocks"
+      "place": "LA Forum & Red Rocks",
+      "heading": { "en": "R.I.P. in LA and at Red Rocks", "pt": "R.I.P. em LA e em Red Rocks" }
     },
     "portugal": [
       { "date": "2026-03-07", "place": "Sala Tejo", "city": "Lisbon", "tour": "The Afraid of the Dark Tour" }
@@ -335,7 +366,8 @@
     "video": {
       "id": "douPPqRdFCA",
       "title": "Do You Realize??",
-      "place": "Glastonbury 2017"
+      "place": "Glastonbury 2017",
+      "heading": { "en": "Do You Realize?? at Glastonbury 2017", "pt": "Do You Realize?? em Glastonbury 2017" }
     },
     "portugal": [
       { "date": "2025-06-19", "place": "MEO Kalorama", "city": "Lisbon", "tour": "Yoshimi Battles the Pink Robots", "festival": true }
@@ -346,7 +378,8 @@
     "video": {
       "id": "9nFlPviWyf8",
       "title": "Cry for the Moon",
-      "place": "The Symphonic Synergy"
+      "place": "The Symphonic Synergy",
+      "heading": { "en": "Cry for the Moon with an orchestra", "pt": "Cry for the Moon com orquestra" }
     },
     "portugal": [
       { "date": "2026-02-01", "place": "Coliseu dos Recreios", "city": "Lisbon", "tour": "Arcane Dimensions Tour" }
@@ -357,7 +390,8 @@
     "video": {
       "id": "FE7AuXNi2rU",
       "title": "Do Not Look Down",
-      "place": "The Ophidian Trek"
+      "place": "The Ophidian Trek",
+      "heading": { "en": "Do Not Look Down, from The Ophidian Trek", "pt": "Do Not Look Down, de The Ophidian Trek" }
     },
     "portugal": [
       { "date": "2023-06-29", "place": "Evil Live", "city": "Lisbon", "tour": "Immutable Tour", "festival": true }
@@ -368,7 +402,8 @@
     "video": {
       "id": "CNAf1h4QEkY",
       "title": "Steh auf",
-      "place": "Moscow"
+      "place": "Moscow",
+      "heading": { "en": "Steh auf in Moscow", "pt": "Steh auf em Moscovo" }
     },
     "portugal": [
       { "date": "2025-11-17", "place": "MEO Arena", "city": "Lisbon", "tour": "Meine Welt Tour" }
@@ -385,7 +420,8 @@
     "video": {
       "id": "iwMLcfjQ3TU",
       "title": "Mother Earth",
-      "place": "Rock am Ring 2026"
+      "place": "Rock am Ring 2026",
+      "heading": { "en": "Mother Earth at Rock am Ring 2026", "pt": "Mother Earth no Rock am Ring 2026" }
     },
     "portugal": [
       { "date": "2026-08-07", "place": "Vagos Metal Fest", "city": "Vagos", "festival": true }
@@ -396,7 +432,8 @@
     "video": {
       "id": "QRg_8NNPTD8",
       "title": "Krigsgaldr",
-      "place": "Castlefest 2017"
+      "place": "Castlefest 2017",
+      "heading": { "en": "Krigsgaldr at Castlefest 2017", "pt": "Krigsgaldr no Castlefest 2017" }
     },
     "portugal": [
       { "date": "2018-08-23", "place": "Extramuralhas", "city": "Leiria", "festival": true }
@@ -469,7 +506,8 @@
     "video": {
       "id": "B99TtWlFIYg",
       "title": "Medley with Danza Kuduro",
-      "place": "Premio Lo Nuestro 2024"
+      "place": "Premio Lo Nuestro 2024",
+      "heading": { "en": "Danza Kuduro at Premio Lo Nuestro 2024", "pt": "Danza Kuduro no Premio Lo Nuestro 2024" }
     }
   }
 }
