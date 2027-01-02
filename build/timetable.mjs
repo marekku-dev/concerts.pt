@@ -6,8 +6,8 @@ import { stageColors } from './color.mjs';
 import { esc } from './util.mjs';
 
 const W = {
-    en: { title: 'Timetable', all: 'all stages', less: 'less', soon: 'Stages and set times come out closer to the festival. Come back on the day to see who’s on now and what’s next.', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
-    pt: { title: 'Horários', all: 'mais palcos', less: 'menos', soon: 'Os palcos e as horas são anunciados mais perto do festival. Volte no próprio dia para ver quem está a tocar e quem vem a seguir.', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
+    en: { title: 'Timetable', all: 'all stages', less: 'less', soon: 'Just an example for now: real times come out closer to the festival. On the day you’ll see who’s on and who’s next.', tba: 'TBA', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+    pt: { title: 'Horários', all: 'mais palcos', less: 'menos', soon: 'Por agora é só um exemplo: as horas saem mais perto do festival. No dia, veja aqui quem está a tocar e quem vem a seguir.', tba: '?', days: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'] },
 };
 
 // Минуты от полуночи дня фестиваля: 01:00 — ещё тот же вечер, 1500
@@ -36,26 +36,39 @@ function day(d, colors, i) {
 
 const dayLabel = (iso, l) => { const { y, m, d } = parts(iso); return `${W[l].days[new Date(Date.UTC(y, m, d)).getUTCDay()]} ${d}`; };
 
-// Заглушка до выхода расписания: колонка — день, в ней уже объявленные артисты, хедлайнеры
-// внизу, как поздно вечером. Пустые места — те, кого ещё не объявили или чей день неизвестен.
-// Часы и сцены не придумываем. Отдельные вечера вразбивку (Cooljazz) без карточки.
-const ROWS = 4;
+// Заглушка до выхода расписания: колонка — день, высота — время, как у настоящего.
+// Часы условные, об этом сказано в тексте, поэтому они не попадают в текст страницы
+// (data-h, aria-hidden). Имена настоящие: хедлайнеры дня последними, TBA — ещё не объявлен
+// или день неизвестен; wbr разрешает перенос «The / Neighbourhood». «Сейчас» — вечер второго дня. Отдельные вечера вразбивку (Cooljazz) без карточки.
+const SLOTS = [
+    ['18:15 19:10', '19:45 20:45', '21:20 22:25', '23:00 00:30'],
+    ['18:40 19:35', '20:10 21:10', '21:45 22:50', '23:25 00:55'],
+    ['18:00 18:55', '19:30 20:30', '21:05 22:10', '22:45 00:15'],
+    ['18:50 19:45', '20:20 21:20', '21:55 23:00', '23:35 01:00'],
+];
+const [OPEN, CLOSE, NOW] = ['18:00', '01:00', '22:30'].map(mins);
 export function soonCard(e, l) {
     const days = e.dates;
     if (days.length < 2 || Date.parse(days[days.length - 1]) - Date.parse(days[0]) !== (days.length - 1) * 864e5) return '';
-    const paints = stageColors(e.look ? e.look.palette : [], days.length);
+    const hours = Array.from({ length: (CLOSE - OPEN) / 60 + 1 }, (_, k) => OPEN + k * 60);
+    const column = (date, i) => {
+        const slots = SLOTS[i % SLOTS.length];
+        const c = e.concerts.find((x) => x.dates.length === 1 && x.dates[0] === date);
+        const heads = c ? c.artist.split(': ').pop().split(', ').slice(0, 3) : [];
+        const rest = ((c && c.support) || []).slice(0, slots.length - heads.length);
+        const names = [...Array(slots.length - heads.length - rest.length).fill(''), ...rest.reverse(), ...heads.reverse()];
+        return `<div${i === 1 ? ' class="today"' : ''}><h3>${dayLabel(date, l)}</h3><ul>${slots.map((slot, k) => {
+            const [a, b] = slot.split(' ').map(mins);
+            const state = i < 1 || (i === 1 && b <= NOW) ? 'gone' : i === 1 && a <= NOW ? 'live' : '';
+            return `<li class="${[state, names[k] ? '' : 'tba', names[k].length > 19 || /\S{11}/.test(names[k]) ? 'long' : ''].filter(Boolean).join(' ')}" style="--a: ${a - OPEN}; --b: ${b - OPEN}">${esc(names[k] || W[l].tba).replace(/ /g, ' <wbr>')}</li>`;
+        }).join('')}</ul></div>`;
+    };
     return `<section class="month-group page-fact tt-soon">
 		<h2 class="month-heading">${W[l].title}</h2>
 		<p>${W[l].soon}</p>
-		<div class="tt-plan" style="--n: ${days.length}">${days.map((date, i) => {
-        const c = e.concerts.find((x) => x.dates.length === 1 && x.dates[0] === date);
-        const heads = c ? c.artist.split(': ').pop().split(', ').slice(0, ROWS - 1) : [];
-        const rest = (c && c.support || []).slice(0, ROWS - heads.length);
-        const empty = Array(ROWS - heads.length - rest.length).fill('');
-        const names = [...empty, ...rest.reverse(), ...heads.reverse()];
-        return `
-			<div style="--head: ${paints[i].soon}; --rest: ${paints[i].past}"><h3>${dayLabel(date, l)}</h3><ul>${names.map((n, k) => `<li${k >= ROWS - heads.length ? ' class="head"' : n ? '' : ' aria-hidden="true"'}>${esc(n)}</li>`).join('')}</ul></div>`;
-    }).join('')}
+		<div class="tt-plan" aria-hidden="true" style="--n: ${days.length}; --len: ${CLOSE - OPEN}">
+			${days.map(column).join('\n\t\t\t')}
+			<div class="tt-axis">${hours.map((h) => `<span data-h="${String((h / 60) % 24).padStart(2, '0')}:00" style="--a: ${h - OPEN}"></span>`).join('')}<b data-h="22:30" style="--a: ${NOW - OPEN}"></b></div>
 		</div>
 	</section>`;
 }
