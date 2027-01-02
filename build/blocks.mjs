@@ -92,7 +92,7 @@ export const thereCard = (places, l) => {
     const known = places.filter((v) => v && v.getThere);
     const one = (v) => `<p>${places.length > 1 ? `<span>${esc(cityName(v.city, l))}</span><br>` : ''}${esc(v.getThere[l])}${v.getHome ? ' ' + esc(v.getHome[l]) : ''}</p>
 		<p class="page-more"><a href="${esc(v.mapLink)}" target="_blank" rel="noopener">${esc(v.name)} ${T[l].onMap}</a></p>`;
-    return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact') : '';
+    return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact page-there') : '';
 };
 
 // Площадка на обложке: ссылка только на свою страницу. Карта стоит ниже, в «Getting there»,

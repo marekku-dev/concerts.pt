@@ -329,7 +329,8 @@
 	margin-top: 4px;
 }
 
-.page-know span {
+.page-know span,
+.page-there span {
 	color: #b3b3b3;
 }
 
@@ -700,6 +701,7 @@
 
 .event .month-heading,
 .page-fact .month-heading,
+.home-card .month-heading,
 .page-links .month-heading {
 	padding: 0 0 6px;
 	color: #000;

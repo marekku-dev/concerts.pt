@@ -95,7 +95,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 			<p>${T[l].sub2}</p>
 		</div>
 		<form class="subscribe-form" novalidate>
-			<input type="email" name="email" class="subscribe-input" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+			<input type="email" name="email" class="subscribe-input" placeholder="${l === 'pt' ? 'o-seu@email.com' : 'your@email.com'}" aria-label="Email" autocomplete="email" required>
 			<button type="submit" class="subscribe-button">${T[l].subBtn}</button>
 			<p class="subscribe-message" role="status" aria-live="polite"></p>
 		</form>

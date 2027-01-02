@@ -1,7 +1,7 @@
 // Типограф: проходит по тексту готовых страниц при сборке, сами данные не меняет.
 // Неразрывные пробелы после коротких слов, внутри дат и чисел с единицами, перед тире; типографский апостроф.
 const SHORT = {
-    en: 'a|an|the|in|on|at|of|to|by|or|and|for|as|is|if|no|so|from|with|via|i',
+    en: 'a|an|the|in|on|at|of|to|by|or|and|for|as|is|if|no|so|from|with|via|i|de|da|do|das|dos|del',
     pt: 'a|o|as|os|e|é|à|às|ao|aos|de|da|do|das|dos|em|no|na|nos|nas|um|uma|por|com|se|ou|que|não|até|ser|via',
 };
 const MONTHS = {
@@ -19,6 +19,10 @@ const rules = Object.fromEntries(Object.keys(SHORT).map((l) => [l, [
     // Тире не начинает строку
     [/ (?=[–—](?:\s|$))/g, NB],
     [new RegExp(`(\\d) (?=(?:${UNITS})(?![\\p{L}]))`, 'gu'), `$1${NB}`],
+    // Название города целиком: «Viana do Castelo», «Póvoa de Varzim»
+    [/(Viana|Póvoa|Figueira|Paredes) (?=d[aeo]\s)/g, `$1${NB}`],
+    // co-wrote не рвётся после дефиса
+    [/(?<!\p{L})(co-)(?=\p{L})/giu, '$1\u2060'],
     // «8–10» не рвётся после тире
     [/(\d–)(?=\d)/g, '$1\u2060'],
     // «Apr 2», «July 8–10, 2027», «2 abr»

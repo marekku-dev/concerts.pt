@@ -63,5 +63,5 @@ export function exactDates(dates, l, { long = false } = {}) {
         const days = dates.filter((d) => d.startsWith(ym)).map((d) => parts(d).d).join(', ');
         return formatDates([`${ym}-01`], l, { long }).replace(/\d+/, days);
     }).join(', ');
-    return long ? months.replace(/, (?!.*, )/, l === 'pt' ? ' e ' : ' & ') : months;
+    return months.replace(/, (?!.*, )/, l === 'pt' ? ' e ' : ' & ');
 }

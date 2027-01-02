@@ -46,7 +46,7 @@ export const videoCard = (e, l) => (e.live || []).filter((w) => w.video).map((w,
 // Обычно он свёрнут: не все хотят знать заранее, что будет.
 // После концерта (past) — сетлист того самого вечера, сразу раскрытый.
 export const setlistCard = (e, l, past) => (e.fest ? [] : e.key.split(', ')).map((name, k, all) => {
-    const title = `<h2 class="month-heading">${past ? T[l].played : T[l].setlist}${all.length > 1 ? `: ${esc(name)}` : ''}${past ? '' : `<span data-from="${all.length > 1 ? ', ' : T[l].from}"></span>`}</h2>`;
+    const title = `<h2 class="month-heading">${past ? `${T[l].played}${all.length > 1 ? `: ${esc(name)}` : ''}` : `${all.length > 1 ? `${esc(name)}: ${T[l].setlist.toLowerCase()}` : T[l].setlist}<span data-from="${T[l].from}"></span>`}</h2>`;
     // Ссылка на источник обязательна по условиям setlist.fm, стоит сразу под песнями
     const songs = `<div data-parts data-encore="${T[l].encore}"></div>
 			<p class="setlist-from"><a data-source href="https://www.setlist.fm" target="_blank" rel="noopener">setlist.fm</a></p>`;
