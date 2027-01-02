@@ -187,10 +187,30 @@
 	color: #000;
 }
 
-/* Времени ещё нет — линия пунктиром */
+/* Времени ещё нет — вместо линии точки. Шаг (round) подгоняется под длину отрезка,
+   поэтому все точки целые: первая у левого края, последняя у правого.
+   Пустой хвост после последней точки выходит за отрезок и срезан clip-path. */
 .timeline.soon li::before {
-	-webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
-	mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px);
+	--dot: 2px;
+	--step: 6px;
+	right: calc(var(--dot) - var(--step));
+	bottom: 25px;
+	height: 4px; /* с запасом, чтобы точка была круглой */
+	clip-path: inset(0 calc(var(--step) - var(--dot) - 1px) 0 0);
+	--dots: radial-gradient(circle at calc(var(--dot) / 2) 50%, #000 calc(var(--dot) / 2 - 0.25px), transparent calc(var(--dot) / 2 + 0.25px)) 0 0 / var(--step) 100% round;
+	-webkit-mask: var(--dots);
+	mask: var(--dots);
+	background: #767676;
+	opacity: 0.7;
+}
+
+.timeline.soon li.main::before {
+	--dot: 4px;
+	--step: 8px;
+	bottom: 24px;
+	height: 6px;
+	background: #000;
+	opacity: 1;
 }
 
 .timeline.soon time {
@@ -626,7 +646,17 @@
 	background: var(--line);
 }
 
-.mesh .timeline li.main::before {
+.mesh .timeline.soon li::before {
+	background: var(--ink);
+	opacity: 0.5;
+}
+
+.mesh .timeline.soon li.main::before {
+	opacity: 1;
+}
+
+.mesh .timeline li.main::before,
+.mesh .timeline.soon li.main::before {
 	background: var(--ink);
 }
 
