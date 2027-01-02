@@ -72,7 +72,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 		`}${langs(l, alt)}
 	</nav>
 
-	<div class="intro-card${facts ? ' page-top' : city ? ' with-cities' : ' page-intro'}${look ? ` mesh ${look.text}" style="background-color: ${look.base}; background-image: url(/img/mesh/${look.file}.webp)` : ''}">
+	<div class="intro-card${facts ? ' page-top' : city ? ' with-cities' : ' page-intro'}${look ? ` mesh ${look.text}" style="--base: ${look.base}; --mesh: url(/img/mesh/${look.file}.webp)` : ''}">
 		<h1>${esc(h1)}</h1>${tour ? `
 		<p class="tour">${esc(tour)}</p>` : ''}${under ? `
 		<p class="tour">${under}</p>` : ''}${intro ? `

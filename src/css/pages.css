@@ -543,7 +543,7 @@
 	--price: #737373;
 	position: relative;
 	isolation: isolate;
-	background-size: 100% 100%;
+	background: var(--base) var(--mesh) 0 0 / 100% 100% no-repeat;
 	color: var(--ink);
 	/* Не ниже квадрата, а если текста больше, карточка растёт вниз */
 	display: flex;
@@ -557,6 +557,14 @@
 	--line: rgba(0, 0, 0, 0.2);
 	--paper: #fff;
 	--price: #b3b3b3;
+}
+
+/* Раскрытая афиша: градиент остаётся того же размера (--closed ставит poster.js),
+   ниже идёт ровный цвет фона, последние 100px рисунка плавно в него переходят */
+.page-top.mesh.grown {
+	background-image: linear-gradient(transparent, var(--base)), var(--mesh);
+	background-position: 0 calc(var(--closed) - 100px), 0 0;
+	background-size: 100% 101px, 100% var(--closed);
 }
 
 /* Лёгкое зерно */
