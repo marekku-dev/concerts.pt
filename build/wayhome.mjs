@@ -55,7 +55,7 @@ function wayMap(m, paints, say, label) {
         ...(m.dots || []).map(([x, y]) => `<circle class="dot" cx="${x}" cy="${y}" r="3.5"/>`),
         ...m.stops.map(([x, y, w, h]) => `<rect class="stop" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}"/>`),
         `<circle class="gate" cx="${m.gate[0]}" cy="${m.gate[1]}" r="10"/>`,
-        ...m.badges.map((b) => { const [x, w] = [say(b.at[0]), say(b.width)].map(Number); return `<rect x="${x}" y="${b.at[1]}" width="${w}" height="18" rx="6" fill="${paints[b.line].on}"/><text x="${x + w / 2}" y="${b.at[1] + 13}" text-anchor="middle">${say(b.text)}</text>`; }),
+        ...m.badges.map((b) => { const [x, w] = [say(b.at[0]), say(b.width)].map(Number); return `<rect x="${x}" y="${b.at[1]}" width="${w}" height="18" rx="6" fill="${paints[b.line].on}"/><text x="${x + w / 2}" y="${b.at[1] + 13}" text-anchor="middle" class="badge">${say(b.text)}</text>`; }),
         ...m.labels.map((x) => `<text x="${x.at[0]}" y="${x.at[1]}"${anchor(x)}${x.soft ? ' class="soft"' : ''}>${say(x.text)}</text>`),
     ];
     return `<svg class="home-map" viewBox="${m.box.join(' ')}" role="img" aria-label="${label}">

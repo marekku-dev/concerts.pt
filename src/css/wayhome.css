@@ -1,46 +1,59 @@
 /* Как уехать с фестиваля (build/wayhome.mjs) */
 /* Карта от края до края карточки: тихая подложка, цвет только у пути */
 .home-map {
-	background: var(--white); /* карта светлая в обеих темах */
+	--sea: #e3eef5;
+	--beach: #f8f4ea;
+	--park: #e6f0dc;
+	--road: #ebebeb;
+	--rail: #d4d4d4;
 	display: block;
 	width: calc(100% + 24px);
 	margin: 8px -12px 4px;
 }
 
+/* Ночная карта: земля цвета карточки, всё остальное чуть отличается от неё */
+[data-theme="dark"] .home-map {
+	--sea: #15232e;
+	--beach: #2b271e;
+	--park: #1d2b1c;
+	--road: #333;
+	--rail: #4a4a4a;
+}
+
 .home-map .sea {
-	fill: #e3eef5;
+	fill: var(--sea);
 }
 
 .home-map .beach,
 .home-map .site {
-	fill: #f8f4ea;
+	fill: var(--beach);
 }
 
 .home-map .park {
-	fill: #e6f0dc;
+	fill: var(--park);
 }
 
 .home-map .road {
 	fill: none;
-	stroke: #ebebeb;
+	stroke: var(--road);
 	stroke-width: 12;
 	stroke-linejoin: round;
 }
 
 .home-map circle.road {
-	fill: #fff;
+	fill: var(--card);
 }
 
 /* Железная дорога: серая полоса с белыми просветами */
 .home-map .rail {
 	fill: none;
-	stroke: #d4d4d4;
+	stroke: var(--rail);
 	stroke-width: 6;
 }
 
 .home-map .ties {
 	fill: none;
-	stroke: #fff;
+	stroke: var(--card);
 	stroke-width: 3;
 	stroke-dasharray: 8;
 }
@@ -54,8 +67,8 @@
 
 .home-map .stop,
 .home-map .dot {
-	fill: #fff;
-	stroke: #000;
+	fill: var(--card);
+	stroke: var(--text);
 	stroke-width: 2.5;
 }
 
@@ -64,15 +77,21 @@
 }
 
 .home-map .gate {
-	fill: #000;
+	fill: var(--text);
 }
 
 .home-map text {
 	font-size: 12px;
+	fill: var(--text);
 }
 
 .home-map .soft {
-	fill: #767676;
+	fill: var(--note);
+}
+
+/* Плашки линий яркие в обеих темах, поэтому буквы на них всегда чёрные */
+.home-map .badge {
+	fill: var(--black);
 }
 
 .home-card ul {
