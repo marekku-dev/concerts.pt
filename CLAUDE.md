@@ -8,6 +8,7 @@
 - `npm run check` → `npm run build` → `npm test` — перед каждым коммитом
 - `npm run test:layout` — вёрстка в браузере, можно с частью адреса: `npm run test:layout -- muse u2`. Если Chrome не найден: `CHROME=/путь/к/chrome`
 - `npm run new -- "Имя" 2027-10-05 coliseu-lisboa` — новый концерт
+- `npm run release -- "Что изменилось"` — номер сборки, один раз перед каждой публикацией: пишет запись в `CHANGELOG.md` и печатает заголовок коммита `Build 12: …`. Марку называем номер
 
 Пуш в `main` публикует сайт. Черновая ветка — `festival-demo`.
 
