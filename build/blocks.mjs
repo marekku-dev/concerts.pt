@@ -23,7 +23,7 @@ const listItem = (e, l) => ({
     dates: e.dates, city: esc(e.city),
     sale: selling(e) ? e.sale : undefined,
     // Билетов ещё нет: вместо цены день, когда они появятся
-    price: selling(e) && !saleStage(e.sale).open ? saleStage(e.sale).tile[l] : e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: e.slug && url(l, e.slug[l]), look: e.look, soldOut: e.soldOut, bigTour: bigTours.has(e.key),
+    price: selling(e) && !saleStage(e.sale).open ? saleStage(e.sale).tile[l] : e.price, pricing: e.pricing, link: esc(e.link), lastInPortugal: e.lastInPortugal, page: (e.slug || e.home) && url(l, (e.slug || e.home)[l]), look: e.look, soldOut: e.soldOut, bigTour: bigTours.has(e.key),
     concerts: (e.concerts || []).map((c) => ({ ...c, artist: esc(c.artist), support: (c.support || []).map(esc) })),
     cities: e.stops.length > 1 ? e.stops.map((s) => ({ city: esc(s.city), dates: s.dates })) : undefined,
 });
@@ -94,9 +94,10 @@ export const thereCard = (places, l) => {
     return known.length ? card(T[l].there, known.map(one).join('\n\t\t'), 'page-fact') : '';
 };
 
-// Площадка ссылкой: на свою страницу, а если её нет — на карту
+// Площадка на обложке: ссылка только на свою страницу. Карта стоит ниже, в «Getting there»,
+// а если этого блока нет (туры по Испании), ссылка на карту остаётся здесь.
 export const placeLink = (text, v, map, l) => (v && v.page ? `<a href="${url(l, v.page)}">${text}</a>`
-    : map ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
+    : map && !(v && v.getThere) ? `<a href="${esc(map)}" target="_blank" rel="noopener">${text}</a>` : text);
 
 // График вечера: отрезки «двери, разогрев, артист», толстый отрезок — сам артист.
 // Имя стоит над отрезком, под ним время начала, у правого края всегда конец вечера.

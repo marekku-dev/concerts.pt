@@ -62,7 +62,7 @@ export function demoPage() {
         for (const l of ['en', 'pt']) {
             page(l, { en: d.slug, pt: d.slug }, {
                 title: e.name, desc: '', h1: e.name, look: e.look, index: false, events: [], image: `${SITE}/opengraph.png`,
-                under: `${d[l]}<br><a href="${e.map || '#'}">${guide.name}</a>`,
+                under: `${d[l]}<br>${guide.name}`,
                 facts: `${main ? `${lineup(table, old.concerts, l)}
 		<a class="page-button" href="${esc(old.link)}" target="_blank" rel="noopener">${T[l].tickets} <span>${esc(priceText(old.price, l))}</span></a>
 		<p class="page-note">${esc(festPricing(old.pricing, l))}.</p>` : ''}`,

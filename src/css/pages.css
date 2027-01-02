@@ -502,9 +502,7 @@
 .page-links p {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
 	gap: 6px 14px;
-	padding: 8px 0;
 }
 
 .page-more {
@@ -529,10 +527,6 @@
 
 .page-intro .page-more a {
 	color: inherit;
-}
-
-.page-links a {
-	text-underline-offset: 3px;
 }
 
 /* Карточка с градиентом артиста (data/looks.json). Текст белый или чёрный. */
@@ -656,7 +650,9 @@
 }
 
 /* Страницы концертов и фестивалей: заголовки карточек акцентным шрифтом по левому краю */
-.event .month-group:not(:has(.tt-bar)) {
+.event .month-group:not(:has(.tt-bar)),
+.month-group.page-fact,
+.month-group.page-links {
 	padding-top: 12px;
 }
 
@@ -664,23 +660,24 @@
 	text-align: left;
 }
 
-/* Строки соседних концертов стоят вровень с заголовком, раскрытая идёт от края до края */
+/* Строки соседних концертов стоят вровень с заголовком, плашка выступает на поля, как на главной */
 .event .cards .concert,
 .event .cards .festival-block,
 .event .month-group > .concert,
 .event .month-group > .festival-block {
-	margin-right: -12px;
-	margin-left: -12px;
-	padding-right: 12px;
-	padding-left: 12px;
-	border-radius: 0;
+	margin-right: -8px;
+	margin-left: -8px;
+	padding-right: 8px;
+	padding-left: 8px;
 }
 
-.event .subscribe h2 {
+.subscribe h2 {
 	font-size: 22px;
 }
 
-.event .month-heading {
+.event .month-heading,
+.page-fact .month-heading,
+.page-links .month-heading {
 	padding: 0 0 6px;
 	color: #000;
 	font: 600 22px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
@@ -701,7 +698,7 @@
 
 .event .setlist-from,
 .event .page-setlist summary,
-.event .page-more {
+.page-fact .page-more {
 	text-align: left;
 }
 

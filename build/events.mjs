@@ -92,6 +92,12 @@ export const trips = onlyInSpain();
 // Страница есть, когда известны площадки. Факт об артисте желателен, но не обязателен.
 trips.filter((e) => e.stops.every((s) => s.guide && s.guide.name)).forEach(addPage);
 
+// Кто играет и в Испании, и в Португалии: «more» ведёт на португальскую страницу, там есть «Also in Spain»
+for (const e of es.filter((x) => !x.fest && !x.slug)) {
+    const same = pt.find((x) => !x.fest && x.slug && x.last >= today && names(x.key).some((n) => names(e.key).includes(n)));
+    if (same) e.home = same.slug;
+}
+
 // «Just announced»: объявленные за последние полтора месяца, свежие сверху. Распроданные не дразним.
 const FRESH_DAYS = 45;
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);

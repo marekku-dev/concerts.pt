@@ -102,7 +102,6 @@
 .festival-concert {
 	display: flex;
 	flex-direction: column;
-	padding-left: 4px;
 }
 
 .concert-row {

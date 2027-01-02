@@ -30,11 +30,15 @@ function lastInPtLabelHTML(year, l) {
 // Ссылка на карту есть на странице концерта, в списках её нет.
 const cityHTML = (l, city, extraCls = '') => (city ? `<p class="concert-city${extraCls ? ' ' + extraCls : ''}">${placeName(city, l)}</p>` : '');
 
+// Все города ведут на одну страницу: тогда «more» один, под списком, а не в каждой строке
+const samePage = (stops) => stops && stops.length > 1 && stops.every((s) => s.page && s.page === stops[0].page);
+
 // Города тура в раскрытой карточке: город, дата и «more» слева, цена справа
 function stopsHTML(stops, artist, l) {
+    const one = samePage(stops);
     return stops.map(s => `
                     <div class="concert-row tour-stop detail">
-                        <div class="tour-stop-place">${cityHTML(l, s.city)}<span>${exactDates(s.dates, l)}</span>${s.page ? `<a href="${s.page}" class="more-link" aria-label="${CARD[l].more}: ${artist} ${inCity(s.city, l)}">${CARD[l].more}</a>` : ''}</div>
+                        <div class="tour-stop-place">${cityHTML(l, s.city)}<span>${exactDates(s.dates, l)}</span>${s.page && !one ? `<a href="${s.page}" class="more-link" aria-label="${CARD[l].more}: ${artist} ${inCity(s.city, l)}">${CARD[l].more}</a>` : ''}</div>
                         <a href="${s.link}" target="_blank" class="price-wrapper ticket-link">
                             <span class="price">${priceText(s.price, l) || CARD[l].tickets}</span>
                             <img src="/img/ticket.svg" alt="Ticket" class="ticket-icon">
@@ -145,6 +149,7 @@ export function cardHTML(item, l) {
                 <div class="concert-meta"><p>${formattedDates}</p></div>
             </div>
             ${big ? bigTourHTML(item, l) : stopsHTML(item.stops, item.artist, l)}
+            ${!big && samePage(item.stops) ? moreHTML({ ...item, page: item.stops[0].page }, l) : ''}
         `;
         }
 

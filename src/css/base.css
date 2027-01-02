@@ -32,6 +32,8 @@ body {
 
 a {
 	color: #000;
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
 }
 
 

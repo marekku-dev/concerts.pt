@@ -37,7 +37,7 @@
     border: none;
     color: #b3b3b3;
     font-family: inherit;
-    text-decoration: underline;
+    text-decoration: underline dotted;
     cursor: pointer;
 }
 
