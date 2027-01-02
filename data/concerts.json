@@ -211,22 +211,41 @@
     "artist": "Simple Minds",
     "tour": "Celebrating 5 Decades of Music",
     "dates": [
-      "2027-04-05",
+      "2027-04-05"
+    ],
+    "price": "€55...140",
+    "link": "https://www.ticketline.pt/evento/simple-minds-live-2027-107241",
+    "festival": null,
+    "city": "Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "venue": "super-bock-arena",
+    "info": {
+      "doors": "19:30",
+      "start": "20:30",
+      "age": 6,
+      "support": [
+        "Level 42"
+      ]
+    }
+  },
+  {
+    "artist": "Simple Minds",
+    "tour": "Celebrating 5 Decades of Music",
+    "dates": [
       "2027-04-06"
     ],
     "price": "€38...140",
-    "link": "https://www.ticketline.pt/evento/simple-minds-live-2027-107241",
+    "link": "https://everythingisnew.pt/simple-minds-2027/",
     "festival": null,
-    "city": "Porto & Lisbon",
+    "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
-    "venues": [
-      "super-bock-arena",
-      "campo-pequeno"
-    ],
+    "venue": "campo-pequeno",
     "info": {
-      "age": 6,
+      "doors": "19:30",
       "start": "20:30",
+      "age": 6,
       "support": [
         "Level 42"
       ]
@@ -1395,20 +1414,47 @@
     "artist": "Tindersticks",
     "tour": "Dog Roses Tour",
     "dates": [
-      "2027-11-24",
-      "2027-11-26"
+      "2027-11-24"
     ],
-    "price": "€20...60",
+    "price": "€28...60",
     "link": "https://www.bol.pt/Comprar/Bilhetes/187788-tindersticks_dog_roses_tour-coliseu_de_lisboa/",
     "festival": null,
-    "city": "Lisbon & Porto",
+    "city": "Lisbon",
     "lastInPortugal": null,
     "added": "2026-12-27",
     "announced": "2026-10-28",
-    "venues": [
-      "coliseu-lisboa",
-      "coliseu-porto"
-    ]
+    "venue": "coliseu-lisboa",
+    "info": {
+      "doors": "20:30",
+      "start": "21:30",
+      "age": 6,
+      "expected": {
+        "end": "23:10"
+      }
+    }
+  },
+  {
+    "artist": "Tindersticks",
+    "tour": "Dog Roses Tour",
+    "dates": [
+      "2027-11-26"
+    ],
+    "price": "€20...48",
+    "link": "https://www.bol.pt/Comprar/Bilhetes/187950-tindersticks_dog_roses_tour_2027-coliseu_porto_ageas/",
+    "festival": null,
+    "city": "Porto",
+    "lastInPortugal": null,
+    "added": "2026-12-27",
+    "announced": "2026-10-28",
+    "venue": "coliseu-porto",
+    "info": {
+      "doors": "20:30",
+      "start": "21:30",
+      "age": 6,
+      "expected": {
+        "end": "23:10"
+      }
+    }
   },
   {
     "artist": "Within Temptation",

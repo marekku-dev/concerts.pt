@@ -30,6 +30,27 @@
   to = "/pt/benjamin-clementine-lisboa-2027/"
   status = 301
 
+# Раньше у этих туров была одна страница на Португалию, теперь по странице на город
+[[redirects]]
+  from = "/simple-minds-portugal-2027/*"
+  to = "/simple-minds-lisbon-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/simple-minds-portugal-2027/*"
+  to = "/pt/simple-minds-lisboa-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/tindersticks-portugal-2027/*"
+  to = "/tindersticks-lisbon-2027/"
+  status = 301
+
+[[redirects]]
+  from = "/pt/tindersticks-portugal-2027/*"
+  to = "/pt/tindersticks-lisboa-2027/"
+  status = 301
+
 # К Барселоне добавился Мадрид, и адрес страницы сменился
 [[redirects]]
   from = "/lynyrd-skynyrd-barcelona-2027/*"
