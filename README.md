@@ -23,7 +23,7 @@
 |---|---|
 | `data/` | концерты Португалии и Испании, площадки; `artists/` и `festivals/` — по файлу на каждого; `addresses.json` — все адреса, которые были на сайте; `archive/` — прошлые годы |
 | `src/css/` | `base.css` — основа и все цвета, `cards.css` — списки концертов, `subscribe.css`, `cookies.css`, `pages.css` — страница концерта; сборка склеивает их в один `site.css` |
-| `src/js/` | поведение в браузере: `cards.js` — раскрытие карточек и скрытие прошедших, `subscribe.js`, `analytics.js`; разметку целиком делает сборка |
+| `src/js/` | поведение в браузере: `cards.js` — раскрытие карточек и скрытие прошедших, `subscribe.js`, `analytics.js`, `theme.js` — светлая и тёмная тема; разметку целиком делает сборка |
 | `src/shared/` | `card.js` — карточка концерта, `tours.js` — склейка туров, `format.js` — даты, города и цены |
 | `src/static/` | картинки, favicon, robots.txt |
 | `build/` | сборка: `events.mjs` — данные, `blocks.mjs` — куски страниц, `layout.mjs` — каркас, `strings.mjs` — подписи EN/PT, `addresses.mjs` — перенаправления, `pages/` — города, площадки, концерты, Испания |

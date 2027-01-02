@@ -6,7 +6,7 @@
     transform: translateX(-50%);
     width: min(360px, calc(100vw - 24px));
     z-index: 20;
-    background: var(--white);
+    background: var(--card);
     padding: 12px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
 }
@@ -23,8 +23,8 @@
 
 .cookie-actions button {
     flex: 1;
-    background: var(--black);
-    color: var(--white);
+    background: var(--text);
+    color: var(--card);
     border: none;
     border-radius: 8px;
     padding: 9px 16px;

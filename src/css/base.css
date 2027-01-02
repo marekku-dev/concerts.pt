@@ -17,11 +17,24 @@
 	unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+192, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
 }
 
-/* Цвета сайта. Новых серых не добавляем: берём отсюда. Обложки артистов красят карточку
-   своими переменными --base, --ink, --soft (pages.css) */
+/* Цвета сайта. Новых серых не добавляем: берём отсюда. На странице — --text и --card,
+   они меняются с темой. --black и --white не меняются никогда: они для обложек.
+   Обложки артистов красят карточку своими переменными --base, --ink, --soft (pages.css)
+   и в тёмной теме остаются как были, поэтому светлые серые заданы и для них */
 :root {
 	--black: #000;
 	--white: #fff;
+	--new: #e8340c;
+	--tour: #2447f5;
+	--since: #0a7d4f;
+	--dark-icon: brightness(0);
+	color-scheme: light;
+}
+
+:root,
+.page-top.mesh {
+	--text: #000;
+	--card: #fff;
 	--hover: #333;   /* чёрная кнопка под мышью */
 	--note: #767676;  /* второстепенный текст */
 	--label: #b3b3b3; /* подписи, месяцы, неактивное */
@@ -29,9 +42,24 @@
 	--fill: #e5e5e5;  /* отрезки и заливки */
 	--hair: #efefef;  /* еле заметные линии */
 	--page: #f5f5f5;  /* фон страницы, наведение */
-	--new: #e8340c;
-	--tour: #2447f5;
-	--since: #0a7d4f;
+}
+
+/* Тёмная тема. data-theme ставит строчка в <head> (build/layout.mjs), меняет src/js/theme.js */
+:root[data-theme="dark"] {
+	--text: #f0f0f0;
+	--card: #1c1c1c;
+	--hover: #ccc;
+	--note: #a3a3a3;
+	--label: #808080;
+	--off: #555;
+	--fill: #3a3a3a;
+	--hair: #2a2a2a;
+	--page: #101010;
+	--new: #e8401a;
+	--tour: #4a66ff;
+	--since: #128555;
+	--dark-icon: brightness(0) invert(1);
+	color-scheme: dark;
 }
 
 * {
@@ -45,10 +73,11 @@
 body {
 	font-family: Arial, Helvetica, sans-serif;
 	background-color: var(--page);
+	color: var(--text);
 }
 
 a {
-	color: var(--black);
+	color: var(--text);
 	text-decoration: underline dotted;
 	text-underline-offset: 3px;
 }
@@ -75,7 +104,7 @@ footer {
 	align-items: center;
 	gap: 12px;
 	color: var(--label);
-    background-color: var(--white);
+    background-color: var(--card);
     margin-top: -4px;
 }
 
@@ -117,7 +146,7 @@ footer a {
 
 .intro-card {
     padding: 12px 12px 64px;
-    background-color: var(--white);
+    background-color: var(--card);
 }
 
 @media (max-width: 768px) {

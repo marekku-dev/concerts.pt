@@ -16,7 +16,7 @@
 	height: var(--days);
 	margin: -6px -12px 0;
 	padding: 0 16px 0 17px; /* поле карточки и отступы имён сцен и часов */
-	background: var(--white);
+	background: var(--card);
 }
 
 .tt-days {
@@ -46,7 +46,7 @@
 }
 
 .tt-bar [aria-pressed="true"] {
-	color: var(--black);
+	color: var(--text);
 }
 
 /* Самые узкие телефоны */
@@ -76,7 +76,7 @@
 	margin: 0 -12px;
 	padding: 6px 12px;
 	overflow: hidden;
-	background: var(--white);
+	background: var(--card);
 }
 
 .tt-day h3 {
@@ -122,8 +122,8 @@
 	padding: 4px 1px 4px 5px;
 	overflow: hidden;
 	border-radius: 6px;
-	background: linear-gradient(var(--soon), var(--soon)) var(--white); /* белый снизу, чтобы линии часов не шли сквозь имена */
-	color: var(--black);
+	background: linear-gradient(var(--soon), var(--soon)) var(--card); /* белый снизу, чтобы линии часов не шли сквозь имена */
+	color: var(--text);
 }
 
 .tt-day li span {
@@ -134,12 +134,13 @@
 
 .tt-day .gone {
 	background-image: linear-gradient(var(--past), var(--past));
-	color: rgba(0, 0, 0, .4);
+	color: color-mix(in srgb, var(--text) 40%, transparent);
 }
 
 /* Кто на сцене сейчас — в полном цвете своей сцены */
 .tt-day .live {
 	background: var(--on);
+	color: var(--black);
 }
 
 /* Время справа, поверх карточек: там имена короче. Стоит над своей минутой */
@@ -148,7 +149,7 @@
 	top: calc((var(--a) - var(--from)) * var(--px) + 1px);
 	right: 4px;
 	z-index: 2;
-	color: rgba(0, 0, 0, .45);
+	color: color-mix(in srgb, var(--text) 45%, transparent);
 	font-size: 11px;
 	line-height: 12px;
 	pointer-events: none;
@@ -161,7 +162,7 @@
 	left: 0;
 	right: 0;
 	height: 2px;
-	background: var(--black);
+	background: var(--text);
 }
 
 .tt-now b {
@@ -171,8 +172,8 @@
 	z-index: 3;
 	padding: 2px 4px;
 	border-radius: 6px;
-	background: var(--black);
-	color: var(--white);
+	background: var(--text);
+	color: var(--card);
 	font-size: 11px;
 	font-weight: 400;
 	line-height: 16px;
@@ -214,7 +215,7 @@
 
 @media (hover: hover) {
 	.tt-bar button:hover {
-		color: var(--black);
+		color: var(--text);
 	}
 }
 
@@ -247,7 +248,7 @@
 }
 
 .tt-plan .today h3 {
-	color: var(--black);
+	color: var(--text);
 }
 
 .tt-plan ul {
@@ -289,8 +290,8 @@
 }
 
 .tt-plan .live {
-	background: var(--black);
-	color: var(--white);
+	background: var(--text);
+	color: var(--card);
 }
 
 /* Часы справа, линии на всю ширину под карточками */
@@ -311,7 +312,7 @@
 	top: -6px;
 	right: 0;
 	padding-left: 4px;
-	background: var(--white);
+	background: var(--card);
 	color: var(--label);
 	font-size: 11px;
 	font-weight: 400;
@@ -320,7 +321,7 @@
 
 .tt-axis b {
 	height: 2px;
-	background: var(--black);
+	background: var(--text);
 }
 
 .tt-axis b::after {
@@ -328,7 +329,7 @@
 	z-index: 2; /* поверх карточек последнего дня */
 	padding: 2px 4px;
 	border-radius: 6px;
-	background: var(--black);
-	color: var(--white);
+	background: var(--text);
+	color: var(--card);
 	line-height: 16px;
 }

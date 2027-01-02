@@ -20,6 +20,10 @@ const nav = (l, home) => `<nav class="page-nav">
 // Переключатель en/pt справа вверху ведёт на эту же страницу на другом языке
 const langs = (l, alt) => `<div class="langs">${['en', 'pt'].map((x) => (x === l ? `<span aria-current="true">${x}</span>` : `<a href="${alt}" hreflang="${x}" lang="${x}" aria-label="${T[l].other}">${x}</a>`)).join('')}</div>`;
 
+// Тема: что выбрал человек, а пока не выбирал — как в его системе. Стоит в <head>, чтобы страница не мигала
+const THEME = "(()=>{let t;try{t=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()";
+const theme = (l) => `<button class="theme" type="button" aria-label="${T[l].dark}"><svg class="moon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 8.6A6 6 0 0 1 5.4 1.4a6 6 0 1 0 7.2 7.2Z"/></svg><svg class="sun" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><path d="M7 .8v1.4M7 11.8v1.4M.8 7h1.4M11.8 7h1.4M2.6 2.6l1 1M10.4 10.4l1 1M2.6 11.4l1-1M10.4 3.6l1-1"/></svg></button>`;
+
 // Переключатель городов на главной и на страницах городов. При прокрутке прилипает к верху.
 // Обычные ссылки: у каждого города свой адрес
 const cities = (l, city) => `<nav class="cities" aria-label="${l === 'pt' ? 'Cidade' : 'City'}">${[
@@ -44,6 +48,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="/css/site.css">
+	<script>${THEME}</script>
 	<title>${esc(title)}</title>
 	<meta name="description" content="${esc(desc)}">${index ? '' : '\n\t<meta name="robots" content="noindex, follow">'}
 	<link rel="canonical" href="${SITE}${self}">
@@ -62,6 +67,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 	<link rel="icon" type="image/png" href="/favicon.png">
 	<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 	<script type="module" src="/js/cards.js"></script>
+	<script type="module" src="/js/theme.js"></script>
 	<script type="module" src="/js/subscribe.js"></script>
 	<script defer src="/js/analytics.js"></script>
 </head>
@@ -72,7 +78,7 @@ export function page(l, slugs, { title, social = title, desc, socialDesc = desc,
 
 	<nav class="page-back">
 		${home ? '' : `<a href="${url(l)}"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h11"/></svg>${T[l].allConcerts}</a>
-		`}${langs(l, alt)}
+		`}<div class="page-tools">${theme(l)}${langs(l, alt)}</div>
 	</nav>
 
 	<div class="intro-card${facts ? ' page-top' : city ? ' with-cities' : ' page-intro'}${look ? ` mesh ${look.text}" style="--base: ${look.base}; --mesh: url(/img/mesh/${look.file}.webp)` : ''}">

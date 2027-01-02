@@ -4,7 +4,7 @@
    Белый фон карточки (MONTH CARDS) + flex-раскладка. Сверху и по бокам
    12px, как у верхней карточки, снизу 40px воздуха. */
 .subscribe {
-    background-color: var(--white);
+    background-color: var(--card);
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -46,7 +46,7 @@
     font-family: inherit;
     font-size: 16px;
     line-height: 20px;
-    color: var(--black);
+    color: var(--text);
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -56,20 +56,20 @@
 
 .subscribe-input:focus {
     outline: none;
-    background: var(--white);
-    border-color: var(--black);
+    background: var(--card);
+    border-color: var(--text);
 }
 
 .subscribe-button {
     flex-shrink: 0;
-    background: var(--black);
-    border: solid 1px var(--black);
+    background: var(--text);
+    border: solid 1px var(--text);
     border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
     font-size: 16px;
     line-height: 20px;
-    color: var(--white);
+    color: var(--card);
     padding: 8px 16px;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -99,11 +99,11 @@
 }
 
 .subscribe-message.success {
-    color: var(--black);
+    color: var(--text);
 }
 
 .subscribe-message.error {
-    color: var(--black);
+    color: var(--text);
     text-decoration: underline dotted;
     text-underline-offset: 3px;
 }

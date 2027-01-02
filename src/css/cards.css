@@ -13,7 +13,7 @@
 
 .festival-block.expanded .festival-header h3,
 .festival-block.expanded .festival-header .concert-meta p {
-	color: var(--black);
+	color: var(--text);
 }
 
 /* Одна длительность и кривая на всё, что двигается при раскрытии карточки */
@@ -140,11 +140,11 @@
 
 @media (hover: hover) {
     .ticket-link:hover .price {
-        color: black;
+        color: var(--text);
     }
 
     .ticket-link:hover .ticket-icon {
-        filter: brightness(0);
+        filter: var(--dark-icon);
     }
 }
 
@@ -253,7 +253,7 @@
    ============================================================ */
 
 .month-group {
-    background-color: var(--white);
+    background-color: var(--card);
     padding: 6px 12px 12px 12px;
     margin-bottom: 4px;
 }
@@ -284,8 +284,8 @@
 	gap: 24px;
 	aspect-ratio: 1;
 	padding: 12px;
-	background: var(--white);
-	color: var(--black);
+	background: var(--card);
+	color: var(--text);
 	text-decoration: none;
 	transition: color 0.1s linear 0.05s;
 }
@@ -435,18 +435,18 @@
 }
 
 .tour-link:focus-visible {
-    background: color-mix(in srgb, var(--ink, var(--black)) 16%, transparent);
+    background: color-mix(in srgb, var(--ink, var(--text)) 16%, transparent);
 }
 
 @media (hover: hover) {
     .tour-link:hover {
-        background: color-mix(in srgb, var(--ink, var(--black)) 16%, transparent);
+        background: color-mix(in srgb, var(--ink, var(--text)) 16%, transparent);
     }
 }
 
 @media (hover: hover) {
     .cards .more-link:hover {
-        color: var(--black);
+        color: var(--text);
     }
 }
 
@@ -492,7 +492,7 @@
 .trips .concert {
     margin-left: -10px;
     margin-right: -10px;
-    color: var(--black);
+    color: var(--text);
 }
 
 .trips summary + .concert {
@@ -505,7 +505,7 @@
 
 @media (hover: hover) {
     .trips summary:hover {
-        color: var(--black);
+        color: var(--text);
     }
 }
 

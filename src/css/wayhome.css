@@ -1,6 +1,7 @@
 /* Как уехать с фестиваля (build/wayhome.mjs) */
 /* Карта от края до края карточки: тихая подложка, цвет только у пути */
 .home-map {
+	background: var(--white); /* карта светлая в обеих темах */
 	display: block;
 	width: calc(100% + 24px);
 	margin: 8px -12px 4px;
@@ -121,11 +122,11 @@
 
 .home-lines span,
 .home-lines span b {
-	color: #767676;
+	color: var(--note);
 	font-size: 12px;
 	line-height: 16px;
 }
 
 .home-lines span b {
-	color: #000;
+	color: var(--text);
 }

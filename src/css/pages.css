@@ -31,12 +31,38 @@
 	text-decoration: none;
 }
 
+/* Справа вверху: светлая или тёмная тема, за ней язык */
+.page-tools {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-left: auto;
+}
+
+/* Луна в светлой теме, солнце в тёмной */
+.theme {
+	display: flex;
+	margin: -10px;
+	padding: 10px;
+	border: 0;
+	background: none;
+	color: var(--label);
+	cursor: pointer;
+}
+
+.theme .sun,
+[data-theme="dark"] .theme .moon {
+	display: none;
+}
+
+[data-theme="dark"] .theme .sun {
+	display: block;
+}
+
 /* Язык: текущий чёрный, второй серый. Поля невидимые, чтобы легко попасть пальцем */
 .langs {
 	display: flex;
-	align-self: center;
 	gap: 6px;
-	margin-left: auto;
 	margin-right: -1px;
 }
 
@@ -49,7 +75,7 @@
 }
 
 .langs span {
-	color: var(--black);
+	color: var(--text);
 }
 
 .langs a {
@@ -72,7 +98,7 @@
 	display: flex;
 	margin-top: -4px;
 	padding: 0 4px;
-	background: var(--white);
+	background: var(--card);
 	box-shadow: 0 4px 0 var(--page);
 }
 
@@ -90,7 +116,7 @@
 
 @media (hover: hover) {
 	.cities a:hover {
-		color: var(--black);
+		color: var(--text);
 	}
 }
 
@@ -180,11 +206,11 @@
 .timeline li.main::before {
 	bottom: 24px;
 	height: 6px;
-	background: var(--black);
+	background: var(--text);
 }
 
 .timeline li.main > span {
-	color: var(--black);
+	color: var(--text);
 }
 
 /* Времени ещё нет — вместо линии точки. Шаг (round) подгоняется под длину отрезка,
@@ -209,7 +235,7 @@
 	--step: 8px;
 	bottom: 24px;
 	height: 6px;
-	background: var(--black);
+	background: var(--text);
 	opacity: 1;
 }
 
@@ -305,8 +331,8 @@
 	display: block;
 	margin: 16px 0 0;
 	padding: 9px 16px;
-	background: var(--black);
-	color: var(--white);
+	background: var(--text);
+	color: var(--card);
 	border-radius: 8px;
 	text-align: center;
 	text-decoration: none;
@@ -549,7 +575,7 @@
 	top: 10px;
 	width: 42px;
 	height: 3px;
-	background: var(--black);
+	background: var(--text);
 }
 
 .page-setlist summary > span {
@@ -706,15 +732,16 @@
 }
 
 @media (hover: hover) {
-	.page-back a:hover {
-		color: var(--black);
+	.page-back a:hover,
+	.theme:hover {
+		color: var(--text);
 	}
 
 	.page-calendar a:hover,
 	.setlist-from a:hover,
 	.page-setlist summary:hover > span,
 	.page-more a:hover {
-		color: var(--black);
+		color: var(--text);
 	}
 
 	a.page-button:hover {
@@ -765,7 +792,7 @@
 .home-card .month-heading,
 .page-links .month-heading {
 	padding: 0 0 6px;
-	color: var(--black);
+	color: var(--text);
 	font: 600 22px/1.1 "Funnel Display", Arial, Helvetica, sans-serif;
 	letter-spacing: -0.02em;
 	text-align: left;
