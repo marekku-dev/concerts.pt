@@ -24,6 +24,12 @@
 	fill: var(--sea);
 }
 
+.home-map .river {
+	fill: none;
+	stroke: var(--sea);
+	stroke-width: 24;
+}
+
 .home-map .beach,
 .home-map .site {
 	fill: var(--beach);

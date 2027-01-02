@@ -1043,8 +1043,8 @@
           "pt": "Grátis"
         },
         "by": {
-          "en": "next to the festival",
-          "pt": "junto ao festival"
+          "en": "across the river",
+          "pt": "do outro lado do rio"
         },
         "from": {
           "en": "same shuttle, or a short walk",
@@ -1065,64 +1065,63 @@
         0,
         0,
         360,
-        104
+        256
       ],
-      "areas": [],
-      "lines": [
+      "areas": [
         {
-          "line": 0,
-          "d": "M52 44H160"
+          "kind": "beach",
+          "d": "M52 84H148V148A24 24 0 0 1 124 172H52Z"
         },
         {
+          "kind": "river",
+          "d": "M370 84H52V190H-10"
+        },
+        {
+          "kind": "site",
+          "d": "M360 108H210A14 14 0 0 0 196 122V134A14 14 0 0 0 210 148H360Z"
+        },
+        {
+          "kind": "park",
+          "d": "M360 60H208A22 22 0 0 1 186 38V0H360Z"
+        }
+      ],
+      "roads": [
+        "M172 -10V220H370"
+      ],
+      "lines": [
+        {
           "line": 1,
-          "d": "M160 44H284"
+          "d": "M172 168V40"
+        },
+        {
+          "line": 0,
+          "d": "M172 168V220H244"
         }
       ],
       "stops": [
         [
-          44,
-          36,
+          164,
+          24,
           16,
           16
         ],
         [
-          276,
-          36,
+          236,
+          212,
           16,
           16
         ]
       ],
       "gate": [
-        160,
-        44
+        172,
+        168
       ],
       "badges": [
         {
-          "line": 0,
-          "at": [
-            {
-              "en": 16,
-              "pt": 12
-            },
-            66
-          ],
-          "width": {
-            "en": 75,
-            "pt": 85
-          },
-          "text": {
-            "en": "Bus to town",
-            "pt": "Autocarro vila"
-          }
-        },
-        {
           "line": 1,
           "at": [
-            {
-              "en": 236,
-              "pt": 223
-            },
-            66
+            196,
+            23
           ],
           "width": {
             "en": 97,
@@ -1132,28 +1131,72 @@
             "en": "Bus to campsite",
             "pt": "Autocarro campismo"
           }
+        },
+        {
+          "line": 0,
+          "at": [
+            264,
+            211
+          ],
+          "width": {
+            "en": 75,
+            "pt": 85
+          },
+          "text": {
+            "en": "Bus to town",
+            "pt": "Autocarro vila"
+          }
         }
       ],
       "labels": [
         {
           "at": [
-            160,
-            79
+            196,
+            172
           ],
           "text": {
             "en": "Entrance",
             "pt": "Entrada"
-          },
-          "mid": true
+          }
         },
         {
           "at": [
-            106,
-            28
+            210,
+            132
+          ],
+          "text": "Festival",
+          "soft": true
+        },
+        {
+          "at": [
+            76,
+            130
+          ],
+          "text": {
+            "en": "River beach",
+            "pt": "Praia fluvial"
+          },
+          "soft": true
+        },
+        {
+          "at": [
+            346,
+            88
+          ],
+          "text": {
+            "en": "River Coura",
+            "pt": "Rio Coura"
+          },
+          "soft": true,
+          "end": true
+        },
+        {
+          "at": [
+            265,
+            246
           ],
           "text": "900 m",
-          "soft": true,
-          "mid": true
+          "soft": true
         }
       ]
     }
