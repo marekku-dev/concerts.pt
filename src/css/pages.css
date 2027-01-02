@@ -335,9 +335,14 @@
 	padding: 9px 4px;
 }
 
+/* Дата подписана как месяцы в списке */
 .page-nights .page-button span {
 	display: block;
 	margin: 0;
+	font-size: 13px;
+	line-height: 16px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 .page-note {
@@ -691,14 +696,13 @@
 	color: var(--price);
 }
 
-.mesh .page-button.sold,
-.mesh .page-button.sold span {
+.mesh .page-button.sold {
 	background: var(--line);
 	color: var(--ink);
 }
 
 .mesh .page-button.sold span {
-	background: none;
+	color: var(--soft);
 }
 
 @media (hover: hover) {
@@ -719,6 +723,14 @@
 
 	.mesh.white a.page-button:hover {
 		background: var(--fill);
+	}
+
+	a.page-button.sold:hover {
+		background: var(--fill);
+	}
+
+	.mesh a.page-button.sold:hover {
+		background: color-mix(in srgb, var(--ink) 42%, transparent);
 	}
 }
 

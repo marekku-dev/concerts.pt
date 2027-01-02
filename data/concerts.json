@@ -593,7 +593,11 @@
     },
     "soldOut": [
       "2027-05-27"
-    ]
+    ],
+    "links": {
+      "2027-05-27": "https://blueticket.meo.pt/pt/event/16572",
+      "2027-05-28": "https://blueticket.meo.pt/pt/event/16844"
+    }
   },
   {
     "type": "festival",

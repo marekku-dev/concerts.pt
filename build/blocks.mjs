@@ -42,8 +42,8 @@ export function nightButtons(e, l) {
     const kinds = new Set(nights.map((n) => (n.sold ? '' : n.link)));
     if (nights.length < 2 || kinds.size < 2) return '';
     const buttons = nights.map((n) => {
-        const text = `${esc(formatDates([n.d], l)).replace(' ', '\u00a0')} <span>${n.sold ? T[l].soldOut : T[l].nightTickets}</span>`;
-        return n.sold ? `<p class="page-button sold">${text}</p>` : `<a class="page-button" href="${esc(n.link)}" target="_blank" rel="noopener">${text}</a>`;
+        const date = esc(formatDates([n.d], l)).replace(' ', '\u00a0');
+        return `<a class="page-button${n.sold ? ' sold' : ''}" href="${esc(n.link)}" target="_blank" rel="noopener"><span>${date}</span> ${n.sold ? T[l].soldOut : T[l].nightTickets}</a>`;
     });
     return `<div class="page-nights" style="--cols: ${nights.length === 4 ? 2 : Math.min(nights.length, 3)}">
 			${buttons.join('\n\t\t\t')}

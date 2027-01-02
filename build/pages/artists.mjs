@@ -51,7 +51,7 @@ export function artistPages(l) {
         const left = e.dates.filter((d) => d >= today);
         const gone = sold || (!e.fest && left.length > 0 && left.every((d) => e.soldOut.includes(d)));
         const link = (left.length === 1 && e.links[left[0]]) || e.link;
-        const button = past ? '' : nights || (onSale ? saleButton(e.sale, l, Date.now()) : gone ? `<p class="page-button sold">${T[l].soldOut}</p>` : `<a class="page-button" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>`);
+        const button = past ? '' : nights || (onSale ? saleButton(e.sale, l, Date.now()) : gone ? `<a class="page-button sold" href="${esc(link)}" target="_blank" rel="noopener">${T[l].soldOut}</a>` : `<a class="page-button" href="${esc(link)}" target="_blank" rel="noopener">${label}</a>`);
         const lineup = e.fest ? poster(e.concerts.map((c) => ({ heads: c.artist.split(', '), rest: c.support || [], dates: c.dates })), l) : '';
         const know = [e.fact && e.fact[l] ? `<p>${esc(e.fact[l])}</p>` : '', past ? '' : lastTime(e, l)].filter(Boolean).join('\n\t\t');
         const fact = know ? card(T[l].know, know, 'page-fact page-know') : '';
