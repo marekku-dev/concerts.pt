@@ -33,14 +33,13 @@ const listItem = (e, l) => ({
 const lastDay = (item) => allDates(item).pop();
 const block = (item, l, open) => `<div class="${item.type === 'festival' ? 'festival-block' : 'concert'}${lastDay(item) < today ? ' past' : ''}${open ? ' expanded' : ''}${item.look ? ` tinted ${item.look.text}` : ''}"${item.look ? ` style="--base: ${item.look.base}; --mesh: url(/img/mesh/${item.look.file}.webp)${item.look.row ? `; --row: ${item.look.row}` : ''}"` : ''} ${item.id || item.stops ? `data-id="${(item.stops || [item]).map((s) => s.id).join(' ')}" ` : ''}data-last="${item.until || (item.stops && item.stops[0].until) || lastDay(item)}">${cardHTML(item, l)}</div>`;
 
-// Несколько вечеров в одном городе: кнопка на каждый, если вечера отличаются —
-// у каждого своя страница билетов или часть распродана. Прошедшие вечера пропадают.
+// Несколько вечеров в одном городе: кнопка на каждый, даже если всё распродано
+// или билеты продаются на одной странице. Прошедшие вечера пропадают.
 // Две и три кнопки в ряд, четыре — два на два, дальше рядами по три.
-// Пусто — хватит одной обычной кнопки.
+// Пусто — вечер один, нужна обычная кнопка.
 export function nightButtons(e, l) {
-    const nights = e.fest ? [] : e.dates.filter((d) => d >= today).map((d) => ({ d, sold: e.soldOut.includes(d), link: e.links[d] || e.link }));
-    const kinds = new Set(nights.map((n) => (n.sold ? '' : n.link)));
-    if (nights.length < 2 || kinds.size < 2) return '';
+    const nights = e.fest ? [] : e.dates.filter((d) => d >= today).map((d) => ({ d, sold: e.price === 'Sold out' || e.soldOut.includes(d), link: e.links[d] || e.link }));
+    if (nights.length < 2) return '';
     const buttons = nights.map((n) => {
         const date = esc(formatDates([n.d], l)).replace(' ', '\u00a0');
         return `<a class="page-button${n.sold ? ' sold' : ''}" href="${esc(n.link)}" target="_blank" rel="noopener"><span>${date}</span> ${n.sold ? T[l].soldOut : T[l].nightTickets}</a>`;

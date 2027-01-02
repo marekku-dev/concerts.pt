@@ -46,7 +46,7 @@ export function artistPages(l) {
         // У фестиваля цены по дням стоят под кнопкой, на самой кнопке их не повторяем
         const label = `${T[l].tickets}${price && !(e.fest && e.pricing) ? ` <span>${esc(price)}</span>` : ''}`;
         const onSale = !past && !sold && selling(e);
-        const nights = past || sold || onSale ? '' : nightButtons(e, l);
+        const nights = past || onSale ? '' : nightButtons(e, l);
         // Остался один вечер: ведём прямо на него, а если он распродан — так и пишем
         const left = e.dates.filter((d) => d >= today);
         const gone = sold || (!e.fest && left.length > 0 && left.every((d) => e.soldOut.includes(d)));
@@ -59,7 +59,7 @@ export function artistPages(l) {
         // данные остаются в concerts.json, место на странице ещё не выбрано.
         const small = past ? [] : [
             e.fest && e.pricing ? `${esc(festPricing(e.pricing, l))}.` : '',
-            nights && price ? esc(T[l].ticketsAt(price)) : '', // на кнопках вечеров цены нет, она общая
+            nights && price && !sold ? esc(T[l].ticketsAt(price)) : '', // на кнопках вечеров цены нет, она общая
             e.note ? esc(e.note[l]) : '',
         ].filter(Boolean);
         const note = small.length ? `<p class="page-note">${small.join(nights ? '<br>' : ' ')}</p>` : '';
