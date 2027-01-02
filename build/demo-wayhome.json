@@ -174,20 +174,38 @@
         {
           "line": 1,
           "at": [
-            38,
+            {
+              "en": 29,
+              "pt": 12
+            },
             100
           ],
-          "width": 70,
-          "text": "Campanhã"
+          "width": {
+            "en": 79,
+            "pt": 96
+          },
+          "text": {
+            "en": "Bus to trains",
+            "pt": "Para o comboio"
+          }
         },
         {
           "line": 2,
           "at": [
-            79,
+            {
+              "en": 55,
+              "pt": 24
+            },
             122
           ],
-          "width": 29,
-          "text": "1M"
+          "width": {
+            "en": 53,
+            "pt": 84
+          },
+          "text": {
+            "en": "Bus 1M",
+            "pt": "Autocarro 1M"
+          }
         },
         {
           "line": 0,
@@ -195,8 +213,14 @@
             280,
             219
           ],
-          "width": 51,
-          "text": "Aliados"
+          "width": {
+            "en": 67,
+            "pt": 64
+          },
+          "text": {
+            "en": "Bus to city",
+            "pt": "Autocarro"
+          }
         }
       ],
       "labels": [
@@ -293,7 +317,7 @@
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "shuttle J",
+          "en": "bus J",
           "pt": "autocarro especial J"
         },
         "from": "Belém, Alcântara, Santos, Cais do Sodré",
@@ -308,7 +332,7 @@
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "shuttle K",
+          "en": "bus K",
           "pt": "autocarro especial K"
         },
         "from": {
@@ -326,7 +350,7 @@
         "mode": "bus",
         "price": "€2.30",
         "by": {
-          "en": "shuttle L",
+          "en": "bus L",
           "pt": "autocarro especial L"
         },
         "from": "Benfica, Campo Grande",
@@ -369,7 +393,7 @@
         24
       ],
       "roads": [
-        "M238 148H336V-10"
+        "M238 148H348V-10"
       ],
       "rails": [
         "M-10 72H370"
@@ -385,15 +409,15 @@
         },
         {
           "line": 4,
-          "d": "M128 160V196H296"
+          "d": "M128 160V196H262"
         },
         {
           "line": 3,
-          "d": "M134 160V190H296"
+          "d": "M134 160V190H262"
         },
         {
           "line": 2,
-          "d": "M140 160V184H296"
+          "d": "M140 160V184H262"
         }
       ],
       "stops": [
@@ -404,7 +428,7 @@
           16
         ],
         [
-          288,
+          254,
           178,
           16,
           24
@@ -418,11 +442,20 @@
         {
           "line": 1,
           "at": [
-            134,
+            {
+              "en": 92,
+              "pt": 84
+            },
             63
           ],
-          "width": 56,
-          "text": "Cascais"
+          "width": {
+            "en": 98,
+            "pt": 106
+          },
+          "text": {
+            "en": "Train to Cascais",
+            "pt": "Comboio Cascais"
+          }
         },
         {
           "line": 0,
@@ -430,35 +463,59 @@
             238,
             63
           ],
-          "width": 84,
-          "text": "Cais do Sodré"
+          "width": {
+            "en": 91,
+            "pt": 99
+          },
+          "text": {
+            "en": "Train to Lisbon",
+            "pt": "Comboio Lisboa"
+          }
         },
         {
           "line": 2,
           "at": [
-            312,
+            278,
             159
           ],
-          "width": 20,
-          "text": "J"
+          "width": {
+            "en": 42,
+            "pt": 73
+          },
+          "text": {
+            "en": "Bus J",
+            "pt": "Autocarro J"
+          }
         },
         {
           "line": 3,
           "at": [
-            312,
+            278,
             181
           ],
-          "width": 20,
-          "text": "K"
+          "width": {
+            "en": 44,
+            "pt": 75
+          },
+          "text": {
+            "en": "Bus K",
+            "pt": "Autocarro K"
+          }
         },
         {
           "line": 4,
           "at": [
-            312,
+            278,
             203
           ],
-          "width": 20,
-          "text": "L"
+          "width": {
+            "en": 43,
+            "pt": 74
+          },
+          "text": {
+            "en": "Bus L",
+            "pt": "Autocarro L"
+          }
         }
       ],
       "labels": [
@@ -566,18 +623,18 @@
         }
       ],
       "roads": [
-        "M120 130V-10",
-        "M-10 130H180L260 50H370"
+        "M60 130V-10",
+        "M-10 130H120L200 50H370"
       ],
       "lines": [
         {
           "line": 0,
-          "d": "M81 206V150H188.3L268.3 70H286"
+          "d": "M81 206V150H128.3L208.3 70H226"
         }
       ],
       "stops": [
         [
-          278,
+          218,
           62,
           16,
           16
@@ -591,13 +648,16 @@
         {
           "line": 0,
           "at": [
-            302,
+            242,
             61
           ],
-          "width": 46,
+          "width": {
+            "en": 85,
+            "pt": 103
+          },
           "text": {
-            "en": "Lisbon",
-            "pt": "Lisboa"
+            "en": "Bus to Lisbon",
+            "pt": "Autocarro Lisboa"
           }
         }
       ],
@@ -812,16 +872,19 @@
         {
           "line": 1,
           "at": [
-            140,
+            {
+              "en": 120,
+              "pt": 114
+            },
             50
           ],
           "width": {
-            "en": 62,
-            "pt": 58
+            "en": 99,
+            "pt": 111
           },
           "text": {
-            "en": "Car parks",
-            "pt": "Parques"
+            "en": "Bus to car parks",
+            "pt": "Autocarro parques"
           }
         },
         {
@@ -830,17 +893,32 @@
             250,
             83
           ],
-          "width": 94,
-          "text": "MAR Shopping"
+          "width": {
+            "en": 71,
+            "pt": 94
+          },
+          "text": {
+            "en": "Bus to mall",
+            "pt": "Autocarro MAR"
+          }
         },
         {
           "line": 0,
           "at": [
-            278,
+            {
+              "en": 270,
+              "pt": 254
+            },
             227
           ],
-          "width": 51,
-          "text": "Aliados"
+          "width": {
+            "en": 67,
+            "pt": 101
+          },
+          "text": {
+            "en": "Bus to city",
+            "pt": "Autocarro centro"
+          }
         }
       ],
       "labels": [
@@ -993,11 +1071,11 @@
       "lines": [
         {
           "line": 0,
-          "d": "M52 44H200"
+          "d": "M52 44H160"
         },
         {
           "line": 1,
-          "d": "M200 44H308"
+          "d": "M160 44H284"
         }
       ],
       "stops": [
@@ -1008,14 +1086,14 @@
           16
         ],
         [
-          300,
+          276,
           36,
           16,
           16
         ]
       ],
       "gate": [
-        200,
+        160,
         44
       ],
       "badges": [
@@ -1023,43 +1101,43 @@
           "line": 0,
           "at": [
             {
-              "en": 29,
-              "pt": 33
+              "en": 16,
+              "pt": 12
             },
             66
           ],
           "width": {
-            "en": 46,
-            "pt": 38
+            "en": 75,
+            "pt": 85
           },
           "text": {
-            "en": "Town",
-            "pt": "Vila"
+            "en": "Bus to town",
+            "pt": "Autocarro vila"
           }
         },
         {
           "line": 1,
           "at": [
             {
-              "en": 274,
-              "pt": 273
+              "en": 236,
+              "pt": 223
             },
             66
           ],
           "width": {
-            "en": 68,
-            "pt": 70
+            "en": 97,
+            "pt": 122
           },
           "text": {
-            "en": "Campsite",
-            "pt": "Campismo"
+            "en": "Bus to campsite",
+            "pt": "Autocarro campismo"
           }
         }
       ],
       "labels": [
         {
           "at": [
-            200,
+            160,
             79
           ],
           "text": {
@@ -1070,7 +1148,7 @@
         },
         {
           "at": [
-            126,
+            106,
             28
           ],
           "text": "900 m",
